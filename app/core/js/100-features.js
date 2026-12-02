@@ -8,7 +8,7 @@ const FEATURE_NAMES = { zeichnen: "Zeichnen", diagramme: "Diagramme & Grafik-Wer
   kalender: "Kalender", lernapps: "Lern-Apps", catchup: "Catch-up", terminal: "Terminal" };
 const feat = name => { try { return (0, eval)("typeof " + name) !== "undefined"; } catch (e) { return false; } };
 function featureMissing(id) {
-  alert("Dafür wird das Feature „" + (FEATURE_NAMES[id] || id) + "“ gebraucht, das nicht installiert ist.\n\nDu kannst es im Mitschriften-HUB unter „Features“ installieren.");
+  alert("Dafür wird das Feature „" + (FEATURE_NAMES[id] || id) + "“ gebraucht, das nicht installiert ist.\n\nDu kannst es im HUB unter „Features“ installieren.");
 }
 const openApp = p => feat("Learn") ? Learn.open(p) : featureMissing("lernapps");
 const openPdf = p => feat("PdfEdit") ? PdfEdit.open(p) : openOther(p);

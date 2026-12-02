@@ -49,7 +49,7 @@ const Term = (() => {
     outEl.addEventListener("mouseup", () => { if (!getSelection().toString()) input.focus(); });
     input.addEventListener("keydown", key);
     try { history = JSON.parse(lsGet(HKEY()) || "[]"); } catch (e) { history = []; }
-    write("Mitschriften-Terminal. „hilfe“ zeigt alle Befehle.\n", "info");
+    write("Skriva-Terminal. „hilfe“ zeigt alle Befehle.\n", "info");
   }
   function write(text, cls) {
     if (!log) init();
@@ -162,7 +162,7 @@ const Term = (() => {
 
   /* ---------- Befehle ---------- */
   function runPyBrowser(code, opts) {
-    if (!feat("PyRun")) { write("Python ist nicht installiert (Feature „Python“ im Mitschriften-HUB).\n", "err"); return Promise.resolve(); }
+    if (!feat("PyRun")) { write("Python ist nicht installiert (Feature „Python“ im HUB).\n", "err"); return Promise.resolve(); }
     return new Promise(res => {
       job = { kill: () => PyRun.stop() };
       updatePrompt();
@@ -319,7 +319,7 @@ Ein .venv im Ordner oder darüber wird automatisch benutzt, auch von ▶ Ausfüh
       let list = a.slice(1).filter(x => !x.startsWith("-"));
       if (a.includes("-r")) { const f = a[a.indexOf("-r") + 1]; list = (await readText(resolve(f))).split(/\r?\n/).map(l => l.replace(/#.*/, "").trim()).filter(Boolean); }
       if (!list.length) { write("pip install: Paketname fehlt\n", "err"); return; }
-      if (!feat("PyRun")) { write("Python ist nicht installiert (Feature „Python“ im Mitschriften-HUB).\n", "err"); return; }
+      if (!feat("PyRun")) { write("Python ist nicht installiert (Feature „Python“ im HUB).\n", "err"); return; }
       write("Pakete werden für Python im Browser geladen …\n", "dim");
       let failed = [];
       await new Promise(res => {

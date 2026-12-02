@@ -366,7 +366,7 @@ const CatchUp = (() => {
       w.hidden = !st || document.body.dataset.mode === "welcome";
       document.querySelectorAll("[data-cu-live]").forEach(x => x.hidden = !st);
       document.querySelectorAll("[data-cu-idle]").forEach(x => x.hidden = !!st);
-      if (!st) { if (/^(📚|☕|⏸) \d/.test(document.title)) document.title = "Mitschriften"; return; }
+      if (!st) { if (/^(📚|☕|⏸) \d/.test(document.title)) document.title = "Skriva"; return; }
       const now = st.hold || Date.now(), left = lenOf(st.phase) - (now - st.phaseStart);
       const ph = st.hold ? "⏸ Angehalten" : st.phase === "learn" ? "📚 Lernen" : st.phase === "long" ? "🌿 Lange Pause" : "☕ Pause";
       const txt = mmss(left);
@@ -379,8 +379,8 @@ const CatchUp = (() => {
       document.querySelectorAll("[data-cu-phase]").forEach(x => x.textContent = ph);
       document.querySelectorAll("[data-cu-sum]").forEach(x => x.textContent = Math.floor(learnedMs() / 60000) + " Min. gelernt · " + Math.floor(pausedMs() / 60000) + " Min. Pause · Block " + (st.blocks + (st.phase === "learn" ? 1 : 0)));
       document.querySelectorAll("[data-cu-hold]").forEach(x => x.textContent = st.hold ? "▶ Weiter" : "⏸ Anhalten");
-      document.title = (st.phase === "learn" && !st.hold ? "📚 " : "☕ ") + txt + " · Mitschriften";
-      if (st.hold || st.phase !== "learn") document.title = (st.hold ? "⏸ " : "☕ ") + txt + " · Mitschriften";
+      document.title = (st.phase === "learn" && !st.hold ? "📚 " : "☕ ") + txt + " · Skriva";
+      if (st.hold || st.phase !== "learn") document.title = (st.hold ? "⏸ " : "☕ ") + txt + " · Skriva";
     }
     function setTask(id) { if (st) { st.taskId = id; persist(); } }
     function taskDone(id) { if (st && !st.done.includes(id)) { st.done.push(id); persist(); } }

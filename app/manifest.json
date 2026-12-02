@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "app": "Mitschriften",
- "version": "2.0.0",
+ "app": "Skriva",
+ "version": "2.1.0",
  "date": "2026-12-02",
  "repo": "GalaxySomer/Mitschriften_App",
  "branch": "main",
@@ -13,12 +13,12 @@
    "id": "core",
    "name": "Grundprogramm",
    "required": true,
-   "icon": "📒",
+   "icon": "✦",
    "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln, Tabellen mit Formeln, Bilder, Erklärungsboxen, Inhaltsverzeichnis, Verlinken, Randnotizen und PDF-Export.",
    "deps": [],
-   "version": "1.0.0",
-   "size": 296806,
-   "hash": "0676ef16bc7f41d51abd9ca70bf2d29a359f655393e61464ddd534484bb2cea5"
+   "version": "1.0.1",
+   "size": 298025,
+   "hash": "2b8a3ad10b7eaa74f000ccca5c35e54d1716923f7df913a6978aa27fa3146f4b"
   },
   {
    "id": "zeichnen",
@@ -93,9 +93,9 @@
    "desc": "AVR-Assembler wie Microchip Studio, Simulator mit Debugger, Arduino-Schaltung mit Bauteilen und Flashen auf den echten Arduino (avrdude).",
    "deps": [],
    "required": false,
-   "version": "1.0.0",
-   "size": 10911916,
-   "hash": "6a6f6735d8b5968252455cfa62bee40522cdcd5c4f107d41654c12282a064d15"
+   "version": "1.0.1",
+   "size": 10911884,
+   "hash": "19835a790f6987ac1e38b99103f624013898160190c08bb42012d23801ad635a"
   },
   {
    "id": "pdf",
@@ -104,9 +104,9 @@
    "desc": "PDFs ansehen, markieren, kommentieren und bearbeiten, PDF daneben (Split-Screen).",
    "deps": [],
    "required": false,
-   "version": "1.0.0",
-   "size": 46473,
-   "hash": "db00405d4f299b53fb97c590aa81de741cc965b5ef7acd6adc940d8e3b272e47"
+   "version": "1.0.1",
+   "size": 46455,
+   "hash": "7d4f63ceca9d2aa1ab8e9985ebd7dc45dbe99b790765595e25de05c7e93d7461"
   },
   {
    "id": "lexikon",
@@ -137,9 +137,9 @@
    "desc": "Stundenplan, Hausaufgaben und Termine mit Erinnerungen.",
    "deps": [],
    "required": false,
-   "version": "1.0.0",
-   "size": 47453,
-   "hash": "16566c773ec30528d8f001aa5058c9dd6c4c2b0cc956ff3977247a0a03714b4e"
+   "version": "1.0.1",
+   "size": 47447,
+   "hash": "dc3338ef12f1cd5814f64a24339c680bf1ac8223e43815e7a87aae433b361e66"
   },
   {
    "id": "lernapps",
@@ -162,9 +162,9 @@
     "lernapps"
    ],
    "required": false,
-   "version": "1.0.0",
-   "size": 97375,
-   "hash": "9e7eb5e56a5cbe07521626103a590ee66b53e0b4152a206f0c24048a0e053f41"
+   "version": "1.0.1",
+   "size": 97357,
+   "hash": "1d379acafa7ba8956869491b88502b37c55db3884e1c77ce77b12cbb67a2e278"
   },
   {
    "id": "terminal",
@@ -173,9 +173,9 @@
    "desc": "Terminal wie in VS Code für Dateien und Python.",
    "deps": [],
    "required": false,
-   "version": "1.0.0",
-   "size": 22296,
-   "hash": "49fdf126317d22b5a291234a81502cd2c93ab034654365a7c32ef7510777b13b"
+   "version": "1.0.1",
+   "size": 22264,
+   "hash": "e9b1af197925f4c46165d7cfbf4ba8bc680a9a9c5013dbbd83b6bb88cee305bd"
   }
  ],
  "files": [
@@ -183,8 +183,8 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 24179,
-   "sha256": "e4876d3d788c766758a896861587035bd21316a9df0be02edda5b0c72e47c283"
+   "size": 24273,
+   "sha256": "c4d267a66ea959610b710207e87698a5305bca5aa8385f2209dc0df229b68092"
   },
   {
    "path": "core/css/100-basis.css",
@@ -204,8 +204,8 @@
    "path": "core/css/120-layout.css",
    "feature": "core",
    "type": "css",
-   "size": 38153,
-   "sha256": "68149f2ad8a47fa7fec6bdd4b025f0d7520f230451304e9f664f9c25e5e866a2"
+   "size": 38370,
+   "sha256": "6d36430e7b8efd9e16532bd32db788138580bcb1c0a4198545243df177082f06"
   },
   {
    "path": "features/kalender/css/130-kalender.css",
@@ -372,8 +372,8 @@
    "path": "core/js/100-features.js",
    "feature": "core",
    "type": "js",
-   "size": 1878,
-   "sha256": "21a6a3ff3121852eca03f249383f492b3dc1744500379ecc5713a30a80e7c0b5"
+   "size": 1865,
+   "sha256": "410d788d48af5650019963773796e88aa9eaaac9dd2aeaf8a1678a4854424471"
   },
   {
    "path": "core/js/110-ablage.js",
@@ -400,8 +400,8 @@
    "path": "core/js/140-speicher-optimieren.js",
    "feature": "core",
    "type": "js",
-   "size": 5370,
-   "sha256": "5e603cda2db5a070265d65a26c8b79552479eab6f93e81f5515691aebb0a147f"
+   "size": 5364,
+   "sha256": "b2eeb760ef2da3c5db38020de5cbc34a36eae5634f4d9bb723c6a320f723322c"
   },
   {
    "path": "core/js/150-dateieinstellungen.js",
@@ -414,8 +414,8 @@
    "path": "core/js/160-dokument.js",
    "feature": "core",
    "type": "js",
-   "size": 18933,
-   "sha256": "b1ec6094407daaa573fac11cc6d63f9e7adf40ed8b0c4fdb1746d57dc13bdeb1"
+   "size": 18914,
+   "sha256": "356c716721823ab1107749837167d1041fcec0bf80df5864869f60d1c2f2ed79"
   },
   {
    "path": "features/zeichnen/js/170-zeichnung.js",
@@ -575,8 +575,8 @@
    "path": "features/avr/js/390-flashen.js",
    "feature": "avr",
    "type": "js",
-   "size": 8980,
-   "sha256": "abe1356c9363e65cb8b74de56c00eb6d07b2909dcb540afe1dc454ab3a0834ff"
+   "size": 8948,
+   "sha256": "a426440504c34086eb0f7ac8bf445f7cafb429983f0bbff2c18b548c8076d8bc"
   },
   {
    "path": "features/avr/js/400-assembler-block.js",
@@ -596,8 +596,8 @@
    "path": "features/pdf/js/420-pdf-editor.js",
    "feature": "pdf",
    "type": "js",
-   "size": 29821,
-   "sha256": "e342393c41d7d106eb1a0f2d36cff5cb026f73db2fb566a071511b3bb0963d90"
+   "size": 29803,
+   "sha256": "a37e3da987920f898015c8f9ef11b017a877f7877e81327ca09971087c71adf3"
   },
   {
    "path": "features/pdf/js/430-pdf-daneben.js",
@@ -645,8 +645,8 @@
    "path": "features/kalender/js/490-kalender.js",
    "feature": "kalender",
    "type": "js",
-   "size": 39647,
-   "sha256": "d964f2e897115d5dba9e9521d99752b98471f1066f63291f2811ba5ff4104a3a"
+   "size": 39641,
+   "sha256": "f7482c1ba8bd08ff24ff10afa79aad9706ed8bf5570a52335537bddb5985d8be"
   },
   {
    "path": "core/js/500-fenster.js",
@@ -687,8 +687,8 @@
    "path": "features/catchup/js/550-catchup.js",
    "feature": "catchup",
    "type": "js",
-   "size": 49124,
-   "sha256": "149137dbe46b1b83244d8b3bbc58175e7180d633db06cabb27c53da991ee6aa3"
+   "size": 49106,
+   "sha256": "6a94e289cec6002d50f22334815ad841c2918d82b685021030c97eba005f6a09"
   },
   {
    "path": "core/js/560-knoepfe-druck.js",
@@ -708,8 +708,8 @@
    "path": "features/terminal/js/580-terminal.js",
    "feature": "terminal",
    "type": "js",
-   "size": 20270,
-   "sha256": "15d3f3ea20a662ce5213cc1caac4d0e7bdd6e5241848586445b2cb14f17e1164"
+   "size": 20238,
+   "sha256": "fc33291044def665a575ed93bc43c59ed1bf989a7db01a3bc8a77eab7c144854"
   },
   {
    "path": "core/js/590-start.js",
@@ -731,6 +731,13 @@
    "type": "tool",
    "size": 9715200,
    "sha256": "525533521be9bb77ee92dfd86fb49fe4ffdce05196ddcb4e8506fe49754f35c8"
+  },
+  {
+   "path": "core/assets/skriva.svg",
+   "feature": "core",
+   "type": "asset",
+   "size": 946,
+   "sha256": "16b6aa06a45279ebdcc717643abfd87529041dd2c6f1ae4a78be520e779bd849"
   }
  ]
 }

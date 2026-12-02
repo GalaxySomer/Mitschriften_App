@@ -54,7 +54,8 @@
 @media print { .note-table td, .note-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .note-table .tb-sel { box-shadow: none; background-image: none; } .tb-rsz-c, .tb-rsz-r { display: none; } }
 /* ---------- Kopfzeile ---------- */
 #appbar { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; padding: 6px 10px; background: var(--panel); border-bottom: 1px solid var(--line); min-width: 0; flex-wrap: wrap; }
-.ab-logo { font-weight: 700; font-size: 15px; padding: 0 10px 0 4px; white-space: nowrap; }
+.ab-logo { font-weight: 700; font-size: 15px; padding: 0 10px 0 4px; white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; letter-spacing: .2px; }
+.ab-logo-img { width: 22px; height: 22px; }
 .ab-group { display: flex; gap: 2px; padding: 0 6px; border-left: 1px solid var(--line); }
 .ab-logo + .ab-group { border-left: none; }
 .ab-spacer { flex: 1; }
@@ -247,7 +248,8 @@ button.crumb:hover { background: var(--accent-soft); }
 .cu-umr { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 4px 0; border-top: 1px solid var(--line); }
 .cu-umr select { max-width: 50%; }
 #welcome { background: #fff; border-radius: 10px; padding: 32px 36px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-top: 40px; max-width: 620px; }
-#welcome h1 { margin: 0 0 10px; font-size: 24px; }
+#welcome h1 { margin: 0 0 10px; font-size: 24px; display: flex; align-items: center; gap: 10px; }
+#welcome h1 .w-logo { width: 40px; height: 40px; }
 #welcome .w-acts { display: flex; flex-direction: column; gap: 8px; margin: 18px 0 8px; align-items: flex-start; }
 #welcome .w-acts button { padding: 8px 14px; }
 #docCrumb .crumbs { font-size: 13px; font-weight: 400; color: var(--muted); }

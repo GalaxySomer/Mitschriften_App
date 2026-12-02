@@ -1,7 +1,7 @@
-// Mitschriften HUB: installiert, aktualisiert und startet die Mitschriften-App.
-// Die App selbst läuft nur über den HUB: Er setzt die installierten Features zusammen und öffnet sie in einem eigenen Fenster.
+// HUB: installiert, aktualisiert und startet Apps aus GitHub (zurzeit Skriva).
+// Jede App läuft nur über den HUB: Er setzt die installierten Features zusammen und öffnet sie in einem eigenen Fenster.
 "use strict";
-const { app, BrowserWindow, protocol, net, session, shell, dialog, ipcMain, Menu } = require("electron");
+const { app, BrowserWindow, protocol, net, session, shell, dialog, ipcMain, Menu, screen } = require("electron");
 const path = require("path"), fs = require("fs"), os = require("os");
 const { pathToFileURL } = require("url");
 const { spawn, execFile } = require("child_process");
@@ -9,112 +9,142 @@ const { Installer, cmpVer } = require("./lib/installer");
 const { withDeps, dependents } = require("./lib/assemble");
 
 const HUB_VERSION = require("./package.json").version;
-const REPO = "GalaxySomer/Mitschriften_App", BRANCH = "main";
+const APPS = require("./apps.json");          // Apps, die der HUB kennt
+const appById = id => APPS.find(a => a.id === id);
 
 protocol.registerSchemesAsPrivileged([{ scheme: "app", privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true } }]);
-// Gleicher Datenordner wie das bisherige Mitschriften-Programm: Einstellungen und „im Browser“ gespeicherte Mitschriften bleiben erhalten
+// Datenordner wie beim bisherigen Programm: Einstellungen und „im Browser“ gespeicherte Mitschriften bleiben erhalten
 app.setPath("userData", process.env.MITSCHRIFTEN_HUB_USERDATA || path.join(app.getPath("appData"), "Mitschriften"));
-app.setAppUserModelId("de.mitschriften.hub");
+app.setAppUserModelId("de.hub.launcher");
 if (!app.requestSingleInstanceLock()) app.quit();
 
 /* ---------- Einstellungen des HUB ---------- */
 const cfgFile = () => path.join(app.getPath("userData"), "hub.json");
 function cfg() { try { return JSON.parse(fs.readFileSync(cfgFile(), "utf8")); } catch (e) { return {}; } }
 function setCfg(c) { fs.mkdirSync(path.dirname(cfgFile()), { recursive: true }); fs.writeFileSync(cfgFile(), JSON.stringify(Object.assign(cfg(), c), null, 1)); }
-function defaultDir() {
-  if (process.env.MITSCHRIFTEN_HUB_DIR) return process.env.MITSCHRIFTEN_HUB_DIR;
-  const base = process.env.LOCALAPPDATA || path.join(app.getPath("userData"), "..");
-  return path.join(base, "Mitschriften", "app");
+const localBase = () => process.env.LOCALAPPDATA || path.join(app.getPath("userData"), "..");
+function defaultDir(id) {
+  if (process.env.MITSCHRIFTEN_HUB_DIR) return path.join(process.env.MITSCHRIFTEN_HUB_DIR, id);
+  return path.join(localBase(), "HUB", "apps", id);
 }
-const installDir = () => cfg().dir || defaultDir();
+const installDir = id => (cfg().dirs || {})[id] || defaultDir(id);
+// frühere Installation (Mitschriften HUB 1.0) übernehmen
+function migrate() {
+  const old = (cfg().dir) || path.join(localBase(), "Mitschriften", "app"), neu = installDir("skriva");
+  if (process.env.MITSCHRIFTEN_HUB_DIR || old === neu || !fs.existsSync(path.join(old, "installed.json")) || fs.existsSync(path.join(neu, "installed.json"))) return;
+  try { fs.mkdirSync(path.dirname(neu), { recursive: true }); fs.renameSync(old, neu); }
+  catch (e) { setCfg({ dirs: Object.assign({}, cfg().dirs, { skriva: old }) }); }   // anderes Laufwerk o. ä.: am alten Ort weiterbenutzen
+}
 
 async function httpGet(url, opts = {}) {
-  const r = await net.fetch(url, { headers: Object.assign({ "User-Agent": "Mitschriften-HUB" }, opts.headers || {}), cache: "no-store" });
+  const r = await net.fetch(url, { headers: Object.assign({ "User-Agent": "HUB-Launcher" }, opts.headers || {}), cache: "no-store" });
   const buffer = Buffer.from(await r.arrayBuffer());
   return { ok: r.ok, status: r.status, buffer, get text() { return buffer.toString("utf8"); } };
 }
-const inst = () => new Installer({ dir: installDir(), repo: REPO, branch: BRANCH, fetch: httpGet, source: process.env.MITSCHRIFTEN_HUB_SOURCE || "" });
+const inst = id => { const a = appById(id); return new Installer({ dir: installDir(id), repo: a.repo, branch: a.branch, fetch: httpGet, source: process.env.MITSCHRIFTEN_HUB_SOURCE || "" }); };
 
 /* ---------- Fenster ---------- */
-let hubWin = null, appWin = null;
+let hubWin = null, appWin = null, splashWin = null, runningApp = null;
 const icon = path.join(__dirname, "icon.png");
+const appIcon = a => path.join(__dirname, "assets", a.id + ".png");
 function createHub() {
-  hubWin = new BrowserWindow({ width: 980, height: 720, minWidth: 720, minHeight: 520, title: "Mitschriften HUB", icon, backgroundColor: "#eef1f5", show: false, autoHideMenuBar: true,
+  hubWin = new BrowserWindow({ width: 1120, height: 740, minWidth: 820, minHeight: 560, title: "HUB", icon, backgroundColor: "#f4f5f8", show: false, autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, "hub-preload.js"), contextIsolation: true, nodeIntegration: false, sandbox: true } });
   hubWin.setMenu(null);
   hubWin.once("ready-to-show", () => hubWin.show());
-  hubWin.on("closed", () => { hubWin = null; if (!appWin) app.quit(); });
+  hubWin.on("closed", () => { hubWin = null; if (!appWin && !splashWin) app.quit(); });
   hubWin.webContents.setWindowOpenHandler(({ url }) => { if (/^https:/i.test(url)) shell.openExternal(url); return { action: "deny" }; });
   hubWin.webContents.on("will-navigate", e => e.preventDefault());
   hubWin.loadFile(path.join(__dirname, "hub.html"));
 }
 
 /* ---------- Schnittstelle für die HUB-Oberfläche ---------- */
-let remoteCache = null, busy = false;
+const remoteCache = {};
+let busy = false;
 const send = (ch, v) => { if (hubWin && !hubWin.isDestroyed()) hubWin.webContents.send(ch, v); };
-function localInfo() {
-  const I = inst(), st = I.state();
-  return { hubVersion: HUB_VERSION, dir: installDir(), installed: st ? { version: st.version, ref: st.ref, date: st.date, features: st.features, manifest: st.manifest, check: I.verify(st) } : null };
+function localInfo(id) {
+  const I = inst(id), st = I.state();
+  return { dir: installDir(id), installed: st ? { version: st.version, ref: st.ref, date: st.date, features: st.features, manifest: st.manifest, check: I.verify(st) } : null };
 }
-ipcMain.handle("hub:local", () => localInfo());
-ipcMain.handle("hub:remote", async () => {
+ipcMain.handle("hub:apps", () => ({ hubVersion: HUB_VERSION, apps: APPS.map(a => Object.assign({}, a, localInfo(a.id))) }));
+ipcMain.handle("hub:local", (e, id) => localInfo(id));
+ipcMain.handle("hub:remote", async (e, id) => {
   try {
-    const I = inst(), r = await I.remote();
-    remoteCache = r;
-    const st = I.state();
-    return { ok: true, manifest: r.manifest, ref: r.ref, update: I.updateInfo(st, r),
+    const I = inst(id), r = await I.remote();
+    remoteCache[id] = r;
+    return { ok: true, manifest: r.manifest, ref: r.ref, update: I.updateInfo(I.state(), r),
       hubUpdate: r.manifest.hub && cmpVer(r.manifest.hub.latest, HUB_VERSION) > 0 ? r.manifest.hub : null };
-  } catch (e) { return { ok: false, error: String(e && e.message || e) }; }
+  } catch (err) { return { ok: false, error: String(err && err.message || err) }; }
 });
 // mode: "install" (neu, neueste Version), "update" (installierte Features auf neueste Version), "features" (Features ändern)
-ipcMain.handle("hub:apply", async (e, { mode, features }) => {
+ipcMain.handle("hub:apply", async (e, { id, mode, features }) => {
   if (busy) return { ok: false, error: "Es läuft schon eine Installation." };
   busy = true;
   try {
-    const I = inst(), st = I.state();
+    const I = inst(id), st = I.state();
     let manifest, ref;
     const pinned = st && /^[0-9a-f]{40}$|^lokal$/.test(st.ref);
     if (mode === "features" && st && pinned) { manifest = st.manifest; ref = st.ref; }
-    else { const r = remoteCache || await I.remote(); manifest = r.manifest; ref = r.ref; }
-    const wanted = mode === "update" ? [...st.features, ...manifest.features.filter(f => f.required).map(f => f.id)].filter(id => manifest.features.some(f => f.id === id)) : features;
-    const res = await I.apply({ manifest, ref, wanted, onProgress: p => send("hub:progress", p) });
-    remoteCache = null;
-    return { ok: true, result: res, local: localInfo() };
+    else { const r = remoteCache[id] || await I.remote(); manifest = r.manifest; ref = r.ref; }
+    const wanted = mode === "update" ? [...st.features, ...manifest.features.filter(f => f.required).map(f => f.id)].filter(x => manifest.features.some(f => f.id === x)) : features;
+    const res = await I.apply({ manifest, ref, wanted, onProgress: p => send("hub:progress", Object.assign({ id }, p)) });
+    delete remoteCache[id];
+    return { ok: true, result: res, local: localInfo(id) };
   } catch (err) {
-    return { ok: false, error: String(err && err.message || err), local: localInfo() };
+    return { ok: false, error: String(err && err.message || err), local: localInfo(id) };
   } finally { busy = false; }
 });
-ipcMain.handle("hub:deps", (e, { id, features }) => {
-  const st = inst().state(), m = (remoteCache && remoteCache.manifest) || (st && st.manifest);
-  return m ? { needs: withDeps(m, [id]), dependents: dependents(m, id, features) } : { needs: [id], dependents: [] };
-});
-ipcMain.handle("hub:uninstallAll", async () => {
-  const r = dialog.showMessageBoxSync(hubWin, { type: "warning", title: "Mitschriften HUB", buttons: ["Deinstallieren", "Abbrechen"], defaultId: 1, cancelId: 1, noLink: true,
-    message: "Mitschriften wirklich deinstallieren?", detail: "Entfernt werden nur die Programmdateien. Deine Mitschriften, Ordner und Einstellungen bleiben erhalten." });
+ipcMain.handle("hub:uninstall", async (e, id) => {
+  const a = appById(id);
+  const r = dialog.showMessageBoxSync(hubWin, { type: "warning", title: "HUB", buttons: ["Deinstallieren", "Abbrechen"], defaultId: 1, cancelId: 1, noLink: true,
+    message: a.name + " wirklich deinstallieren?", detail: "Entfernt werden nur die Programmdateien. Deine Mitschriften, Ordner und Einstellungen bleiben erhalten." });
   if (r !== 0) return { ok: false, cancelled: true };
-  inst().uninstallAll();
-  return { ok: true, local: localInfo() };
+  inst(id).uninstallAll();
+  return { ok: true, local: localInfo(id) };
 });
-ipcMain.handle("hub:chooseDir", async () => {
-  if (inst().state()) return { ok: false, error: "Der Ordner lässt sich nur ändern, solange nichts installiert ist." };
-  const r = await dialog.showOpenDialog(hubWin, { title: "Installationsordner wählen", defaultPath: installDir(), properties: ["openDirectory", "createDirectory"] });
+ipcMain.handle("hub:chooseDir", async (e, id) => {
+  if (inst(id).state()) return { ok: false, error: "Der Ordner lässt sich nur ändern, solange die App nicht installiert ist." };
+  const r = await dialog.showOpenDialog(hubWin, { title: "Installationsordner wählen", defaultPath: installDir(id), properties: ["openDirectory", "createDirectory"] });
   if (r.canceled || !r.filePaths[0]) return { ok: false, cancelled: true };
-  setCfg({ dir: path.join(r.filePaths[0], "Mitschriften") });
-  return { ok: true, local: localInfo() };
+  setCfg({ dirs: Object.assign({}, cfg().dirs, { [id]: path.join(r.filePaths[0], appById(id).name) }) });
+  return { ok: true, local: localInfo(id) };
 });
-ipcMain.handle("hub:openDir", () => { const d = installDir(); fs.mkdirSync(d, { recursive: true }); shell.openPath(d); });
-ipcMain.handle("hub:openRepo", () => shell.openExternal("https://github.com/" + REPO));
-ipcMain.handle("hub:launch", () => {
-  const I = inst(), st = I.state();
-  if (!st) return { ok: false, error: "Mitschriften ist noch nicht installiert." };
+ipcMain.handle("hub:openDir", (e, id) => { const d = installDir(id); fs.mkdirSync(d, { recursive: true }); shell.openPath(d); });
+ipcMain.handle("hub:openUrl", (e, url) => { if (/^https:\/\/github\.com\//.test(url)) shell.openExternal(url); });
+ipcMain.handle("hub:launch", (e, id) => {
+  const a = appById(id), I = inst(id), st = I.state();
+  if (!st) return { ok: false, error: a.name + " ist noch nicht installiert." };
   const chk = I.verify(st);
   if (!chk.ok) return { ok: false, error: "Die Installation ist unvollständig (" + chk.broken.length + " Dateien fehlen). Bitte „Reparieren“ wählen.", broken: true };
-  createAppWindow();
-  if (hubWin) hubWin.close();
+  launch(a, st);
   return { ok: true };
 });
 
-/* ================= Die Mitschriften-App ================= */
+/* ================= Startbildschirm und App-Fenster ================= */
+function showSplash(a, st) {
+  const w = 520, h = 330;
+  splashWin = new BrowserWindow({ width: w, height: h, frame: false, resizable: false, movable: true, show: false, transparent: true, skipTaskbar: false,
+    title: a.name, icon: appIcon(a), alwaysOnTop: true, center: true, backgroundColor: "#00000000",
+    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true } });
+  const logo = "data:image/svg+xml;base64," + fs.readFileSync(path.join(__dirname, "assets", a.id + ".svg")).toString("base64");
+  splashWin.loadFile(path.join(__dirname, "splash.html"), { query: { name: a.name, tag: a.tagline, v: st.version, repo: a.repo, logo, hub: HUB_VERSION } });
+  splashWin.once("ready-to-show", () => splashWin.show());
+  splashWin.on("closed", () => { splashWin = null; });
+}
+function launch(a, st) {
+  runningApp = a;
+  showSplash(a, st);
+  const t0 = Date.now();
+  createAppWindow(a, show => {
+    // Startbildschirm mindestens 2 Sekunden zeigen
+    setTimeout(() => {
+      if (appWin) show();
+      if (splashWin) splashWin.close();
+    }, Math.max(0, 2000 - (Date.now() - t0)));
+  });
+  if (hubWin) hubWin.close();
+}
+
 const winState = () => path.join(app.getPath("userData"), "fenster.json");
 function loadWinState() { try { return JSON.parse(fs.readFileSync(winState(), "utf8")); } catch (e) { return { width: 1400, height: 900, maximized: true }; } }
 function saveWinState() {
@@ -122,11 +152,11 @@ function saveWinState() {
   try { fs.writeFileSync(winState(), JSON.stringify(Object.assign({}, appWin.isMaximized() ? loadWinState() : appWin.getBounds(), { maximized: appWin.isMaximized() }))); } catch (e) {}
 }
 let protocolReady = false;
-function createAppWindow() {
+function createAppWindow(a, onReady) {
   if (!protocolReady) {
     protocolReady = true;
     protocol.handle("app", req => {
-      const root = installDir();
+      const root = installDir(runningApp.id);
       const u = new URL(req.url);
       const file = path.normalize(path.join(root, decodeURIComponent(u.pathname)));
       if (!file.startsWith(path.normalize(root))) return new Response("", { status: 403 });
@@ -136,16 +166,16 @@ function createAppWindow() {
   const st = loadWinState();
   appWin = new BrowserWindow({
     x: st.x, y: st.y, width: st.width || 1400, height: st.height || 900, minWidth: 640, minHeight: 480,
-    title: "Mitschriften", icon, backgroundColor: "#eef1f5", show: false, autoHideMenuBar: true,
+    title: a.name, icon: appIcon(a), backgroundColor: "#eef1f5", show: false, autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false, sandbox: false, spellcheck: true }
   });
-  if (st.maximized) appWin.maximize();
-  appWin.once("ready-to-show", () => appWin.show());
+  // erst zeigen, wenn der Startbildschirm fertig ist (maximize() würde das Fenster sofort zeigen)
+  appWin.once("ready-to-show", () => onReady(() => { if (st.maximized) appWin.maximize(); appWin.show(); }));
   appWin.on("close", saveWinState);
-  appWin.on("closed", () => { appWin = null; if (!hubWin) app.quit(); });
+  appWin.on("closed", () => { appWin = null; if (splashWin) splashWin.close(); if (!hubWin) app.quit(); });
   appWin.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https?:|^mailto:/i.test(url)) { shell.openExternal(url); return { action: "deny" }; }
-    return { action: "allow", overrideBrowserWindowOptions: { autoHideMenuBar: true, icon } };
+    return { action: "allow", overrideBrowserWindowOptions: { autoHideMenuBar: true, icon: appIcon(a) } };
   });
   appWin.webContents.on("will-navigate", (e, url) => { if (!url.startsWith("app://")) { e.preventDefault(); if (/^https?:/i.test(url)) shell.openExternal(url); } });
   // F10/F11 gehören im AVR-Simulator zum Schrittbetrieb (wie Microchip Studio)
@@ -155,7 +185,7 @@ function createAppWindow() {
       appWin.webContents.send("fkey", input.key + "|" + (input.shift ? 1 : 0));
     }
   });
-  appWin.loadURL("app://mitschriften/index.html");
+  appWin.loadURL("app://mitschriften/index.html");   // Adresse bleibt gleich, damit gespeicherte Daten erhalten bleiben
 }
 
 // Eingabedialog für window.prompt (gibt es in Electron sonst nicht)
@@ -164,7 +194,7 @@ ipcMain.on("prompt-done", (e, v) => { const f = pending.get(e.sender.id); if (f)
 ipcMain.on("prompt", (event, message, def) => {
   const parent = BrowserWindow.fromWebContents(event.sender);
   const p = new BrowserWindow({ parent, modal: true, width: 440, height: 190, resizable: false, minimizable: false, maximizable: false, show: false,
-    title: "Mitschriften", autoHideMenuBar: true, icon, backgroundColor: "#ffffff",
+    title: runningApp ? runningApp.name : "HUB", autoHideMenuBar: true, icon, backgroundColor: "#ffffff",
     webPreferences: { preload: path.join(__dirname, "prompt-preload.js"), contextIsolation: true, nodeIntegration: false } });
   let answered = false;
   const done = v => { if (answered) return; answered = true; event.returnValue = v; if (!p.isDestroyed()) p.destroy(); refocus(parent); };
@@ -177,13 +207,13 @@ ipcMain.on("prompt", (event, message, def) => {
 function refocus(w) { if (!w || w.isDestroyed()) return; w.blur(); w.focus(); w.webContents.focus(); setTimeout(() => { if (!w.isDestroyed()) w.webContents.focus(); }, 50); }
 ipcMain.on("alert", (event, message) => {
   const w = BrowserWindow.fromWebContents(event.sender);
-  dialog.showMessageBoxSync(w, { type: "none", title: "Mitschriften", message: String(message == null ? "" : message), buttons: ["OK"], noLink: true });
+  dialog.showMessageBoxSync(w, { type: "none", title: runningApp ? runningApp.name : "HUB", message: String(message == null ? "" : message), buttons: ["OK"], noLink: true });
   event.returnValue = true; refocus(w);
 });
 ipcMain.on("toggle-fullscreen", event => { const w = BrowserWindow.fromWebContents(event.sender); if (w) w.setFullScreen(!w.isFullScreen()); });
 ipcMain.on("confirm", (event, message) => {
   const w = BrowserWindow.fromWebContents(event.sender);
-  const r = dialog.showMessageBoxSync(w, { type: "question", title: "Mitschriften", message: String(message == null ? "" : message), buttons: ["OK", "Abbrechen"], defaultId: 0, cancelId: 1, noLink: true });
+  const r = dialog.showMessageBoxSync(w, { type: "question", title: runningApp ? runningApp.name : "HUB", message: String(message == null ? "" : message), buttons: ["OK", "Abbrechen"], defaultId: 0, cancelId: 1, noLink: true });
   event.returnValue = r === 0; refocus(w);
 });
 // „Drucken“ = als PDF speichern
@@ -200,7 +230,7 @@ ipcMain.handle("print-pdf", async (event, title) => {
 });
 
 // Flashen auf den echten Arduino mit avrdude aus dem Feature „AVR-Assembler & Arduino“
-const avrDir = () => path.join(installDir(), "features", "avr", "tools");
+const avrDir = () => path.join(installDir(runningApp ? runningApp.id : "skriva"), "features", "avr", "tools");
 ipcMain.handle("avr-ports", () => new Promise(res => {
   if (process.platform !== "win32") return res([]);
   const ps = "[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-CimInstance Win32_PnPEntity | Where-Object { $_.Name -match '\\(COM\\d+\\)' } | ForEach-Object { $_.Name }";
@@ -251,6 +281,7 @@ app.whenReady().then(() => {
   // Ordnerzugriff, Zwischenablage, Benachrichtigungen usw. wie in Chrome erlauben
   session.defaultSession.setPermissionRequestHandler((wc, perm, cb) => cb(true));
   session.defaultSession.setPermissionCheckHandler(() => true);
+  migrate();
   createHub();
 });
 app.on("window-all-closed", () => app.quit());

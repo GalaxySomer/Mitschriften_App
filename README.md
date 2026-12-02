@@ -1,21 +1,21 @@
-# Mitschriften
+# Skriva
 
-Mitschriften ist ein Programm für Vorlesungs-Mitschriften mit Formeln, Tabellen, Zeichnungen, Lern-Apps, Gesetzen, Kalender, Python und AVR-Assembler mit Arduino-Simulation.
+Skriva (früher „Mitschriften“) ist ein Programm für Vorlesungs-Mitschriften mit Formeln, Tabellen, Zeichnungen, Lern-Apps, Gesetzen, Kalender, Python und AVR-Assembler mit Arduino-Simulation.
 
-Unter Windows wird es über den **Mitschriften HUB** installiert, aktualisiert und gestartet. Der HUB lädt die Programmdateien direkt aus diesem Repository.
+Unter Windows wird es über den **HUB** installiert, aktualisiert und gestartet. Der HUB ist ein Starter für mehrere Apps (Skriva ist die erste) und lädt die Programmdateien direkt aus diesem Repository.
 
 ## Für Benutzer
 
-1. `Mitschriften-HUB.exe` starten (aus der ZIP-Datei).
-2. Beim ersten Start die gewünschten Features ankreuzen und **Installieren** klicken.
-3. **▶ Mitschriften starten**.
+1. `HUB.exe` starten (aus der ZIP-Datei).
+2. Beim ersten Start die gewünschten Features von Skriva ankreuzen und **Installieren** klicken.
+3. **Öffnen**. Ein kurzer Startbildschirm zeigt Version und Quelle, dann startet Skriva.
 
 Im HUB kannst du später:
 - **Updates** installieren: Beim Start sucht der HUB auf GitHub nach einer neuen Version und zeigt an, welche Features sich geändert haben.
 - **Features** installieren oder entfernen: Haken setzen oder entfernen und **Änderungen übernehmen**. Deine Mitschriften bleiben dabei immer erhalten.
 - Eine beschädigte Installation **reparieren**.
 
-Installiert wird nach `%LOCALAPPDATA%\Mitschriften\app`. Einstellungen und im Browser-Speicher abgelegte Mitschriften liegen wie beim bisherigen Programm in `%APPDATA%\Mitschriften`.
+Installiert wird nach `%LOCALAPPDATA%\HUB\apps\skriva`. Einstellungen und im Browser-Speicher abgelegte Mitschriften liegen wie beim bisherigen Programm in `%APPDATA%\Mitschriften`.
 
 ## Aufbau
 
@@ -28,7 +28,9 @@ app/
     css/  js/
   features/<id>/          ein Ordner je Feature
     css/  js/  data/  tools/
-hub/                      Mitschriften HUB (Electron): Installer, Updater und Starter
+hub/                      HUB (Electron): Installer, Updater und Starter für mehrere Apps
+  apps.json               Liste der Apps (Name, Repository, Zweig, Farbe); neue Apps hier eintragen
+  splash.html             Startbildschirm vor dem Start einer App
   lib/assemble.js         setzt Kern + installierte Features zur index.html zusammen
   lib/installer.js        lädt Dateien von GitHub, prüft Prüfsummen, installiert/entfernt Features
 tools/build.js            erzeugt app/manifest.json und dist/mitschriften.html (alles in einer Datei)
@@ -79,4 +81,4 @@ npm install
 npx electron-builder --win portable --x64
 ```
 
-Ergebnis: `hub/dist/Mitschriften-HUB.exe`. `build-seticon.cjs` setzt danach Symbol und Versionsinfo (siehe Kommentar in der Datei).
+Ergebnis: `hub/dist/HUB.exe`. `build-seticon.cjs` setzt danach Symbol und Versionsinfo (siehe Kommentar in der Datei).

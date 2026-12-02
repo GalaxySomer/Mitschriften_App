@@ -1,17 +1,22 @@
-# Mitschriften – Anleitung
+# Skriva – Anleitung
 
-**Starten (Windows):** `Mitschriften-HUB.exe` starten und auf **▶ Mitschriften starten** klicken. Mitschriften läuft unter Windows nur über den HUB.
+Skriva ist das Programm für Mitschriften (früher „Mitschriften“). Deine Mitschriften, Ordner und Einstellungen bleiben dieselben.
 
-## Mitschriften HUB (Installieren, Updates, Features)
-Der **Mitschriften HUB** installiert, aktualisiert und startet Mitschriften. Die Programmdateien kommen direkt aus dem GitHub-Repository **GalaxySomer/Mitschriften_App**.
-- **Erster Start:** Der HUB prüft, ob Mitschriften installiert ist. Wenn nicht, zeigt er alle Features zum Ankreuzen. Das Grundprogramm ist immer dabei, alles andere ist frei wählbar. **Installieren** lädt nur die gewählten Teile.
-- **Starten:** **▶ Mitschriften starten** öffnet das Programm. Der HUB schließt sich dabei.
-- **Updates:** Bei jedem Start fragt der HUB bei GitHub nach. Gibt es eine neue Version, erscheint oben ein blauer Hinweis mit den geänderten Features und **Jetzt aktualisieren**. Geladen werden nur die Dateien, die sich wirklich geändert haben. Jede Datei wird mit ihrer Prüfsumme kontrolliert. **⟳ Nach Updates suchen** fragt sofort nach.
-- **Features installieren oder entfernen:** In der Liste Haken setzen oder entfernen und **Änderungen übernehmen**. Braucht ein Feature ein anderes (Catch-up braucht Kalender und Lern-Apps), wird das automatisch mit ausgewählt bzw. nach Rückfrage mit entfernt. Deine Mitschriften bleiben immer erhalten. Fehlt ein Feature, zeigen Blöcke daraus (z. B. ein Assembler-Block) einen Hinweis, ihr Inhalt bleibt aber gespeichert und ist nach dem Installieren wieder da.
-- **Reparieren:** Fehlen Programmdateien, bietet der HUB **Reparieren** an.
+**Starten (Windows):** `HUB.exe` starten und bei **Skriva** auf **Öffnen** klicken. Skriva läuft unter Windows nur über den HUB.
+
+## Der HUB (Installieren, Updates, Features)
+Der **HUB** ist ein Starter für mehrere Apps, ähnlich wie die Creative Cloud. Skriva ist die erste App darin, weitere können später dazukommen. Der HUB installiert, aktualisiert und startet die Apps. Die Programmdateien kommen direkt aus dem GitHub-Repository der jeweiligen App, bei Skriva aus **GalaxySomer/Mitschriften_App**.
+- **Aufbau:** Links die Seitenleiste mit **Alle Apps**, **Updates** (mit Zahl, wenn es welche gibt), **Über den HUB** und deinen installierten Apps. Rechts die App-Liste: oben die hervorgehobene App, darunter **Installiert**, **Verfügbar** und **Demnächst**.
+- **Erster Start:** Ist noch nichts installiert, öffnet der HUB gleich die Seite von Skriva mit allen Features zum Ankreuzen. Das Grundprogramm ist immer dabei, alles andere ist frei wählbar. **Installieren** lädt nur die gewählten Teile.
+- **Starten:** **Öffnen** (bzw. **▶ Öffnen**). Zuerst erscheint kurz ein Startbildschirm mit dem Skriva-Logo, der Version und dem GitHub-Repository, aus dem das Programm kommt. Danach öffnet sich Skriva und der HUB schließt sich.
+- **Updates:** Bei jedem Start fragt der HUB bei GitHub nach. Gibt es eine neue Version, zeigt die App ein gelbes **Update**-Schild, unter **Updates** steht sie mit den geänderten Features. **Aktualisieren** lädt nur die Dateien, die sich wirklich geändert haben. Jede Datei wird mit ihrer Prüfsumme kontrolliert. **⟳ Prüfen** unten links fragt sofort nach.
+- **Features installieren oder entfernen:** Beim Klick auf die App (oder **⋯ → Details & Features**) öffnet sich ihre Seite. Unter **Features** Haken setzen oder entfernen und **Änderungen übernehmen**. Braucht ein Feature ein anderes (Catch-up braucht Kalender und Lern-Apps), wird das automatisch mit ausgewählt bzw. nach Rückfrage mit entfernt. Deine Mitschriften bleiben immer erhalten. Fehlt ein Feature, zeigen Blöcke daraus (z. B. ein Assembler-Block) einen Hinweis, ihr Inhalt bleibt aber gespeichert und ist nach dem Installieren wieder da.
+- **Info:** Der Reiter **Info** zeigt installierte und neueste Version, Installationsdatum, Quelle (GitHub-Link), Commit und Installationsordner.
+- **⋯-Menü:** Nach Updates suchen, Installationsordner öffnen, Reparieren, Auf GitHub ansehen, Deinstallieren.
+- **Reparieren:** Fehlen Programmdateien, zeigt die App **Reparatur nötig** und den Knopf **Reparieren**.
 - **Ohne Internet** lässt sich eine vorhandene Installation trotzdem starten. Nur Installieren und Updates brauchen Internet.
-- **Ordner:** Das Programm liegt in `%LOCALAPPDATA%\Mitschriften\app` (vor der ersten Installation unten mit **Ordner ändern** wählbar). Einstellungen und „im Browser“ gespeicherte Mitschriften liegen wie beim bisherigen Programm in `%APPDATA%\Mitschriften`, sie werden übernommen.
-- **Deinstallieren** (unten rechts) entfernt nur die Programmdateien, nicht deine Mitschriften.
+- **Ordner:** Skriva liegt in `%LOCALAPPDATA%\HUB\apps\skriva` (vor der ersten Installation unter **Info → ändern** wählbar). Eine Installation des alten Mitschriften HUB wird beim ersten Start automatisch dorthin übernommen. Einstellungen und „im Browser“ gespeicherte Mitschriften liegen weiter in `%APPDATA%\Mitschriften`.
+- **Deinstallieren** (**⋯ → Deinstallieren**) entfernt nur die Programmdateien, nicht deine Mitschriften.
 - **Beim ersten Start** zeigt Windows eventuell „Der Computer wurde durch Windows geschützt“, weil der HUB nicht signiert ist. Dann **Weitere Informationen → Trotzdem ausführen** klicken.
 
 ### Im Programm

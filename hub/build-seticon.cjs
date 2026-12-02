@@ -1,6 +1,6 @@
 // Nach dem ersten electron-builder-Lauf: Symbol und Versionsinfo in die exe schreiben, dann mit --prepackaged dist/win-unpacked neu verpacken
 const ResEdit = require("resedit"), PE = require("pe-library"), fs = require("fs");
-const exePath = "dist/win-unpacked/Mitschriften HUB.exe";
+const exePath = "dist/win-unpacked/HUB.exe";
 const exe = PE.NtExecutable.from(fs.readFileSync(exePath), { ignoreCert: true });
 const res = PE.NtExecutableResource.from(exe);
 const ico = ResEdit.Data.IconFile.from(fs.readFileSync("dist/.icon-ico/icon.ico"));
@@ -9,8 +9,8 @@ const gid = groups.length ? groups[0].id : 1, lang = groups.length ? groups[0].l
 ResEdit.Resource.IconGroupEntry.replaceIconsForResource(res.entries, gid, lang, ico.icons.map(i => i.data));
 const vi = ResEdit.Resource.VersionInfo.fromEntries(res.entries)[0];
 if (vi) {
-  vi.setStringValues({ lang: 1033, codepage: 1200 }, { FileDescription: "Mitschriften HUB", ProductName: "Mitschriften HUB", CompanyName: "Mitschriften", OriginalFilename: "Mitschriften-HUB.exe", InternalName: "Mitschriften HUB", LegalCopyright: "" });
-  vi.setFileVersion(1, 0, 0, 0); vi.setProductVersion(1, 0, 0, 0);
+  vi.setStringValues({ lang: 1033, codepage: 1200 }, { FileDescription: "HUB", ProductName: "HUB", CompanyName: "HUB", OriginalFilename: "HUB.exe", InternalName: "HUB", LegalCopyright: "" });
+  vi.setFileVersion(2, 0, 0, 0); vi.setProductVersion(2, 0, 0, 0);
   vi.outputToResourceEntries(res.entries);
 }
 res.outputResource(exe);

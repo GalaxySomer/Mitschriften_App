@@ -46,7 +46,7 @@ function setMode(m) {
   if (document.body.dataset.mode === "pdf" && m !== "pdf" && typeof PdfEdit !== "undefined") PdfEdit.leaving();
   if (document.body.dataset.mode === "cal" && m !== "cal" && typeof Kalender !== "undefined") Kalender.leaving();
   document.body.dataset.mode = m;
-  if (m !== "doc") document.title = "Mitschriften";
+  if (m !== "doc") document.title = "Skriva";
 }
 
 function collect() {
@@ -72,7 +72,7 @@ function makeMissingBlock(data) {
   const el = blockShell("missing-block", name);
   const box = document.createElement("div");
   box.className = "missing-box";
-  box.innerHTML = "🧩 Dieser Block gehört zum Feature <b>" + esc(name) + "</b>, das nicht installiert ist. Du kannst es im Mitschriften-HUB unter „Features“ installieren. Der Inhalt bleibt erhalten.";
+  box.innerHTML = "🧩 Dieser Block gehört zum Feature <b>" + esc(name) + "</b>, das nicht installiert ist. Du kannst es im HUB unter „Features“ installieren. Der Inhalt bleibt erhalten.";
   el.appendChild(box);
   const keep = JSON.parse(JSON.stringify(data));
   delete keep.margin;

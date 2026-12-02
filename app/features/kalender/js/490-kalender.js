@@ -209,7 +209,7 @@ const Kalender = (() => {
     setMode("cal");
     if (innerWidth < 1800 && !document.body.classList.contains("tools-closed")) { setToolsOpen(false); lsSet("mitschriften-cal-tools", "1"); }
     renderTree();
-    document.title = "Kalender – Mitschriften";
+    document.title = "Kalender – Skriva";
     render();
   }
   function render() {

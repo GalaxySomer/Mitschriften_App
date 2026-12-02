@@ -21,6 +21,7 @@ function collect(fid, dir) {
   for (const p of list(path.join(dir, "js"))) if (p.endsWith(".js")) files.push({ path: rel(p), feature: fid, type: "js" });
   for (const p of list(path.join(dir, "data"))) files.push({ path: rel(p), feature: fid, type: "data", id: path.basename(p).replace(/\.[^.]+$/, "") });
   for (const p of list(path.join(dir, "tools"))) files.push({ path: rel(p), feature: fid, type: "tool" });
+  for (const p of list(path.join(dir, "assets"))) files.push({ path: rel(p), feature: fid, type: "asset" });
 }
 collect("core", path.join(APP, "core"));
 files.push({ path: "index.template.html", feature: "core", type: "template" });
@@ -31,7 +32,7 @@ for (const f of meta.features) if (f.id !== "core") {
 // Ladereihenfolge: Nummer vor dem Dateinamen (über alle Features hinweg)
 const num = p => parseInt(path.basename(p), 10) || 0;
 files.sort((a, b) => (a.type === b.type ? num(a.path) - num(b.path) : 0));
-const typeOrder = { template: 0, css: 1, data: 2, js: 3, tool: 4 };
+const typeOrder = { template: 0, css: 1, data: 2, js: 3, tool: 4, asset: 5 };
 files.sort((a, b) => typeOrder[a.type] - typeOrder[b.type] || num(a.path) - num(b.path) || a.path.localeCompare(b.path));
 for (const f of files) {
   const buf = fs.readFileSync(path.join(APP, f.path));

@@ -1,7 +1,7 @@
 {
-  "app": "Mitschriften",
+  "app": "Skriva",
   "features": [
-    { "id": "core", "name": "Grundprogramm", "required": true, "icon": "📒",
+    { "id": "core", "name": "Grundprogramm", "required": true, "icon": "✦",
       "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln, Tabellen mit Formeln, Bilder, Erklärungsboxen, Inhaltsverzeichnis, Verlinken, Randnotizen und PDF-Export." },
     { "id": "zeichnen", "name": "Zeichnen", "icon": "✏️", "desc": "Zeichnung-Block: Freihand, Linien, Pfeile, Formen, Koordinatenachsen und Text." },
     { "id": "diagramme", "name": "Diagramme & Grafik-Werkzeug", "icon": "📈", "desc": "Koordinatensystem mit Funktionen, Säulen-, Linien- und Kreisdiagramme und das Grafik-Werkzeug für Wirtschaft und Mathe." },
