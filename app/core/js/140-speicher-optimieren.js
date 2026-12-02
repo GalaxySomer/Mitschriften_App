@@ -44,7 +44,7 @@ const PackTool = (() => {
       ${Pack.can ? "" : "<p class='small' style='color:var(--danger)'>Dieser Browser kann nicht komprimieren. Mit einem aktuellen Chrome, Edge oder Firefox geht es.</p>"}
       <div class="pk-stats"><b>${s.files.length}</b> Dateien, zusammen <b>${size(s.total)}</b>, davon <b>${s.packed}</b> schon komprimiert.</div>
       <div class="pk-prog small"></div>
-      <p class="small">Komprimierte Dateien lassen sich nur mit dieser Version von Mitschriften öffnen, nicht mehr mit einem Texteditor. Mit „Alle entpacken“ machst du das jederzeit rückgängig.</p>
+      <p class="small">Komprimierte Dateien lassen sich nur mit dieser Version von Skriva öffnen, nicht mehr mit einem Texteditor. Mit „Alle entpacken“ machst du das jederzeit rückgängig.</p>
       <div class="cd-acts"><button class="primary pk-go">${on ? "Jetzt alle Dateien komprimieren" : "Alle Dateien entpacken"}</button><span class="ab-spacer"></span><button class="pk-close">Schließen</button></div>`;
     const go = box.querySelector(".pk-go");
     box.querySelector(".pk-on").onchange = e => { Pack.set(e.target.checked); go.textContent = e.target.checked ? "Jetzt alle Dateien komprimieren" : "Alle Dateien entpacken"; };

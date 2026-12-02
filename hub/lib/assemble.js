@@ -30,9 +30,12 @@ function assemble(manifest, installed, read, opts = {}) {
   scripts.unshift("<script>window.MS_APP = " + JSON.stringify(info) + ";</script>");
 
   const tpl = read(manifest.files.find(f => f.type === "template").path);
-  return tpl.replace("<!--@STYLES-->", () => styles.join("\n"))
+  let html = tpl.replace("<!--@STYLES-->", () => styles.join("\n"))
             .replace("<!--@DATA-->", () => data.join("\n"))
             .replace("<!--@SCRIPTS-->", () => scripts.join("\n"));
+  // Browser-Version in einer Datei: Bilder (SVG) direkt einbetten
+  if (opts.inline) html = html.replace(/src="((?:core|features)\/[^"]+\.svg)"/g, (m, p) => 'src="data:image/svg+xml;base64,' + Buffer.from(read(p)).toString("base64") + '"');
+  return html;
 }
 
 // Features mit allen Abhängigkeiten (z. B. Catch-up braucht Kalender und Lern-Apps)

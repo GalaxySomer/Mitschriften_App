@@ -20,7 +20,7 @@ const AvrFlash = (() => {
     if (/not in sync|not responding|stk500_getsync|stk500_recv|protocol expects sync|timeout/i.test(L)) return "Der Arduino antwortet nicht. Meist ist es der falsche COM-Port oder die falsche Baudrate (Uno: 115200, alter Nano: 57600). Hilft das nicht, einmal kurz die Reset-Taste drücken und nochmal flashen.";
     if (/signature.*(mismatch|doesn'?t match|expected)/i.test(L)) return "Am Port hängt ein anderer Chip als der ATmega328P. Prüfe das Board oder die Einstellung „Prozessor“.";
     if (/verification error|mismatch at/i.test(L)) return "Beim Prüfen nach dem Schreiben stimmte der Flash nicht. Nochmal versuchen, eventuell mit kürzerem oder anderem USB-Kabel.";
-    if (/avrdude\.exe fehlt|ENOENT/i.test(L)) return "avrdude wurde nicht gefunden. Bitte im Mitschriften-HUB „Reparieren“ wählen oder das Feature „AVR-Assembler & Arduino“ neu installieren.";
+    if (/avrdude\.exe fehlt|ENOENT/i.test(L)) return "avrdude wurde nicht gefunden. Bitte im HUB „Reparieren“ wählen oder das Feature „AVR-Assembler & Arduino“ neu installieren.";
     return "";
   }
 
@@ -42,7 +42,7 @@ const AvrFlash = (() => {
         '<div class="af-status small"></div><pre class="af-log" hidden></pre>' +
         '<div class="play-acts"><button class="af-logbtn" title="Ausgabe des letzten Flashens anzeigen (wie „Logfile des Flashens“)">📄 Logfile</button><button class="af-close">Schließen</button><button class="af-go code-run">⚡ Flashen</button></div>'
       :
-        '<p>Flashen auf einen echten Arduino geht unter Windows, wenn Mitschriften über den <b>Mitschriften HUB</b> gestartet wird. Dort ist avrdude enthalten.</p>' +
+        '<p>Flashen auf einen echten Arduino geht unter Windows, wenn Skriva über den <b>HUB</b> gestartet wird. Dort ist avrdude enthalten.</p>' +
         '<p class="small">Im Browser kannst du die HEX-Datei speichern und wie mit <code>program.bat</code> von Hand flashen:</p>' +
         '<pre class="af-log">' + esc(cmdOf(c, name)) + "</pre>" +
         '<div class="play-acts"><button class="af-close">Schließen</button><button class="af-copy">Befehl kopieren</button><button class="af-hex code-run">⤓ HEX speichern</button></div>');

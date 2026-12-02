@@ -70,7 +70,7 @@ const PdfEdit = (() => {
       for (let i = 0; i <= viewDir.length; i++) expanded.add(pkey(viewDir.slice(0, i)));
       build();
       renderTree();
-      document.title = noteName(baseOf(path)) + " – Mitschriften";
+      document.title = noteName(baseOf(path)) + " – Skriva";
     } catch (e) {
       S = null;
       v.innerHTML = '<div class="pdf-loading err"></div>';
@@ -509,9 +509,9 @@ const PdfEdit = (() => {
     });
     if (any) {
       // Original und Anmerkungen anhängen, damit man später weiter bearbeiten kann
-      await out.attach(st.orig, ORIG, { mimeType: "application/pdf", description: "Original ohne Anmerkungen (Mitschriften)" });
+      await out.attach(st.orig, ORIG, { mimeType: "application/pdf", description: "Original ohne Anmerkungen (Skriva)" });
       await out.attach(new TextEncoder().encode(JSON.stringify({ app: "mitschriften-pdf", version: 1, pages: st.pages.map(p => p.objs) })), ANNOT,
-        { mimeType: "application/json", description: "Anmerkungen (Mitschriften)" });
+        { mimeType: "application/json", description: "Anmerkungen (Skriva)" });
     }
     return await out.save();
   }

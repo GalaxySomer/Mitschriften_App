@@ -2,259 +2,456 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Mitschriften HUB</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>HUB</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:">
 <style>
-  :root { --bg: #eef1f5; --card: #fff; --text: #1f2933; --muted: #6b7785; --line: #d5dbe3; --accent: #2f6fde; --accent-soft: #e5eefc;
-          --ok: #1d7a43; --ok-soft: #e4f5ea; --warn: #8a5a00; --warn-soft: #fff4d6; --err: #a3281b; --err-soft: #fdecea; }
+  :root {
+    --side: #15171e; --side-2: #1d2029; --side-text: #c9cdd8; --side-muted: #7d8394;
+    --bg: #f4f5f8; --card: #ffffff; --text: #1b1e27; --muted: #697083; --line: #e3e6ed; --line-2: #d3d8e2;
+    --accent: #4f5dff; --accent-2: #6a47ff; --accent-soft: #eceeff;
+    --ok: #12804a; --ok-soft: #e3f6ec; --warn: #9a6200; --warn-soft: #fff3d9; --err: #b4261a; --err-soft: #fdeceb;
+    --radius: 14px; --shadow: 0 1px 2px rgba(20,24,40,.05), 0 4px 14px rgba(20,24,40,.05);
+  }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
-  body { font: 14px/1.45 "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); display: flex; flex-direction: column; }
-  button { font: inherit; border: 1px solid var(--line); background: #fff; color: var(--text); border-radius: 8px; padding: 7px 14px; cursor: pointer; }
-  button:hover:not(:disabled) { border-color: var(--accent); }
+  body { font: 13.5px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: var(--text); background: var(--bg);
+         display: grid; grid-template-columns: 232px 1fr; overflow: hidden; }
+  button { font: inherit; color: inherit; cursor: pointer; }
   button:disabled { opacity: .5; cursor: default; }
-  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
-  button.primary:hover:not(:disabled) { background: #245bc0; }
-  button.link { border: 0; background: none; color: var(--accent); padding: 4px 6px; }
-  button.danger { color: var(--err); }
-  header { display: flex; align-items: center; gap: 12px; padding: 14px 24px; background: #fff; border-bottom: 1px solid var(--line); }
-  header .logo { font-size: 26px; }
-  header h1 { font-size: 18px; margin: 0; }
-  header .sub { color: var(--muted); font-size: 12.5px; }
-  header .sp { flex: 1; }
-  main { flex: 1; overflow: auto; padding: 20px 24px 28px; display: flex; flex-direction: column; gap: 16px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
-  .hero { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-  .hero .txt { flex: 1; min-width: 260px; }
-  .hero h2 { margin: 0 0 4px; font-size: 20px; }
-  .hero p { margin: 0; color: var(--muted); }
-  #btnStart { font-size: 16px; padding: 12px 26px; border-radius: 10px; }
-  .banner { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 10px; flex-wrap: wrap; }
+  .btn { border: 1px solid var(--line-2); background: #fff; border-radius: 99px; padding: 7px 16px; font-weight: 600; transition: background .12s, border-color .12s; white-space: nowrap; }
+  .btn:hover:not(:disabled) { border-color: #a9b1c4; background: #fafbfd; }
+  .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent; color: #fff; box-shadow: 0 3px 10px rgba(79,93,255,.25); }
+  .btn.primary:hover:not(:disabled) { filter: brightness(1.06); background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+  .btn.ghost { border-color: transparent; background: transparent; color: var(--muted); padding: 7px 10px; }
+  .btn.ghost:hover:not(:disabled) { background: #eceef3; border-color: transparent; color: var(--text); }
+  .btn.big { padding: 10px 24px; font-size: 14.5px; }
+  .btn.icon { width: 34px; height: 34px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+  .link { border: 0; background: none; color: var(--accent); padding: 0; font-weight: 600; }
+  .link:hover { text-decoration: underline; }
+
+  /* ---------- Seitenleiste ---------- */
+  aside { background: var(--side); color: var(--side-text); display: flex; flex-direction: column; padding: 18px 12px 14px; gap: 4px; -webkit-user-select: none; user-select: none; }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px 20px; }
+  .brand img { width: 34px; height: 34px; }
+  .brand b { font-size: 17px; letter-spacing: 2px; color: #fff; }
+  .brand small { display: block; color: var(--side-muted); font-size: 11.5px; letter-spacing: 0; font-weight: 400; }
+  .nav { display: flex; align-items: center; gap: 12px; border: 0; background: none; color: var(--side-text); padding: 9px 12px; border-radius: 10px; text-align: left; font-weight: 500; }
+  .nav svg { width: 18px; height: 18px; flex: none; opacity: .85; }
+  .nav:hover { background: var(--side-2); color: #fff; }
+  .nav.on { background: #262a36; color: #fff; box-shadow: inset 3px 0 0 #8a95ff; }
+  .nav .badge { margin-left: auto; background: #ff5f6d; color: #fff; font-size: 11px; font-weight: 700; padding: 0 7px; border-radius: 99px; line-height: 18px; }
+  .side-sec { color: var(--side-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; padding: 16px 12px 6px; }
+  .side-app { display: flex; align-items: center; gap: 10px; border: 0; background: none; color: var(--side-text); padding: 7px 12px; border-radius: 10px; text-align: left; }
+  .side-app img { width: 22px; height: 22px; }
+  .side-app:hover { background: var(--side-2); color: #fff; }
+  .side-app.on { background: #262a36; color: #fff; }
+  .side-app .dot { margin-left: auto; width: 7px; height: 7px; border-radius: 50%; background: #ffb547; }
+  .side-foot { margin-top: auto; padding: 12px 12px 0; border-top: 1px solid #262a36; color: var(--side-muted); font-size: 11.5px; display: flex; justify-content: space-between; align-items: center; }
+  .side-foot button { border: 0; background: none; color: var(--side-muted); padding: 0; }
+  .side-foot button:hover { color: #fff; }
+
+  /* ---------- Inhalt ---------- */
+  main { overflow: auto; position: relative; }
+  .view { padding: 28px 36px 40px; max-width: 1180px; }
+  .view[hidden] { display: none; }
+  .vhead { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 20px; }
+  .vhead h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -.2px; }
+  .vhead p { margin: 4px 0 0; color: var(--muted); }
+  .vhead .sp { flex: 1; }
+  h2.sec { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 26px 0 10px; font-weight: 600; }
+
+  .hero { position: relative; border-radius: 20px; overflow: hidden; color: #fff; padding: 28px 30px; display: flex; gap: 24px; align-items: center; min-height: 170px;
+          background: radial-gradient(110% 120% at 0% 0%, #4a5bff 0%, rgba(74,91,255,0) 60%), radial-gradient(90% 100% at 100% 100%, #8b4dff 0%, rgba(139,77,255,0) 65%), #171a26; box-shadow: var(--shadow); }
+  .hero::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 26px); pointer-events: none; }
+  .hero img { width: 104px; height: 104px; filter: drop-shadow(0 10px 26px rgba(0,0,0,.35)); position: relative; z-index: 1; }
+  .hero .txt { flex: 1; position: relative; z-index: 1; }
+  .hero .kicker { font-size: 11.5px; text-transform: uppercase; letter-spacing: 1.4px; color: rgba(255,255,255,.65); }
+  .hero h3 { margin: 4px 0 6px; font-size: 30px; }
+  .hero p { margin: 0; color: rgba(255,255,255,.78); max-width: 520px; }
+  .hero .acts { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+  .hero .btn.primary { background: #fff; color: #2b2f66; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+  .hero .btn.ghost { color: rgba(255,255,255,.8); }
+  .hero .btn.ghost:hover { background: rgba(255,255,255,.12); color: #fff; }
+
+  .list { display: flex; flex-direction: column; gap: 10px; }
+  .row { display: flex; align-items: center; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+  .row img { width: 52px; height: 52px; }
+  .row .info { flex: 1; min-width: 0; }
+  .row .nm { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+  .row .sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .state { font-size: 12.5px; color: var(--muted); text-align: right; white-space: nowrap; }
+  .row .acts { display: flex; gap: 6px; align-items: center; }
+  .chip { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+  .chip.inst { background: var(--ok-soft); color: var(--ok); }
+  .chip.upd { background: var(--warn-soft); color: var(--warn); }
+  .chip.add { background: var(--accent-soft); color: var(--accent); }
+  .chip.rem { background: var(--err-soft); color: var(--err); }
+  .chip.new { background: #f1e9ff; color: #6b3fb5; }
+  .chip.err { background: var(--err-soft); color: var(--err); }
+  .chip.gray { background: #eef0f4; color: var(--muted); }
+
+  .soon { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .ghost-card { border: 1.5px dashed var(--line-2); border-radius: var(--radius); padding: 16px; display: flex; gap: 12px; align-items: center; color: var(--muted); }
+  .ghost-card .ph { width: 40px; height: 40px; border-radius: 11px; background: linear-gradient(135deg, #e7e9f1, #f3f4f8); flex: none; }
+
+  /* Menü „⋯“ */
+  .menu { position: fixed; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 34px rgba(20,24,40,.18); padding: 6px; min-width: 230px; z-index: 50; }
+  .menu button { display: flex; width: 100%; gap: 10px; align-items: center; border: 0; background: none; padding: 8px 12px; border-radius: 8px; text-align: left; }
+  .menu button:hover { background: #f1f3f7; }
+  .menu button.danger { color: var(--err); }
+  .menu hr { border: 0; border-top: 1px solid var(--line); margin: 5px 4px; }
+
+  /* Banner */
+  .banner { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 12px; margin-bottom: 14px; flex-wrap: wrap; }
   .banner .txt { flex: 1; min-width: 240px; }
-  .banner.update { background: var(--accent-soft); border: 1px solid #bcd2f6; }
+  .banner.update { background: var(--accent-soft); border: 1px solid #ccd2ff; }
   .banner.warn { background: var(--warn-soft); border: 1px solid #f0d58c; color: var(--warn); }
   .banner.err { background: var(--err-soft); border: 1px solid #f2b8b0; color: var(--err); }
   .banner.ok { background: var(--ok-soft); border: 1px solid #b5e0c4; color: var(--ok); }
-  .sec-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
-  .sec-head h3 { margin: 0; font-size: 16px; }
-  .sec-head .muted { color: var(--muted); font-size: 12.5px; }
-  .sec-head .sp { flex: 1; }
-  .feats { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 10px; }
-  .feat { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 12px; align-items: start; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fafbfd; cursor: pointer; }
-  .feat.on { background: #fff; border-color: #b9cdf3; }
+
+  /* App-Detail */
+  .back { margin-bottom: 14px; }
+  .dhead { display: flex; gap: 22px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; box-shadow: var(--shadow); }
+  .dhead img { width: 84px; height: 84px; }
+  .dhead .info { flex: 1; min-width: 0; }
+  .dhead h1 { margin: 0; font-size: 26px; }
+  .dhead .tag { color: var(--muted); margin-top: 3px; }
+  .dhead .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .dhead .acts { display: flex; gap: 8px; align-items: center; }
+  .tabs { display: flex; gap: 4px; margin: 20px 0 14px; border-bottom: 1px solid var(--line); }
+  .tab { border: 0; background: none; padding: 9px 14px; font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tab.on { color: var(--text); border-bottom-color: var(--accent); }
+  .feats { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+  .feat { display: grid; grid-template-columns: auto 1fr auto; gap: 3px 12px; align-items: start; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); cursor: pointer; transition: border-color .12s, box-shadow .12s; }
+  .feat:hover { border-color: #c4cae0; }
+  .feat.on { border-color: #b9c0ff; box-shadow: 0 0 0 3px rgba(79,93,255,.08); }
   .feat.req { cursor: default; }
-  .feat input { margin: 3px 0 0; width: 16px; height: 16px; accent-color: var(--accent); }
-  .feat .nm { font-weight: 600; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .feat input { margin: 2px 0 0; width: 17px; height: 17px; accent-color: var(--accent); }
+  .feat .nm { font-weight: 650; display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
   .feat .ic { width: 22px; text-align: center; }
   .feat .ds { grid-column: 2 / 4; color: var(--muted); font-size: 12.5px; }
   .feat .sz { color: var(--muted); font-size: 12px; white-space: nowrap; }
-  .chip { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 99px; }
-  .chip.inst { background: var(--ok-soft); color: var(--ok); }
-  .chip.add { background: var(--accent-soft); color: var(--accent); }
-  .chip.rem { background: var(--err-soft); color: var(--err); }
-  .chip.upd { background: var(--warn-soft); color: var(--warn); }
-  .chip.new { background: #efe5fc; color: #6b3fb5; }
-  .apply-bar { display: flex; align-items: center; gap: 12px; margin: 14px -20px -18px; padding: 12px 20px; flex-wrap: wrap; position: sticky; bottom: -28px;
-               background: #fff; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; }
-  .apply-bar .txt { flex: 1; color: var(--muted); }
-  footer { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; padding: 10px 24px; border-top: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 12.5px; }
-  footer .sp { flex: 1; }
-  .dir { font-family: Consolas, ui-monospace, monospace; font-size: 12px; background: var(--bg); padding: 2px 6px; border-radius: 4px; word-break: break-all; }
-  #overlay { position: fixed; inset: 0; background: rgba(20,30,45,.45); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .fhead { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+  .fhead .muted { color: var(--muted); }
+  .fhead .sp { flex: 1; }
+  .apply { position: sticky; bottom: 0; margin: 16px -36px -40px; padding: 14px 36px; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-top: 1px solid var(--line); display: flex; gap: 12px; align-items: center; }
+  .apply .txt { flex: 1; min-width: 0; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kv { display: grid; grid-template-columns: 190px 1fr; gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .kv > div { padding: 11px 16px; border-bottom: 1px solid var(--line); }
+  .kv > div:nth-child(odd) { color: var(--muted); }
+  .kv > div:nth-last-child(-n+2) { border-bottom: 0; }
+  .mono { font-family: "Cascadia Mono", Consolas, ui-monospace, monospace; font-size: 12px; word-break: break-all; }
+  .empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+  .empty .big { font-size: 40px; margin-bottom: 8px; }
+
+  /* Fortschritt */
+  #overlay { position: fixed; inset: 0; background: rgba(15,18,28,.5); backdrop-filter: blur(2px); display: flex; align-items: center; justify-content: center; z-index: 100; }
   #overlay[hidden] { display: none; }
-  .ov-box { background: #fff; border-radius: 12px; padding: 22px 24px; width: 460px; max-width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
-  .ov-box h3 { margin: 0 0 12px; }
-  .bar { height: 10px; background: var(--bg); border-radius: 99px; overflow: hidden; }
-  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .15s; }
-  .ov-file { color: var(--muted); font-size: 12px; margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .spin { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--accent-soft); border-top-color: var(--accent); border-radius: 50%; animation: sp 1s linear infinite; vertical-align: -2px; }
+  .ov { background: #fff; border-radius: 18px; padding: 26px 28px; width: 440px; max-width: calc(100% - 32px); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+  .ov .top { display: flex; gap: 14px; align-items: center; margin-bottom: 18px; }
+  .ov img { width: 44px; height: 44px; }
+  .ov b { font-size: 16px; }
+  .bar { height: 8px; background: #edf0f6; border-radius: 99px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 99px; transition: width .15s; }
+  .ov-file { color: var(--muted); font-size: 12px; margin-top: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .spin { display: inline-block; width: 13px; height: 13px; border: 2px solid #d9ddff; border-top-color: var(--accent); border-radius: 50%; animation: sp 1s linear infinite; vertical-align: -2px; }
   @keyframes sp { to { transform: rotate(360deg); } }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
-<header>
-  <span class="logo">📒</span>
-  <div><h1>Mitschriften HUB</h1><div class="sub" id="hubSub">Installieren, aktualisieren und starten</div></div>
-  <span class="sp"></span>
-  <button class="link" id="btnCheck" title="Auf GitHub nach einer neuen Version suchen">⟳ Nach Updates suchen</button>
-</header>
+<aside>
+  <div class="brand"><img src="assets/hub.svg" alt=""><div><b>HUB</b><small>Deine Apps</small></div></div>
+  <button class="nav on" data-view="apps"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2"/><rect x="3" y="13" width="8" height="8" rx="2.2"/><rect x="13" y="13" width="8" height="8" rx="4"/></svg>Alle Apps</button>
+  <button class="nav" data-view="updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg>Updates<span class="badge" id="updBadge" hidden></span></button>
+  <button class="nav" data-view="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Über den HUB</button>
+  <div class="side-sec">Installiert</div>
+  <div id="sideApps"></div>
+  <div class="side-foot"><span id="hubVer">HUB</span><button id="btnCheckAll" title="Alle Apps auf Updates prüfen">⟳ Prüfen</button></div>
+</aside>
 <main>
-  <section class="card hero">
-    <div class="txt"><h2 id="stTitle">Wird geprüft …</h2><p id="stText"></p></div>
-    <button class="primary" id="btnStart" hidden>▶ Mitschriften starten</button>
+  <!-- Alle Apps -->
+  <section class="view" id="v-apps">
+    <div class="vhead"><div><h1>Alle Apps</h1><p>Installieren, aktualisieren und starten – direkt aus GitHub.</p></div></div>
+    <div id="banners"></div>
+    <div id="hero"></div>
+    <h2 class="sec" id="secInst">Installiert</h2>
+    <div class="list" id="listInst"></div>
+    <h2 class="sec" id="secAvail">Verfügbar</h2>
+    <div class="list" id="listAvail"></div>
+    <h2 class="sec">Demnächst</h2>
+    <div class="soon">
+      <div class="ghost-card"><span class="ph"></span><div><b>Weitere Apps</b><div style="font-size:12px">erscheinen hier, sobald es sie gibt</div></div></div>
+      <div class="ghost-card"><span class="ph"></span><div><b>Automatisch dabei</b><div style="font-size:12px">neue Apps kommen mit HUB-Updates</div></div></div>
+    </div>
   </section>
-  <div id="banners"></div>
-  <section class="card" id="featCard" hidden>
-    <div class="sec-head"><h3 id="featTitle">Features</h3><span class="muted" id="featInfo"></span><span class="sp"></span>
-      <button class="link" id="selAll">alle</button><button class="link" id="selNone">nur Grundprogramm</button></div>
-    <div class="feats" id="feats"></div>
-    <div class="apply-bar"><span class="txt" id="applyTxt"></span>
-      <button id="btnReset" hidden>Zurücksetzen</button>
-      <button class="primary" id="btnApply" disabled>Installieren</button></div>
+  <!-- Updates -->
+  <section class="view" id="v-updates" hidden>
+    <div class="vhead"><div><h1>Updates</h1><p id="updSub">Neue Versionen deiner installierten Apps.</p></div><span class="sp"></span><button class="btn primary" id="btnUpdAll" hidden>Alle aktualisieren</button></div>
+    <div class="list" id="listUpd"></div>
+  </section>
+  <!-- Über -->
+  <section class="view" id="v-about" hidden>
+    <div class="vhead"><div><h1>Über den HUB</h1><p>Der HUB installiert Apps aus ihren GitHub-Repositorys, hält sie aktuell und startet sie.</p></div></div>
+    <div class="kv" id="aboutKv"></div>
+  </section>
+  <!-- App-Detail -->
+  <section class="view" id="v-app" hidden>
+    <button class="btn ghost back" id="btnBack">← Alle Apps</button>
+    <div id="dBanners"></div>
+    <div class="dhead">
+      <img id="dIcon" alt="">
+      <div class="info"><h1 id="dName"></h1><div class="tag" id="dTag"></div><div class="meta" id="dMeta"></div></div>
+      <div class="acts" id="dActs"></div>
+    </div>
+    <div class="tabs"><button class="tab on" data-tab="features">Features</button><button class="tab" data-tab="info">Info</button></div>
+    <div id="t-features">
+      <div class="fhead"><b id="fTitle">Features</b><span class="muted" id="fInfo"></span><span class="sp"></span>
+        <button class="btn ghost" id="selAll">Alle auswählen</button><button class="btn ghost" id="selNone">Nur Grundprogramm</button></div>
+      <div class="feats" id="feats"></div>
+      <div class="apply"><span class="txt" id="applyTxt"></span><button class="btn" id="btnReset" hidden>Zurücksetzen</button><button class="btn primary big" id="btnApply" disabled>Installieren</button></div>
+    </div>
+    <div id="t-info" hidden><div class="kv" id="infoKv"></div></div>
   </section>
 </main>
-<footer>
-  <span>Installiert in <span class="dir" id="dirTxt"></span></span>
-  <button class="link" id="btnDir" title="Installationsordner im Explorer öffnen">Ordner öffnen</button>
-  <button class="link" id="btnChooseDir" hidden title="Anderen Installationsordner wählen">Ordner ändern</button>
-  <span class="sp"></span>
-  <button class="link" id="btnRepo" title="Quellcode auf GitHub">GitHub</button>
-  <button class="link danger" id="btnUninstall" hidden>Mitschriften deinstallieren</button>
-  <span id="hubVer"></span>
-</footer>
-<div id="overlay" hidden><div class="ov-box"><h3 id="ovTitle">Wird installiert …</h3><div class="bar"><div id="ovBar"></div></div><div class="ov-file" id="ovFile"></div></div></div>
+<div id="overlay" hidden><div class="ov"><div class="top"><img id="ovIcon" alt=""><div><b id="ovTitle">Wird installiert …</b><div class="ov-file" id="ovSub" style="margin:0"></div></div></div><div class="bar"><div id="ovBar"></div></div><div class="ov-file" id="ovFile"></div></div></div>
+<div class="menu" id="menu" hidden></div>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const mb = n => n >= 1048576 ? (n / 1048576).toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
 const deDate = iso => { try { return new Date(iso).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }); } catch (e) { return ""; } };
-let L = null, R = null, sel = new Set(), checking = false;
+const icon = a => "assets/" + a.id + ".svg";
 
-// Feature-Liste: installierte Version oder (falls nicht installiert/neuer) die von GitHub
-function catalog() {
-  const inst = L.installed, rm = R && R.ok ? R.manifest : null;
+let HUBV = "", APPS = [];                 // Apps mit lokalem Stand
+const R = {}, checking = {}, sel = {};    // GitHub-Stand, Prüfung läuft, Feature-Auswahl je App
+let view = "apps", cur = null, tab = "features";
+
+/* ---------- Daten ---------- */
+const A = id => APPS.find(a => a.id === id);
+function catalog(a) {
+  const inst = a.installed, r = R[a.id], rm = r && r.ok ? r.manifest : null;
   if (!inst) return rm ? rm.features : [];
   const list = inst.manifest.features.slice();
   if (rm) rm.features.forEach(f => { if (!list.some(x => x.id === f.id)) list.push(Object.assign({ fresh: true }, f)); });
   return list;
 }
-const installedSet = () => new Set(L.installed ? L.installed.features : []);
-const byId = id => catalog().find(f => f.id === id);
-function closeDeps(set) {   // Abhängigkeiten ergänzen
+const instSet = a => new Set(a.installed ? a.installed.features : []);
+function closeDeps(a, set) {
+  const cat = catalog(a), by = id => cat.find(f => f.id === id);
   let grew = true;
-  while (grew) { grew = false; for (const id of [...set]) for (const d of (byId(id) || {}).deps || []) if (!set.has(d)) { set.add(d); grew = true; } }
-  catalog().filter(f => f.required).forEach(f => set.add(f.id));
+  while (grew) { grew = false; for (const id of [...set]) for (const d of (by(id) || {}).deps || []) if (!set.has(d)) { set.add(d); grew = true; } }
+  cat.filter(f => f.required).forEach(f => set.add(f.id));
   return set;
 }
+const hasUpdate = a => !!(a.installed && R[a.id] && R[a.id].ok && R[a.id].update && R[a.id].update.available);
+const latest = a => R[a.id] && R[a.id].ok ? R[a.id].manifest.version : null;
 
+/* ---------- Darstellung ---------- */
+function stateChip(a) {
+  if (!a.installed) return checking[a.id] ? '<span class="chip gray"><span class="spin"></span> prüft …</span>' : latest(a) ? '<span class="chip gray">Version ' + esc(latest(a)) + "</span>" : "";
+  if (!a.installed.check.ok) return '<span class="chip err">Reparatur nötig</span>';
+  if (hasUpdate(a)) return '<span class="chip upd">Update ' + esc(R[a.id].update.version) + "</span>";
+  if (checking[a.id]) return '<span class="chip gray"><span class="spin"></span> prüft …</span>';
+  return '<span class="chip inst">Aktuell</span>';
+}
+function rowHtml(a) {
+  const i = a.installed;
+  const sub = i ? "Version " + esc(i.version) + " · " + i.features.length + " Features · " + esc(a.category || "") : esc(a.tagline);
+  const main = !i ? '<button class="btn primary" data-act="install" data-id="' + a.id + '">Installieren</button>'
+    : !i.check.ok ? '<button class="btn primary" data-act="repair" data-id="' + a.id + '">Reparieren</button>'
+    : (hasUpdate(a) ? '<button class="btn" data-act="update" data-id="' + a.id + '">Aktualisieren</button>' : "") + '<button class="btn primary" data-act="open" data-id="' + a.id + '">Öffnen</button>';
+  return '<div class="row" data-id="' + a.id + '"><img src="' + icon(a) + '" alt=""><div class="info"><div class="nm">' + esc(a.name) + " " + stateChip(a) + '</div><div class="sub">' + sub + "</div></div>" +
+    '<div class="acts">' + main + '<button class="btn ghost icon" data-act="more" data-id="' + a.id + '" title="Weitere Aktionen">⋯</button></div></div>';
+}
 function render() {
-  const inst = L.installed, cat = catalog(), on = installedSet();
-  $("hubVer").textContent = "HUB " + L.hubVersion;
-  $("dirTxt").textContent = L.dir;
-  $("btnChooseDir").hidden = !!inst;
-  $("btnUninstall").hidden = !inst;
-  // Status oben
-  const banners = [];
-  if (inst) {
-    $("stTitle").textContent = "Mitschriften " + inst.version;
-    $("stText").textContent = inst.features.length + " von " + cat.filter(f => !f.fresh).length + " Features installiert · Stand " + deDate(inst.date);
-    $("btnStart").hidden = false;
-    if (!inst.check.ok) banners.push('<div class="banner err"><span class="txt"><b>Die Installation ist unvollständig</b> (' + inst.check.broken.length + ' Dateien fehlen oder sind beschädigt).</span><button class="primary" data-act="repair">Reparieren</button></div>');
-  } else {
-    $("stTitle").textContent = "Mitschriften ist noch nicht installiert";
-    $("stText").textContent = R && R.ok ? "Wähle unten aus, welche Features du haben möchtest, und klicke auf „Installieren“. Die Dateien kommen direkt aus GitHub." : checking ? "Verbindung zu GitHub wird hergestellt …" : "";
-    $("btnStart").hidden = true;
-  }
-  if (checking) banners.push('<div class="banner update"><span class="txt"><span class="spin"></span> Suche auf GitHub nach der neuesten Version …</span></div>');
-  else if (R && !R.ok) banners.push('<div class="banner ' + (inst ? "warn" : "err") + '"><span class="txt"><b>GitHub ist nicht erreichbar.</b> ' + esc(R.error) + (inst ? " Du kannst Mitschriften trotzdem starten." : " Für die Installation wird eine Internetverbindung gebraucht.") + '</span><button data-act="check">Nochmal versuchen</button></div>');
-  else if (R && R.ok && inst && R.update && R.update.available) {
-    const ch = R.update.changed.map(f => f.name).join(", ");
-    banners.push('<div class="banner update"><span class="txt"><b>Update auf Version ' + esc(R.update.version) + ' verfügbar.</b> ' + (ch ? "Neu oder geändert: " + esc(ch) + "." : "") +
-      (R.update.newFeatures.length ? " Neue Features zum Installieren: " + esc(R.update.newFeatures.map(f => f.name).join(", ")) + "." : "") + '</span><button class="primary" data-act="update">Jetzt aktualisieren</button></div>');
-  } else if (R && R.ok && inst && !(R.update && R.update.available) && R.shown) banners.push('<div class="banner ok"><span class="txt">✓ Du hast die neueste Version.</span></div>');
-  if (R && R.ok && R.hubUpdate) banners.push('<div class="banner warn"><span class="txt">Es gibt einen neuen Mitschriften HUB (' + esc(R.hubUpdate.latest) + '). Lade ihn auf GitHub herunter.</span><button data-act="repo">Zu GitHub</button></div>');
-  $("banners").innerHTML = banners.join("");
+  $("hubVer").textContent = "HUB " + HUBV;
+  const ups = APPS.filter(hasUpdate);
+  $("updBadge").hidden = !ups.length; $("updBadge").textContent = ups.length;
+  document.querySelectorAll(".nav").forEach(b => b.classList.toggle("on", b.dataset.view === view));
+  ["apps", "updates", "about", "app"].forEach(v => $("v-" + v).hidden = v !== view);
+  // Seitenleiste: installierte Apps
+  $("sideApps").innerHTML = APPS.filter(a => a.installed).map(a => '<button class="side-app' + (view === "app" && cur === a.id ? " on" : "") + '" data-app="' + a.id + '"><img src="' + icon(a) + '" alt="">' + esc(a.name) + (hasUpdate(a) ? '<span class="dot" title="Update verfügbar"></span>' : "") + "</button>").join("") ||
+    '<div style="padding:4px 12px;color:var(--side-muted);font-size:12px">Noch keine</div>';
+  if (view === "apps") renderApps();
+  if (view === "updates") renderUpdates();
+  if (view === "about") renderAbout();
+  if (view === "app") renderApp();
+}
+function renderApps() {
+  const inst = APPS.filter(a => a.installed), avail = APPS.filter(a => !a.installed);
+  const f = APPS[0];
+  const b = [];
+  APPS.forEach(a => { const r = R[a.id]; if (r && !r.ok && !checking[a.id]) b.push('<div class="banner ' + (a.installed ? "warn" : "err") + '"><span class="txt"><b>' + esc(a.name) + ": GitHub ist nicht erreichbar.</b> " + esc(r.error) + (a.installed ? " Starten geht trotzdem." : "") + '</span><button class="btn" data-act="check" data-id="' + a.id + '">Nochmal versuchen</button></div>'); });
+  const hubUp = APPS.map(a => R[a.id]).find(r => r && r.ok && r.hubUpdate);
+  if (hubUp) b.push('<div class="banner warn"><span class="txt">Es gibt einen neuen HUB (' + esc(hubUp.hubUpdate.latest) + ').</span><button class="btn" data-act="repo" data-id="' + APPS[0].id + '">Auf GitHub ansehen</button></div>');
+  $("banners").innerHTML = b.join("");
+  $("hero").innerHTML = f ? '<div class="hero"><img src="' + icon(f) + '" alt=""><div class="txt"><div class="kicker">' + esc(f.category || "App") + "</div><h3>" + esc(f.name) + "</h3><p>" + esc(f.tagline) + "</p></div>" +
+    '<div class="acts">' + (f.installed ? '<button class="btn primary big" data-act="open" data-id="' + f.id + '">▶ Öffnen</button>' : '<button class="btn primary big" data-act="install" data-id="' + f.id + '">Installieren</button>') +
+    '<button class="btn ghost" data-act="detail" data-id="' + f.id + '">Details &amp; Features</button></div></div>' : "";
+  $("secInst").hidden = !inst.length; $("listInst").innerHTML = inst.map(rowHtml).join("");
+  $("secAvail").hidden = !avail.length; $("listAvail").innerHTML = avail.map(rowHtml).join("");
+}
+function renderUpdates() {
+  const ups = APPS.filter(hasUpdate);
+  $("btnUpdAll").hidden = ups.length < 2;
+  $("updSub").textContent = ups.length ? ups.length + (ups.length === 1 ? " Update verfügbar." : " Updates verfügbar.") : "Neue Versionen deiner installierten Apps.";
+  $("listUpd").innerHTML = ups.length ? ups.map(a => {
+    const u = R[a.id].update;
+    return '<div class="row"><img src="' + icon(a) + '" alt=""><div class="info"><div class="nm">' + esc(a.name) + ' <span class="chip upd">' + esc(a.installed.version) + " → " + esc(u.version) + "</span></div>" +
+      '<div class="sub">' + (u.changed.length ? "Geändert: " + esc(u.changed.map(f => f.name).join(", ")) : "Kleinere Änderungen") + (u.newFeatures.length ? " · Neu: " + esc(u.newFeatures.map(f => f.name).join(", ")) : "") + "</div></div>" +
+      '<div class="acts"><button class="btn primary" data-act="update" data-id="' + a.id + '">Aktualisieren</button></div></div>';
+  }).join("") : '<div class="empty"><div class="big">✓</div><b>Alles ist aktuell.</b><div>' + (Object.values(checking).some(Boolean) ? '<span class="spin"></span> Wird geprüft …' : '<button class="link" data-act="checkall">Jetzt prüfen</button>') + "</div></div>";
+}
+function renderAbout() {
+  $("aboutKv").innerHTML = [["HUB-Version", esc(HUBV)], ["Apps", esc(APPS.map(a => a.name).join(", "))],
+    ["Quelle", APPS.map(a => '<button class="link" data-act="repo" data-id="' + a.id + '">github.com/' + esc(a.repo) + "</button>").join("<br>")],
+    ["Deine Daten", "Mitschriften, Ordner und Einstellungen bleiben bei Updates und beim Entfernen von Features immer erhalten."]].map(([k, v]) => "<div>" + k + "</div><div>" + v + "</div>").join("");
+}
+function renderApp() {
+  const a = A(cur); if (!a) return;
+  const i = a.installed, cat = catalog(a), on = instSet(a), s = sel[a.id] || new Set();
+  $("dIcon").src = icon(a); $("dName").textContent = a.name; $("dTag").textContent = a.tagline;
+  $("dMeta").innerHTML = (i ? '<span class="chip gray">Version ' + esc(i.version) + "</span>" : "") + stateChip(a) +
+    '<span class="chip gray">' + esc(a.category || "") + "</span>";
+  $("dActs").innerHTML = !i ? "" : (!i.check.ok ? '<button class="btn primary big" data-act="repair" data-id="' + a.id + '">Reparieren</button>' :
+    (hasUpdate(a) ? '<button class="btn big" data-act="update" data-id="' + a.id + '">Aktualisieren</button>' : "") + '<button class="btn primary big" data-act="open" data-id="' + a.id + '">▶ Öffnen</button>') +
+    '<button class="btn ghost icon" data-act="more" data-id="' + a.id + '" title="Weitere Aktionen">⋯</button>';
+  const b = [];
+  if (i && !i.check.ok) b.push('<div class="banner err"><span class="txt"><b>Die Installation ist unvollständig</b> (' + i.check.broken.length + " Dateien fehlen oder sind beschädigt).</span></div>");
+  if (hasUpdate(a)) { const u = R[a.id].update; b.push('<div class="banner update"><span class="txt"><b>Update auf Version ' + esc(u.version) + " verfügbar.</b> " + (u.changed.length ? "Geändert: " + esc(u.changed.map(f => f.name).join(", ")) + "." : "") + '</span><button class="btn primary" data-act="update" data-id="' + a.id + '">Jetzt aktualisieren</button></div>'); }
+  if (!i && R[a.id] && !R[a.id].ok) b.push('<div class="banner err"><span class="txt"><b>GitHub ist nicht erreichbar.</b> ' + esc(R[a.id].error) + '</span><button class="btn" data-act="check" data-id="' + a.id + '">Nochmal versuchen</button></div>');
+  $("dBanners").innerHTML = b.join("");
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.tab === tab));
+  $("t-features").hidden = tab !== "features"; $("t-info").hidden = tab !== "info";
   // Features
-  $("featCard").hidden = !cat.length;
-  $("featTitle").textContent = inst ? "Features" : "Features auswählen";
-  const upd = new Set(R && R.ok && R.update ? R.update.changed.map(f => f.id) : []);
+  const upd = new Set(hasUpdate(a) ? R[a.id].update.changed.map(f => f.id) : []);
+  const by = id => cat.find(f => f.id === id) || { name: id };
   let size = 0;
-  $("feats").innerHTML = cat.map(f => {
-    const want = sel.has(f.id), has = on.has(f.id);
+  $("fTitle").textContent = i ? "Features" : "Features auswählen";
+  $("feats").innerHTML = cat.length ? cat.map(f => {
+    const want = s.has(f.id), has = on.has(f.id);
     if (want) size += f.size || 0;
-    const chip = !inst ? "" : want && !has ? '<span class="chip add">wird installiert</span>' : !want && has ? '<span class="chip rem">wird entfernt</span>' :
+    const chip = !i ? "" : want && !has ? '<span class="chip add">wird installiert</span>' : !want && has ? '<span class="chip rem">wird entfernt</span>' :
       has && upd.has(f.id) ? '<span class="chip upd">Update</span>' : has ? '<span class="chip inst">installiert</span>' : f.fresh ? '<span class="chip new">neu</span>' : "";
-    const deps = (f.deps || []).length ? " Braucht: " + f.deps.map(d => (byId(d) || { name: d }).name).join(", ") + "." : "";
-    return '<label class="feat' + (want ? " on" : "") + (f.required ? " req" : "") + '" data-id="' + esc(f.id) + '">' +
-      '<input type="checkbox"' + (want ? " checked" : "") + (f.required ? " disabled" : "") + '>' +
-      '<span class="nm"><span class="ic">' + esc(f.icon || "•") + "</span>" + esc(f.name) + (f.required ? ' <span class="chip inst">immer dabei</span>' : "") + " " + chip + "</span>" +
-      '<span class="sz">' + mb(f.size || 0) + "</span>" +
-      '<span class="ds">' + esc(f.desc || "") + esc(deps) + "</span></label>";
-  }).join("");
-  const add = [...sel].filter(id => !on.has(id)), rem = [...on].filter(id => !sel.has(id));
-  $("featInfo").textContent = sel.size + " ausgewählt · " + mb(size);
-  if (!inst) { $("btnApply").textContent = "Installieren"; $("btnApply").disabled = !(R && R.ok) || !sel.size; $("applyTxt").textContent = "Wird installiert nach " + L.dir; $("btnReset").hidden = true; }
+    const deps = (f.deps || []).length ? " Braucht: " + f.deps.map(d => by(d).name).join(", ") + "." : "";
+    return '<label class="feat' + (want ? " on" : "") + (f.required ? " req" : "") + '" data-f="' + esc(f.id) + '"><input type="checkbox"' + (want ? " checked" : "") + (f.required ? " disabled" : "") + ">" +
+      '<span class="nm"><span class="ic">' + esc(f.icon || "•") + "</span>" + esc(f.name) + (f.required ? ' <span class="chip gray">immer dabei</span>' : "") + " " + chip + "</span>" +
+      '<span class="sz">' + mb(f.size || 0) + '</span><span class="ds">' + esc(f.desc || "") + esc(deps) + "</span></label>";
+  }).join("") : '<div class="empty">' + (checking[a.id] ? '<span class="spin"></span> Featureliste wird von GitHub geladen …' : "Keine Featureliste verfügbar.") + "</div>";
+  const add = [...s].filter(x => !on.has(x)), rem = [...on].filter(x => !s.has(x));
+  $("fInfo").textContent = cat.length ? s.size + " von " + cat.length + " ausgewählt · " + mb(size) : "";
+  if (!i) { $("btnApply").textContent = "Installieren"; $("btnApply").disabled = !(R[a.id] && R[a.id].ok) || !s.size; $("btnReset").hidden = true; $("applyTxt").textContent = "Wird installiert nach " + a.dir; }
   else {
-    $("btnApply").textContent = "Änderungen übernehmen";
-    $("btnApply").disabled = !add.length && !rem.length;
-    $("btnReset").hidden = !add.length && !rem.length;
-    $("applyTxt").textContent = !add.length && !rem.length ? "Haken setzen oder entfernen, um Features zu installieren oder zu deinstallieren." :
-      [add.length ? add.length + " installieren" : "", rem.length ? rem.length + " entfernen" : ""].filter(Boolean).join(", ") + ". Deine Mitschriften bleiben dabei erhalten.";
+    $("btnApply").textContent = "Änderungen übernehmen"; $("btnApply").disabled = !add.length && !rem.length; $("btnReset").hidden = !add.length && !rem.length;
+    $("applyTxt").textContent = !add.length && !rem.length ? "Haken setzen oder entfernen, um Features zu installieren oder zu entfernen." :
+      [add.length ? add.length + " installieren" : "", rem.length ? rem.length + " entfernen" : ""].filter(Boolean).join(", ") + ". Deine Daten bleiben dabei erhalten.";
   }
+  // Info
+  const r = R[a.id];
+  $("infoKv").innerHTML = [["Installierte Version", i ? esc(i.version) : "–"], ["Neueste Version", r && r.ok ? esc(r.manifest.version) + (r.manifest.date ? " vom " + deDate(r.manifest.date) : "") : checking[a.id] ? "wird geprüft …" : "–"],
+    ["Installiert am", i ? deDate(i.date) : "–"], ["Quelle", '<button class="link" data-act="repo" data-id="' + a.id + '">github.com/' + esc(a.repo) + "</button> · Zweig " + esc(a.branch)],
+    ["Stand (Commit)", i ? '<span class="mono">' + esc(String(i.ref).slice(0, 12)) + "</span>" : "–"],
+    ["Installationsordner", '<span class="mono">' + esc(a.dir) + '</span> <button class="link" data-act="dir" data-id="' + a.id + '">öffnen</button>' + (!i ? ' · <button class="link" data-act="chooseDir" data-id="' + a.id + '">ändern</button>' : "")]
+  ].map(([k, v]) => "<div>" + k + "</div><div>" + v + "</div>").join("");
 }
 
-async function toggle(id, want) {
-  const f = byId(id);
+/* ---------- Aktionen ---------- */
+function go(v, id) { view = v; if (id) cur = id; if (v === "app") tab = "features"; closeMenu(); render(); document.querySelector("main").scrollTop = 0; }
+function openMenu(btn, id) {
+  const a = A(id), i = a.installed, m = $("menu");
+  const items = [["detail", "Details & Features"], ...(i ? [["check", "Nach Updates suchen"], ["dir", "Installationsordner öffnen"], ["repair", "Reparieren"]] : []), ["repo", "Auf GitHub ansehen"], ...(i ? [["-"], ["uninstall", "Deinstallieren", "danger"]] : [])];
+  m.innerHTML = items.map(([k, t, c]) => k === "-" ? "<hr>" : '<button class="' + (c || "") + '" data-act="' + k + '" data-id="' + id + '">' + esc(t) + "</button>").join("");
+  m.hidden = false;
+  const r = btn.getBoundingClientRect();
+  m.style.top = Math.min(r.bottom + 6, innerHeight - m.offsetHeight - 8) + "px";
+  m.style.left = Math.max(8, r.right - m.offsetWidth) + "px";
+}
+function closeMenu() { $("menu").hidden = true; }
+document.addEventListener("mousedown", e => { if (!e.target.closest("#menu") && !e.target.closest('[data-act="more"]')) closeMenu(); });
+
+async function act(k, id, el) {
+  const a = A(id);
+  if (k !== "more") closeMenu();
+  if (k === "more") return $("menu").hidden ? openMenu(el, id) : closeMenu();
+  if (k === "detail" || k === "install") { if (!sel[id] || !sel[id].size) sel[id] = closeDeps(a, new Set(a.installed ? a.installed.features : catalog(a).map(f => f.id))); return go("app", id); }
+  if (k === "open") { el && (el.disabled = true); const r = await hub.launch(id); if (!r.ok) { alert(r.error); if (el) el.disabled = false; } return; }
+  if (k === "update") return run(id, "update", null, a.name + " wird aktualisiert");
+  if (k === "repair") return run(id, R[id] && R[id].ok ? "update" : "features", a.installed.features, a.name + " wird repariert");
+  if (k === "check") return check(id);
+  if (k === "checkall") return checkAll();
+  if (k === "repo") return hub.openUrl("https://github.com/" + a.repo);
+  if (k === "dir") return hub.openDir(id);
+  if (k === "chooseDir") { const r = await hub.chooseDir(id); if (r.ok) { Object.assign(a, r.local); render(); } else if (r.error) alert(r.error); return; }
+  if (k === "uninstall") { const r = await hub.uninstall(id); if (r.ok) { Object.assign(a, r.local); sel[id] = closeDeps(a, new Set(catalog(a).map(f => f.id))); if (view === "app") go("apps"); else render(); } }
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (b) return act(b.dataset.act, b.dataset.id, b);
+  const n = e.target.closest(".nav"); if (n) return go(n.dataset.view);
+  const s = e.target.closest(".side-app"); if (s) return go("app", s.dataset.app);
+  const t = e.target.closest(".tab"); if (t) { tab = t.dataset.tab; render(); }
+});
+$("btnBack").onclick = () => go("apps");
+$("btnCheckAll").onclick = () => checkAll();
+$("btnUpdAll").onclick = async () => { for (const a of APPS.filter(hasUpdate)) await run(a.id, "update", null, a.name + " wird aktualisiert"); };
+
+// Feature-Auswahl
+$("feats").addEventListener("change", e => {
+  const l = e.target.closest(".feat"); if (!l) return;
+  const a = A(cur), s = sel[cur], cat = catalog(a), id = l.dataset.f, f = cat.find(x => x.id === id);
   if (!f || f.required) return;
-  if (want) { sel.add(id); closeDeps(sel); }
+  if (e.target.checked) { s.add(id); closeDeps(a, s); }
   else {
-    // Features, die dieses brauchen, ebenfalls abwählen
     const drop = new Set([id]);
     let grew = true;
-    while (grew) { grew = false; for (const g of catalog()) if (sel.has(g.id) && !drop.has(g.id) && (g.deps || []).some(d => drop.has(d))) { drop.add(g.id); grew = true; } }
-    if (drop.size > 1 && !confirm("„" + f.name + "“ wird auch gebraucht von: " + [...drop].filter(x => x !== id).map(x => byId(x).name).join(", ") + ".\n\nDiese werden ebenfalls abgewählt.")) return render();
-    drop.forEach(x => sel.delete(x));
+    while (grew) { grew = false; for (const g of cat) if (s.has(g.id) && !drop.has(g.id) && (g.deps || []).some(d => drop.has(d))) { drop.add(g.id); grew = true; } }
+    if (drop.size > 1 && !confirm("„" + f.name + "“ wird auch gebraucht von: " + [...drop].filter(x => x !== id).map(x => cat.find(c => c.id === x).name).join(", ") + ".\n\nDiese werden ebenfalls abgewählt.")) return render();
+    drop.forEach(x => s.delete(x));
   }
   render();
-}
-$("feats").addEventListener("change", e => { const l = e.target.closest(".feat"); if (l) toggle(l.dataset.id, e.target.checked); });
-$("selAll").onclick = () => { catalog().forEach(f => sel.add(f.id)); render(); };
-$("selNone").onclick = () => { sel = closeDeps(new Set()); render(); };
-$("btnReset").onclick = () => { sel = closeDeps(new Set(installedSet())); render(); };
+});
+$("selAll").onclick = () => { const a = A(cur); catalog(a).forEach(f => sel[cur].add(f.id)); render(); };
+$("selNone").onclick = () => { sel[cur] = closeDeps(A(cur), new Set()); render(); };
+$("btnReset").onclick = () => { const a = A(cur); sel[cur] = closeDeps(a, new Set(instSet(a))); render(); };
+$("btnApply").onclick = () => { const a = A(cur); return run(cur, a.installed ? "features" : "install", [...sel[cur]], a.installed ? "Features werden geändert" : a.name + " wird installiert"); };
 
-function progress(on, title) { $("overlay").hidden = !on; if (title) $("ovTitle").textContent = title; $("ovBar").style.width = "0"; $("ovFile").textContent = ""; }
+/* ---------- Installation mit Fortschritt ---------- */
 hub.onProgress(p => {
-  if (p.phase === "download") { $("ovBar").style.width = (p.total ? Math.round(p.done / p.total * 100) : 100) + "%"; $("ovFile").textContent = p.file ? p.file : p.files ? p.files + " Dateien, " + mb(p.total) : "Alles schon vorhanden"; }
+  if (p.phase === "download") { $("ovBar").style.width = (p.total ? Math.round(p.done / p.total * 100) : 100) + "%"; $("ovFile").textContent = p.file || (p.files ? p.files + " Dateien · " + mb(p.total) : "Alles schon vorhanden"); }
   if (p.phase === "finish") { $("ovBar").style.width = "100%"; $("ovFile").textContent = "Wird eingerichtet …"; }
 });
-async function run(mode, features, title) {
-  progress(true, title);
-  const r = await hub.apply(mode, features);
-  progress(false);
-  if (r.local) L = r.local;
-  if (!r.ok) { alert("Das hat nicht geklappt:\n\n" + r.error); }
-  sel = closeDeps(new Set(L.installed ? L.installed.features : [...sel]));
-  if (r.ok && mode !== "features") await check(false);
+async function run(id, mode, features, title) {
+  const a = A(id);
+  $("ovIcon").src = icon(a); $("ovTitle").textContent = title + " …"; $("ovSub").textContent = "Aus github.com/" + a.repo; $("ovBar").style.width = "0"; $("ovFile").textContent = "";
+  $("overlay").hidden = false;
+  const r = await hub.apply(id, mode, features);
+  $("overlay").hidden = true;
+  if (r.local) Object.assign(a, r.local);
+  if (!r.ok) alert("Das hat nicht geklappt:\n\n" + r.error);
+  sel[id] = closeDeps(a, new Set(a.installed ? a.installed.features : [...(sel[id] || [])]));
+  if (r.ok && mode !== "features") await check(id);
   render();
   return r.ok;
 }
-$("btnApply").onclick = () => {
-  if (!L.installed) return run("install", [...sel], "Mitschriften wird installiert …");
-  return run("features", [...sel], "Features werden geändert …");
-};
-$("banners").addEventListener("click", e => {
-  const a = e.target.dataset.act;
-  if (a === "update") run("update", null, "Update wird installiert …");
-  if (a === "repair") run(R && R.ok ? "update" : "features", L.installed.features, "Wird repariert …");
-  if (a === "check") check(true);
-  if (a === "repo") hub.openRepo();
-});
-$("btnStart").onclick = async () => {
-  $("btnStart").disabled = true;
-  const r = await hub.launch();
-  if (!r.ok) { alert(r.error); $("btnStart").disabled = false; }
-};
-$("btnCheck").onclick = () => check(true);
-$("btnDir").onclick = () => hub.openDir();
-$("btnRepo").onclick = () => hub.openRepo();
-$("btnChooseDir").onclick = async () => { const r = await hub.chooseDir(); if (r.ok) { L = r.local; render(); } else if (r.error) alert(r.error); };
-$("btnUninstall").onclick = async () => { const r = await hub.uninstallAll(); if (r.ok) { L = r.local; sel = closeDeps(new Set(catalog().map(f => f.id))); render(); } };
-
-async function check(shown) {
-  checking = true; render();
-  R = await hub.remote();
-  R.shown = shown;
-  checking = false;
-  if (!L.installed && R.ok && !sel.size) sel = closeDeps(new Set(R.manifest.features.map(f => f.id)));   // Neuinstallation: alles vorgewählt
+async function check(id) {
+  checking[id] = true; render();
+  R[id] = await hub.remote(id);
+  checking[id] = false;
+  const a = A(id);
+  if (!a.installed && R[id].ok && !(sel[id] && sel[id].size)) sel[id] = closeDeps(a, new Set(R[id].manifest.features.map(f => f.id)));
   render();
 }
+const checkAll = () => Promise.all(APPS.map(a => check(a.id)));
+
 (async () => {
-  L = await hub.local();
-  if (L.installed) sel = new Set(L.installed.features);
+  const r = await hub.apps();
+  HUBV = r.hubVersion; APPS = r.apps;
+  APPS.forEach(a => { sel[a.id] = a.installed ? new Set(a.installed.features) : new Set(); });
+  // noch nichts installiert: gleich die erste App zum Installieren zeigen
+  if (!APPS.some(a => a.installed)) { view = "app"; cur = APPS[0].id; }
   render();
-  await check(false);
+  await checkAll();
 })();
 </script>
 </body>
