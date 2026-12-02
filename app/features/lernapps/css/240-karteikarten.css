@@ -1,0 +1,19 @@
+/* ---------- Karteikarten mit Blöcken ---------- */
+.app-item-body.card-edit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.card-side { border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 8px 12px 6px; min-width: 0; position: relative; }
+.card-side-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 2px; }
+.card-blocks { min-height: 40px; }
+.card-blocks .block-ctrl button[data-a=margin], .card-view .margin-note:empty { display: none; }
+.card-blocks .block.has-margin, .card-view .block.has-margin { grid-template-columns: minmax(0, 1fr) 100px; }
+.card-add { position: relative; display: flex; justify-content: center; padding-top: 4px; }
+.card-plus { width: 26px; height: 26px; border-radius: 50%; padding: 0; font-size: 17px; line-height: 1; color: var(--accent); border-color: var(--line); transition: transform .15s; }
+.card-plus:hover, .card-plus.open { background: var(--accent); color: #fff; border-color: var(--accent); }
+.card-plus.open { transform: rotate(45deg); }
+.card-add #addMenu.down { top: 34px; } .card-add #addMenu.up { bottom: 34px; }
+.card-view { width: 100%; text-align: left; font-weight: normal; font-size: 15px; white-space: normal; }
+.card-view .block-ctrl, .card-view .text-bar, .card-view .math-edit, .card-view .draw-bar, .card-view .code-head .code-hint, .card-view .code-head button:not(.code-run) { display: none !important; }
+.card-view .block { pointer-events: none; }
+.card-view .code-block, .card-view .code-block * { pointer-events: auto; }
+.flash-front.card-view { font-size: 15px; }
+.card-view .img-caption:empty, .card-view .text-content:empty { display: none; }
+@media (max-width: 900px) { .app-item-body.card-edit { grid-template-columns: 1fr; } }

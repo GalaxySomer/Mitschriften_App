@@ -1,0 +1,214 @@
+
+R|Verwaltungsakt;VA|Jede Verfügung, Entscheidung oder andere hoheitliche Maßnahme, die eine Behörde zur Regelung eines Einzelfalls auf dem Gebiet des öffentlichen Rechts trifft und die auf unmittelbare Rechtswirkung nach außen gerichtet ist (§ 35 Satz 1 VwVfG).
+R|Allgemeinverfügung|Verwaltungsakt, der sich an einen nach allgemeinen Merkmalen bestimmten oder bestimmbaren Personenkreis richtet oder die öffentlich-rechtliche Eigenschaft einer Sache oder ihre Benutzung durch die Allgemeinheit betrifft (§ 35 Satz 2 VwVfG).
+R|Behörde|Jede Stelle, die Aufgaben der öffentlichen Verwaltung wahrnimmt (§ 1 Abs. 4 VwVfG).|g
+R|Verwaltungsverfahren|Die nach außen wirkende Tätigkeit der Behörden, die auf die Prüfung der Voraussetzungen, die Vorbereitung und den Erlass eines Verwaltungsaktes oder auf den Abschluss eines öffentlich-rechtlichen Vertrags gerichtet ist; es schließt den Erlass des Verwaltungsaktes oder den Abschluss des Vertrags ein (§ 9 VwVfG).
+R|Beteiligter;Beteiligte|Wer am Verwaltungsverfahren beteiligt ist: Antragsteller und Antragsgegner, Adressaten des Verwaltungsaktes, Vertragspartner eines öffentlich-rechtlichen Vertrags und Hinzugezogene (§ 13 Abs. 1 VwVfG).|g
+R|Untersuchungsgrundsatz;Amtsermittlungsgrundsatz|Die Behörde ermittelt den Sachverhalt von Amts wegen; sie bestimmt Art und Umfang der Ermittlungen und ist an das Vorbringen und an die Beweisanträge der Beteiligten nicht gebunden (§ 24 Abs. 1 VwVfG).
+R|Anhörung|Bevor ein Verwaltungsakt erlassen wird, der in Rechte eines Beteiligten eingreift, ist diesem Gelegenheit zu geben, sich zu den für die Entscheidung erheblichen Tatsachen zu äußern (§ 28 Abs. 1 VwVfG). Ausnahmen regelt § 28 Abs. 2 VwVfG.|g
+R|Begründungspflicht|Ein schriftlicher oder elektronischer Verwaltungsakt ist mit einer Begründung zu versehen, in der die wesentlichen tatsächlichen und rechtlichen Gründe mitzuteilen sind, die die Behörde zu ihrer Entscheidung bewogen haben (§ 39 Abs. 1 VwVfG).
+R|Ermessen|Handlungsspielraum der Behörde auf der Rechtsfolgenseite einer Norm („kann“, „darf“). Die Behörde hat ihr Ermessen entsprechend dem Zweck der Ermächtigung auszuüben und die gesetzlichen Grenzen des Ermessens einzuhalten (§ 40 VwVfG).
+R|Ermessensfehler|Rechtsfehler bei der Ausübung von Ermessen: Ermessensnichtgebrauch (Ermessen wird nicht erkannt oder nicht ausgeübt), Ermessensüberschreitung (gewählte Rechtsfolge liegt außerhalb des gesetzlichen Rahmens) und Ermessensfehlgebrauch (sachfremde Erwägungen, Abwägungsfehler). Gerichtlich überprüfbar nach § 114 VwGO.
+R|Gebundene Entscheidung|Liegen die Tatbestandsvoraussetzungen vor, muss die Behörde die gesetzlich vorgesehene Rechtsfolge treffen („ist zu“, „muss“); Gegenstück zum Ermessen.
+R|Unbestimmter Rechtsbegriff|Auslegungsbedürftiger Begriff auf der Tatbestandsseite einer Norm, z. B. „Zuverlässigkeit“ oder „öffentliches Interesse“. Er ist grundsätzlich voll gerichtlich überprüfbar; nur ausnahmsweise hat die Behörde einen Beurteilungsspielraum.
+R|Beurteilungsspielraum|Ausnahmsweise eingeschränkte gerichtliche Kontrolle bei der Anwendung eines unbestimmten Rechtsbegriffs, z. B. bei Prüfungsentscheidungen, dienstlichen Beurteilungen und Prognoseentscheidungen.
+R|Bekanntgabe|Ein Verwaltungsakt ist demjenigen Beteiligten bekannt zu geben, für den er bestimmt ist oder der von ihm betroffen wird (§ 41 Abs. 1 VwVfG). Mit der Bekanntgabe wird er wirksam (§ 43 Abs. 1 VwVfG).
+R|Wirksamkeit|Ein Verwaltungsakt wird mit seiner Bekanntgabe wirksam und bleibt wirksam, solange und soweit er nicht zurückgenommen, widerrufen, anderweitig aufgehoben oder durch Zeitablauf oder auf andere Weise erledigt ist (§ 43 Abs. 1 und 2 VwVfG).|g
+R|Nichtigkeit|Ein Verwaltungsakt ist nichtig, soweit er an einem besonders schwerwiegenden Fehler leidet und dies bei verständiger Würdigung aller in Betracht kommenden Umstände offensichtlich ist (§ 44 Abs. 1 VwVfG). Ein nichtiger Verwaltungsakt ist unwirksam (§ 43 Abs. 3 VwVfG).
+R|Heilung|Bestimmte Verfahrens- und Formfehler werden unbeachtlich, wenn die fehlende Handlung nachgeholt wird, z. B. die Begründung oder die Anhörung (§ 45 Abs. 1 VwVfG).|g
+R|Unbeachtlichkeit von Fehlern|Die Aufhebung eines nicht nichtigen Verwaltungsaktes kann nicht allein wegen eines Verfahrens-, Form- oder Zuständigkeitsfehlers verlangt werden, wenn offensichtlich ist, dass die Verletzung die Entscheidung in der Sache nicht beeinflusst hat (§ 46 VwVfG).
+R|Rücknahme|Aufhebung eines rechtswidrigen Verwaltungsaktes, auch nachdem er unanfechtbar geworden ist (§ 48 VwVfG). Bei begünstigenden Verwaltungsakten ist der Vertrauensschutz zu beachten (§ 48 Abs. 2 bis 4 VwVfG).
+R|Widerruf|Aufhebung eines rechtmäßigen Verwaltungsaktes (§ 49 VwVfG). Ein begünstigender Verwaltungsakt darf nur in den Fällen des § 49 Abs. 2 VwVfG widerrufen werden.
+R|Bestandskraft;Unanfechtbarkeit|Ein Verwaltungsakt ist formell bestandskräftig (unanfechtbar), wenn er nicht mehr mit Rechtsbehelfen angegriffen werden kann, etwa weil die Widerspruchs- oder Klagefrist abgelaufen ist.
+R|Nebenbestimmung|Zusatz zu einem Verwaltungsakt: Befristung, Bedingung, Widerrufsvorbehalt, Auflage und Auflagenvorbehalt (§ 36 Abs. 2 VwVfG).
+R|Befristung|Nebenbestimmung, nach der eine Vergünstigung oder Belastung zu einem bestimmten Zeitpunkt beginnt, endet oder für einen bestimmten Zeitraum gilt (§ 36 Abs. 2 Nr. 1 VwVfG).
+R|Bedingung|Nebenbestimmung, nach der der Eintritt oder der Wegfall einer Vergünstigung oder einer Belastung von dem ungewissen Eintritt eines zukünftigen Ereignisses abhängt (§ 36 Abs. 2 Nr. 2 VwVfG).|g
+R|Auflage|Nebenbestimmung, durch die dem Begünstigten ein Tun, Dulden oder Unterlassen vorgeschrieben wird (§ 36 Abs. 2 Nr. 4 VwVfG). Sie ist selbstständig anfechtbar und durchsetzbar.|g
+R|Zusicherung|Eine von der zuständigen Behörde erteilte Zusage, einen bestimmten Verwaltungsakt später zu erlassen oder zu unterlassen; sie bedarf zu ihrer Wirksamkeit der schriftlichen Form (§ 38 Abs. 1 VwVfG).
+R|Öffentlich-rechtlicher Vertrag|Vertrag, durch den ein Rechtsverhältnis auf dem Gebiet des öffentlichen Rechts begründet, geändert oder aufgehoben wird (§ 54 Satz 1 VwVfG). Er bedarf der Schriftform (§ 57 VwVfG).
+R|Vertrauensschutz|Schutz des berechtigten Vertrauens Betroffener in den Bestand staatlicher Entscheidungen; Ausprägung des Rechtsstaatsprinzips, z. B. bei der Rücknahme begünstigender Verwaltungsakte (§ 48 Abs. 2 VwVfG) und beim Rückwirkungsverbot.
+R|Verhältnismäßigkeit;Übermaßverbot|Eine staatliche Maßnahme muss einen legitimen Zweck verfolgen und zur Erreichung dieses Zwecks geeignet, erforderlich (kein milderes, gleich wirksames Mittel) und angemessen (verhältnismäßig im engeren Sinne) sein. Abgeleitet aus dem Rechtsstaatsprinzip.
+R|Vorbehalt des Gesetzes|Die Verwaltung darf in Grundrechte und andere wesentliche Bereiche nur auf Grund eines Gesetzes eingreifen (Art. 20 Abs. 3 GG; Wesentlichkeitstheorie).
+R|Vorrang des Gesetzes|Die Verwaltung ist an Gesetz und Recht gebunden und darf nicht gegen geltendes Recht handeln (Art. 20 Abs. 3 GG).
+R|Wesentlichkeitstheorie|Der Gesetzgeber muss alle wesentlichen Entscheidungen, insbesondere solche mit Bedeutung für die Grundrechtsausübung, selbst treffen und darf sie nicht der Verwaltung überlassen.
+R|Rechtsstaatsprinzip|Staatsstrukturprinzip, das die Bindung aller Staatsgewalt an Recht und Gesetz verlangt: Gewaltenteilung, Vorrang und Vorbehalt des Gesetzes, Rechtssicherheit, Vertrauensschutz, Verhältnismäßigkeit und effektiver Rechtsschutz (Art. 20 Abs. 3, Art. 28 Abs. 1 GG).
+R|Demokratieprinzip|Alle Staatsgewalt geht vom Volke aus und wird vom Volke in Wahlen und Abstimmungen und durch besondere Organe ausgeübt (Art. 20 Abs. 2 GG).
+R|Sozialstaatsprinzip|Verpflichtung des Staates, für einen Ausgleich sozialer Gegensätze und eine gerechte Sozialordnung zu sorgen (Art. 20 Abs. 1, Art. 28 Abs. 1 GG).
+R|Bundesstaatsprinzip|Die Bundesrepublik Deutschland ist ein Bundesstaat: Staatsgewalt ist zwischen Bund und Ländern aufgeteilt, die Länder haben eigene Staatsqualität (Art. 20 Abs. 1 GG).
+R|Gewaltenteilung|Aufteilung der Staatsgewalt auf Gesetzgebung (Legislative), vollziehende Gewalt (Exekutive) und Rechtsprechung (Judikative) (Art. 20 Abs. 2 Satz 2 GG).
+R|Ewigkeitsklausel|Eine Änderung des Grundgesetzes, durch welche die Gliederung des Bundes in Länder, die grundsätzliche Mitwirkung der Länder bei der Gesetzgebung oder die in den Artikeln 1 und 20 niedergelegten Grundsätze berührt werden, ist unzulässig (Art. 79 Abs. 3 GG).
+R|Grundrechte|Die in Art. 1 bis 19 GG gewährleisteten Rechte des Einzelnen gegenüber dem Staat. Sie binden Gesetzgebung, vollziehende Gewalt und Rechtsprechung als unmittelbar geltendes Recht (Art. 1 Abs. 3 GG).
+R|Grundrechtsgleiche Rechte|Rechte außerhalb des Grundrechtskatalogs, die mit der Verfassungsbeschwerde geltend gemacht werden können, z. B. Art. 20 Abs. 4, Art. 33, 38, 101, 103 und 104 GG (Art. 93 Abs. 1 Nr. 4a GG).
+R|Menschenwürde|Die Würde des Menschen ist unantastbar; sie zu achten und zu schützen ist Verpflichtung aller staatlichen Gewalt (Art. 1 Abs. 1 GG). Nach der Objektformel darf der Mensch nicht zum bloßen Objekt staatlichen Handelns gemacht werden.
+R|Schutzbereich|Der Lebensbereich, den ein Grundrecht schützt: sachlich (welches Verhalten oder Rechtsgut) und persönlich (wer Träger des Grundrechts ist, z. B. „alle Deutschen“ oder „jeder“).
+R|Eingriff|Klassisch: ein final und unmittelbar wirkender, rechtsförmiger und mit Befehl und Zwang durchsetzbarer Akt. Moderner Eingriffsbegriff: jedes staatliche Handeln, das dem Einzelnen ein grundrechtlich geschütztes Verhalten ganz oder teilweise unmöglich macht oder wesentlich erschwert.|g
+R|Schranken;Grundrechtsschranken|Grenzen der Grundrechte: einfacher Gesetzesvorbehalt, qualifizierter Gesetzesvorbehalt und, bei vorbehaltlos gewährten Grundrechten, kollidierendes Verfassungsrecht (verfassungsimmanente Schranken).
+R|Schranken-Schranken|Grenzen für Einschränkungen von Grundrechten: Verhältnismäßigkeit, Wesensgehaltsgarantie (Art. 19 Abs. 2 GG), Verbot des Einzelfallgesetzes und Zitiergebot (Art. 19 Abs. 1 GG).
+R|Wesensgehaltsgarantie|In keinem Falle darf ein Grundrecht in seinem Wesensgehalt angetastet werden (Art. 19 Abs. 2 GG).
+R|Zitiergebot|Ein Gesetz, das ein Grundrecht einschränkt, muss das Grundrecht unter Angabe des Artikels nennen (Art. 19 Abs. 1 Satz 2 GG).
+R|Allgemeine Handlungsfreiheit|Recht auf freie Entfaltung der Persönlichkeit, soweit nicht die Rechte anderer verletzt werden und nicht gegen die verfassungsmäßige Ordnung oder das Sittengesetz verstoßen wird (Art. 2 Abs. 1 GG); Auffanggrundrecht.
+R|Allgemeiner Gleichheitssatz;Gleichheitssatz|Alle Menschen sind vor dem Gesetz gleich (Art. 3 Abs. 1 GG): wesentlich Gleiches darf nicht ohne sachlichen Grund ungleich, wesentlich Ungleiches nicht ohne Grund gleich behandelt werden.
+R|Gesetzgebungskompetenz|Zuständigkeit zum Erlass von Gesetzen. Grundsätzlich haben die Länder das Recht der Gesetzgebung, soweit das Grundgesetz nicht dem Bund Gesetzgebungsbefugnisse verleiht (Art. 70 Abs. 1 GG); ausschließliche Gesetzgebung des Bundes (Art. 71, 73 GG), konkurrierende Gesetzgebung (Art. 72, 74 GG).
+R|Konkurrierende Gesetzgebung|Die Länder haben die Befugnis zur Gesetzgebung, solange und soweit der Bund von seiner Gesetzgebungszuständigkeit nicht durch Gesetz Gebrauch gemacht hat (Art. 72 Abs. 1 GG); Sachgebiete in Art. 74 GG.
+R|Verfassungsbeschwerde|Rechtsbehelf, mit dem jedermann mit der Behauptung, durch die öffentliche Gewalt in einem seiner Grundrechte oder grundrechtsgleichen Rechte verletzt zu sein, das Bundesverfassungsgericht anrufen kann (Art. 93 Abs. 1 Nr. 4a GG).
+R|Beamtenverhältnis|Öffentlich-rechtliches Dienst- und Treueverhältnis. Die Ausübung hoheitsrechtlicher Befugnisse ist als ständige Aufgabe in der Regel Angehörigen des öffentlichen Dienstes zu übertragen, die in einem solchen Verhältnis stehen (Art. 33 Abs. 4 GG).
+R|Hergebrachte Grundsätze des Berufsbeamtentums|Das Recht des öffentlichen Dienstes ist unter Berücksichtigung dieser Grundsätze zu regeln und fortzuentwickeln (Art. 33 Abs. 5 GG). Dazu gehören u. a. Lebenszeitprinzip, Alimentationsprinzip, Leistungsprinzip, Treuepflicht, Fürsorgepflicht des Dienstherrn und das Streikverbot.
+R|Leistungsprinzip;Bestenauslese|Jeder Deutsche hat nach seiner Eignung, Befähigung und fachlichen Leistung gleichen Zugang zu jedem öffentlichen Amte (Art. 33 Abs. 2 GG).
+R|Alimentationsprinzip|Pflicht des Dienstherrn, Beamtinnen und Beamten und ihren Familien lebenslang einen angemessenen Lebensunterhalt zu gewähren; hergebrachter Grundsatz des Berufsbeamtentums (Art. 33 Abs. 5 GG).
+R|Remonstration|Bedenken gegen die Rechtmäßigkeit dienstlicher Anordnungen haben Beamtinnen und Beamte unverzüglich bei der oder dem unmittelbaren Vorgesetzten geltend zu machen. Wird die Anordnung aufrechterhalten und bestehen die Bedenken fort, wenden sie sich an die nächsthöhere Vorgesetzte oder den nächsthöheren Vorgesetzten; wird sie bestätigt, müssen sie sie ausführen und sind von der eigenen Verantwortung befreit (§ 63 Abs. 2 BBG).
+R|Amtshaftung|Haftung für Amtspflichtverletzungen: Verletzt jemand in Ausübung eines ihm anvertrauten öffentlichen Amtes die ihm einem Dritten gegenüber obliegende Amtspflicht, so trifft die Verantwortlichkeit grundsätzlich den Staat oder die Körperschaft, in deren Dienst er steht (Art. 34 GG i. V. m. § 839 BGB).
+R|Subjektives öffentliches Recht|Rechtsmacht des Einzelnen, vom Staat ein bestimmtes Verhalten verlangen zu können. Es besteht, wenn eine Norm zumindest auch dem Schutz der Interessen des Einzelnen dient (Schutznormtheorie).
+R|Widerspruchsverfahren;Vorverfahren|Vor Erhebung der Anfechtungs- oder Verpflichtungsklage sind Rechtmäßigkeit und Zweckmäßigkeit des Verwaltungsaktes in einem Vorverfahren nachzuprüfen, soweit gesetzlich nicht anders bestimmt (§§ 68 ff. VwGO).
+R|Anfechtungsklage|Klage auf Aufhebung eines Verwaltungsaktes (§ 42 Abs. 1 Alt. 1 VwGO). Sie ist begründet, soweit der Verwaltungsakt rechtswidrig und der Kläger dadurch in seinen Rechten verletzt ist (§ 113 Abs. 1 Satz 1 VwGO).
+R|Verpflichtungsklage|Klage auf Verurteilung der Behörde zum Erlass eines abgelehnten oder unterlassenen Verwaltungsaktes (§ 42 Abs. 1 Alt. 2 VwGO).
+R|Anwendungsvorrang|Unionsrecht geht entgegenstehendem nationalem Recht in der Anwendung vor; die nationale Norm bleibt gültig, wird aber im Konfliktfall nicht angewendet.
+R|Prinzip der begrenzten Einzelermächtigung;Begrenzte Einzelermächtigung|Die Union wird nur innerhalb der Grenzen der Zuständigkeiten tätig, die die Mitgliedstaaten ihr in den Verträgen übertragen haben (Art. 5 Abs. 2 EUV).
+R|Subsidiaritätsprinzip;Subsidiarität|In Bereichen, die nicht in ihre ausschließliche Zuständigkeit fallen, wird die Union nur tätig, sofern und soweit die Ziele auf Ebene der Mitgliedstaaten nicht ausreichend verwirklicht werden können (Art. 5 Abs. 3 EUV).
+R|Verordnung (EU)|Rechtsakt der Union mit allgemeiner Geltung; in allen ihren Teilen verbindlich und gilt unmittelbar in jedem Mitgliedstaat (Art. 288 Abs. 2 AEUV).
+R|Richtlinie (EU)|Rechtsakt der Union, der für jeden Mitgliedstaat, an den er gerichtet wird, hinsichtlich des zu erreichenden Ziels verbindlich ist, den innerstaatlichen Stellen aber die Wahl der Form und der Mittel überlässt (Art. 288 Abs. 3 AEUV).
+R|Recht auf eine gute Verwaltung|Jede Person hat ein Recht darauf, dass ihre Angelegenheiten von den Organen, Einrichtungen und sonstigen Stellen der Union unparteiisch, gerecht und innerhalb einer angemessenen Frist behandelt werden (Art. 41 Abs. 1 GRCh).
+R|Grundfreiheiten|Die Freiheiten des Binnenmarkts der EU: freier Warenverkehr, Arbeitnehmerfreizügigkeit, Niederlassungsfreiheit, Dienstleistungsfreiheit sowie freier Kapital- und Zahlungsverkehr (Art. 26 Abs. 2 AEUV).
+I|Algorithmus|Eindeutige, endliche Folge von Anweisungen zur Lösung eines Problems. Jeder Schritt ist ausführbar, und für gleiche Eingaben liefert ein deterministischer Algorithmus gleiche Ausgaben.
+I|Datenstruktur|Art, Daten im Speicher zu organisieren, damit bestimmte Operationen effizient möglich sind, z. B. Array, Liste, Stack, Queue, Baum, Graph oder Hashtabelle.
+I|Variable|Benannter Speicherplatz in einem Programm, dessen Wert sich während der Ausführung ändern kann. Sie hat in vielen Sprachen einen festen Datentyp.|g
+I|Datentyp|Legt fest, welche Werte eine Variable annehmen kann und welche Operationen darauf erlaubt sind, z. B. Integer, Gleitkommazahl, Boolean, Zeichen oder Zeichenkette.
+I|Array;Feld|Datenstruktur aus einer festen Anzahl gleichartiger Elemente, die über einen Index (meist ab 0) direkt angesprochen werden; Zugriff in O(1).|g
+I|Verkettete Liste|Datenstruktur, in der jedes Element (Knoten) einen Wert und einen Verweis auf das nächste Element enthält; Einfügen und Löschen sind ohne Verschieben anderer Elemente möglich.
+I|Stack;Stapelspeicher;Kellerspeicher|Datenstruktur nach dem LIFO-Prinzip (Last In, First Out) mit den Operationen push (oben ablegen) und pop (oberstes Element entnehmen).
+I|Queue;Warteschlange|Datenstruktur nach dem FIFO-Prinzip (First In, First Out): Elemente werden hinten angefügt (enqueue) und vorne entnommen (dequeue).
+I|Baum|Zusammenhängender Graph ohne Zyklen. In der Informatik meist mit einer Wurzel, von der aus jeder Knoten Kindknoten haben kann; Knoten ohne Kinder heißen Blätter.|g
+I|Binärbaum|Baum, in dem jeder Knoten höchstens zwei Kinder hat. Im binären Suchbaum sind alle Werte im linken Teilbaum kleiner und im rechten größer als der Wert des Knotens.
+I|Graph|Struktur aus Knoten (Ecken) und Kanten, die Knoten verbinden; gerichtet oder ungerichtet, gewichtet oder ungewichtet. Modell z. B. für Straßennetze und Netzwerke.|g
+I|Hashtabelle|Datenstruktur, die Schlüssel mit einer Hashfunktion auf Positionen in einem Array abbildet; Suchen, Einfügen und Löschen im Mittel in O(1). Kollisionen werden z. B. durch Verkettung aufgelöst.
+I|Rekursion|Eine Funktion ruft sich selbst mit einem kleineren Teilproblem auf, bis ein Basisfall (Abbruchbedingung) erreicht ist, z. B. n! = n · (n − 1)!.
+I|Iteration|Wiederholte Ausführung von Anweisungen mit einer Schleife, bis eine Bedingung erfüllt ist; Gegenstück zur Rekursion.
+I|Schleife|Kontrollstruktur, die einen Anweisungsblock wiederholt ausführt, z. B. for-Schleife (Zählschleife), while-Schleife (kopfgesteuert) und do-while-Schleife (fußgesteuert).|g
+I|Funktion;Methode;Prozedur|In der Programmierung ein benannter, wiederverwendbarer Codeblock, der Parameter entgegennimmt und meist einen Rückgabewert liefert. Methoden sind Funktionen, die zu einer Klasse gehören.|g
+I|Klasse|Bauplan in der objektorientierten Programmierung, der Attribute (Daten) und Methoden (Verhalten) für gleichartige Objekte festlegt.|g
+I|Objekt|Konkrete Instanz einer Klasse mit eigenem Zustand (Attributwerten), die über ihre Methoden angesprochen wird.|g
+I|Objektorientierte Programmierung;OOP|Programmierparadigma, das Software aus Objekten aufbaut, die Daten und Verhalten bündeln. Grundprinzipien: Kapselung, Vererbung, Polymorphie und Abstraktion.
+I|Kapselung|Prinzip der objektorientierten Programmierung: Der innere Zustand eines Objekts ist von außen verborgen und nur über definierte Methoden (Schnittstelle) zugänglich.
+I|Vererbung|Eine Klasse (Unterklasse) übernimmt Attribute und Methoden einer anderen Klasse (Oberklasse) und kann sie erweitern oder überschreiben.
+I|Polymorphie|Gleichnamige Methoden verhalten sich je nach Objekttyp unterschiedlich, z. B. durch Überschreiben in Unterklassen.
+I|Schnittstelle;Interface|Festgelegte Menge von Operationen, über die Komponenten miteinander kommunizieren, ohne ihre Implementierung offenzulegen.|g
+I|API|Application Programming Interface: dokumentierte Programmierschnittstelle, über die ein Programm die Funktionen eines anderen Systems nutzen kann.
+I|Compiler|Programm, das Quellcode einer Programmiersprache vor der Ausführung vollständig in Maschinencode oder einen Zwischencode übersetzt.
+I|Interpreter|Programm, das Quellcode Anweisung für Anweisung liest und direkt ausführt, ohne vorher ein vollständiges ausführbares Programm zu erzeugen.
+I|Syntax|Regeln über die formale Gestalt gültiger Programme oder Sätze einer Sprache (welche Zeichenfolgen erlaubt sind).
+I|Semantik|Bedeutung von Ausdrücken und Anweisungen einer Sprache, also was ein syntaktisch korrektes Programm tut.
+I|Pseudocode|Informelle, an Programmiersprachen angelehnte Beschreibung eines Algorithmus, die von Syntaxdetails absieht.
+I|Betriebssystem|Software, die die Hardware verwaltet und Programmen Dienste bereitstellt: Prozess- und Speicherverwaltung, Dateisysteme, Ein- und Ausgabe sowie Benutzerverwaltung.
+I|Prozess|Ein Programm in Ausführung mit eigenem Adressraum, Registerinhalten und Ressourcen, das vom Betriebssystem verwaltet wird.|g
+I|Thread|Ausführungsstrang innerhalb eines Prozesses; mehrere Threads eines Prozesses teilen sich dessen Speicher.
+I|Deadlock;Verklemmung|Zustand, in dem mehrere Prozesse oder Threads gegenseitig auf Ressourcen warten, die jeweils ein anderer hält, sodass keiner fortfahren kann.
+I|Datenbank|Organisierte Sammlung strukturierter Daten, die von einem Datenbankmanagementsystem (DBMS) verwaltet wird; relationale Datenbanken speichern Daten in Tabellen (Relationen).
+I|SQL|Structured Query Language: Sprache zum Abfragen und Bearbeiten relationaler Datenbanken, z. B. SELECT, INSERT, UPDATE, DELETE, CREATE TABLE.
+I|Primärschlüssel|Attribut oder Attributkombination, die jeden Datensatz einer Tabelle eindeutig identifiziert.
+I|Fremdschlüssel|Attribut einer Tabelle, das auf den Primärschlüssel einer anderen Tabelle verweist und so Beziehungen herstellt.
+I|Normalisierung|Zerlegung von Tabellen einer relationalen Datenbank nach Normalformen (1NF, 2NF, 3NF), um Redundanz und Anomalien zu vermeiden.
+I|Komplexität;Laufzeit|Aufwand eines Algorithmus an Zeit oder Speicher in Abhängigkeit von der Eingabegröße n, meist in O-Notation angegeben.|g
+I|O-Notation;Landau-Notation|Beschreibt das asymptotische Wachstum des Aufwands: O(f(n)) ist eine obere Schranke bis auf konstante Faktoren, z. B. O(1), O(log n), O(n), O(n log n), O(n²).
+I|Sortierverfahren;Sortieralgorithmus|Algorithmus, der Elemente in eine Reihenfolge bringt, z. B. Bubblesort und Insertionsort (O(n²)) oder Mergesort und Quicksort (im Mittel O(n log n)).
+I|Binäre Suche|Suchverfahren in einer sortierten Folge: Das mittlere Element wird verglichen und die Suche in der passenden Hälfte fortgesetzt; Laufzeit O(log n).
+I|Protokoll|Satz von Regeln für Format und Ablauf der Kommunikation zwischen Systemen, z. B. TCP, IP oder HTTP.|g
+I|IP-Adresse|Numerische Adresse eines Geräts in einem IP-Netz, bei IPv4 32 Bit (z. B. 192.168.0.1), bei IPv6 128 Bit.
+I|TCP|Transmission Control Protocol: verbindungsorientiertes Transportprotokoll, das die zuverlässige, vollständige und geordnete Übertragung von Daten sichert.
+I|HTTP|Hypertext Transfer Protocol: Protokoll zur Übertragung von Webseiten und Daten im Web nach dem Anfrage-Antwort-Prinzip; HTTPS ist die verschlüsselte Variante.
+I|DNS|Domain Name System: Verzeichnisdienst, der Domainnamen (z. B. example.org) in IP-Adressen übersetzt.
+I|Client-Server-Modell|Architektur, in der Clients Dienste anfordern und ein Server diese bereitstellt, z. B. Browser und Webserver.
+I|Verschlüsselung|Umwandlung von Klartext in Geheimtext mit einem Schlüssel. Symmetrisch: gleicher Schlüssel zum Ver- und Entschlüsseln (z. B. AES); asymmetrisch: öffentlicher und privater Schlüssel (z. B. RSA).
+I|Hashfunktion|Funktion, die Daten beliebiger Länge auf einen Wert fester Länge abbildet. Kryptografische Hashfunktionen (z. B. SHA-256) sind praktisch nicht umkehrbar und kollisionsresistent.
+I|Endlicher Automat|Modell mit endlich vielen Zuständen, einem Startzustand, Endzuständen und Übergängen, die von Eingabezeichen abhängen; erkennt reguläre Sprachen.
+I|Turingmaschine|Mathematisches Modell eines Rechners aus einem unendlichen Band, einem Schreib-Lese-Kopf und einer endlichen Steuerung; grundlegend für die Begriffe Berechenbarkeit und Entscheidbarkeit.
+I|Künstliche Intelligenz;KI|Teilgebiet der Informatik, das Systeme entwickelt, die Aufgaben lösen, für die sonst menschliche Intelligenz nötig ist, z. B. Sprachverstehen, Bilderkennung oder Planen.
+I|Maschinelles Lernen|Teilgebiet der künstlichen Intelligenz, in dem Systeme Muster aus Daten lernen, statt explizit programmiert zu werden; überwachtes, unüberwachtes und bestärkendes Lernen.
+M|Menge|Zusammenfassung unterscheidbarer Objekte (Elemente) zu einem Ganzen, z. B. M = {1; 2; 3}. Schreibweise x ∈ M: x ist Element von M.|g
+M|Teilmenge|A ist Teilmenge von B (A ⊆ B), wenn jedes Element von A auch Element von B ist.
+M|Schnittmenge|Menge aller Elemente, die sowohl in A als auch in B liegen: A ∩ B.
+M|Vereinigungsmenge|Menge aller Elemente, die in A oder in B (oder in beiden) liegen: A ∪ B.
+M|Funktion;Abbildung|Zuordnung, die jedem Element x der Definitionsmenge genau ein Element f(x) der Zielmenge zuordnet.|g
+M|Definitionsmenge;Definitionsbereich|Menge aller x-Werte, für die eine Funktion definiert ist (Schreibweise D).
+M|Wertemenge;Wertebereich|Menge aller Funktionswerte f(x), die eine Funktion tatsächlich annimmt (Schreibweise W).
+M|Nullstelle|Stelle x₀, an der der Funktionswert null ist: f(x₀) = 0; dort schneidet oder berührt der Graph die x-Achse.
+M|Lineare Funktion|Funktion der Form f(x) = m·x + b mit Steigung m und y-Achsenabschnitt b; ihr Graph ist eine Gerade.
+M|Steigung|Bei einer Geraden der Quotient m = (y₂ − y₁) / (x₂ − x₁). Bei einer differenzierbaren Funktion ist die Steigung im Punkt x₀ die Ableitung f′(x₀).|g
+M|Quadratische Funktion|Funktion der Form f(x) = a·x² + b·x + c mit a ≠ 0; ihr Graph ist eine Parabel. Nullstellen mit der p-q-Formel oder der Mitternachtsformel.
+M|Polynom;Ganzrationale Funktion|Summe von Vielfachen von Potenzen der Variablen mit natürlichen Exponenten: aₙxⁿ + … + a₁x + a₀. Der größte Exponent mit aₙ ≠ 0 ist der Grad.
+M|Exponentialfunktion|Funktion der Form f(x) = a·bˣ mit b > 0, b ≠ 1, insbesondere f(x) = eˣ; beschreibt exponentielles Wachstum oder exponentiellen Zerfall.
+M|Logarithmus|log_b(a) ist die Zahl x, für die bˣ = a gilt (b > 0, b ≠ 1, a > 0). Der natürliche Logarithmus ln hat die Basis e.
+M|Potenz|Kurzschreibweise für wiederholte Multiplikation: aⁿ = a · a · … · a (n Faktoren); a heißt Basis, n Exponent.|g
+M|Wurzel|Die n-te Wurzel aus a ≥ 0 ist die nichtnegative Zahl x mit xⁿ = a.|g
+M|Betrag|Abstand einer Zahl von null: |x| = x für x ≥ 0 und |x| = −x für x < 0.|g
+M|Gleichung|Aussage, dass zwei Terme gleich sind, z. B. 2x + 3 = 7. Lösen heißt, alle Werte der Variablen zu finden, für die die Aussage wahr ist.|g
+M|Lineares Gleichungssystem;Gleichungssystem|Mehrere lineare Gleichungen mit mehreren Unbekannten, die gleichzeitig erfüllt sein sollen; lösbar z. B. mit Einsetzungs-, Gleichsetzungs-, Additionsverfahren oder dem Gauß-Verfahren.
+M|Grenzwert;Limes|Wert, dem sich eine Folge oder Funktion beliebig nähert, z. B. lim (n → ∞) 1/n = 0.
+M|Stetigkeit|Eine Funktion ist an der Stelle x₀ stetig, wenn der Grenzwert von f(x) für x → x₀ existiert und gleich f(x₀) ist; anschaulich: Graph ohne Sprung.
+M|Ableitung|Momentane Änderungsrate einer Funktion: f′(x₀) = lim (h → 0) (f(x₀ + h) − f(x₀)) / h; geometrisch die Steigung der Tangente im Punkt (x₀ | f(x₀)).
+M|Extrempunkt;Extremstelle|Hoch- oder Tiefpunkt eines Graphen. Notwendige Bedingung: f′(x₀) = 0; hinreichend z. B. zusätzlich f″(x₀) ≠ 0 (f″ < 0: Maximum, f″ > 0: Minimum).
+M|Wendepunkt|Punkt, an dem der Graph sein Krümmungsverhalten ändert. Notwendige Bedingung: f″(x₀) = 0; hinreichend z. B. zusätzlich f‴(x₀) ≠ 0.
+M|Monotonie|f ist auf einem Intervall streng monoton steigend, wenn aus x₁ < x₂ folgt f(x₁) < f(x₂); hinreichend ist f′(x) > 0 auf dem Intervall.
+M|Integral|Das bestimmte Integral ∫ₐᵇ f(x) dx gibt die orientierte Fläche zwischen Graph und x-Achse von a bis b an. Hauptsatz: ∫ₐᵇ f(x) dx = F(b) − F(a).
+M|Stammfunktion|Funktion F mit F′(x) = f(x). Alle Stammfunktionen von f unterscheiden sich nur um eine Konstante C.
+M|Folge|Abbildung der natürlichen Zahlen auf Zahlen: (aₙ) = a₁, a₂, a₃, …, z. B. arithmetische (konstante Differenz) und geometrische Folgen (konstanter Quotient).|g
+M|Reihe|Folge der Partialsummen einer Folge: sₙ = a₁ + a₂ + … + aₙ; z. B. geometrische Reihe.|g
+M|Vektor|Größe mit Betrag und Richtung, dargestellt als Pfeil oder als Spalte von Koordinaten, z. B. im ℝ³ (x₁; x₂; x₃).|g
+M|Skalarprodukt|Für Vektoren a und b: a · b = a₁b₁ + a₂b₂ + a₃b₃ = |a| · |b| · cos(φ). Ist es null, stehen die Vektoren senkrecht aufeinander.
+M|Matrix|Rechteckiges Zahlenschema aus m Zeilen und n Spalten; dient z. B. zur Darstellung linearer Gleichungssysteme und linearer Abbildungen.|g
+M|Determinante|Zahl, die einer quadratischen Matrix zugeordnet ist; ist sie ungleich null, ist die Matrix invertierbar und das zugehörige Gleichungssystem eindeutig lösbar.
+M|Primzahl|Natürliche Zahl größer als 1, die nur durch 1 und sich selbst teilbar ist, z. B. 2, 3, 5, 7, 11.
+M|Größter gemeinsamer Teiler;ggT|Größte natürliche Zahl, die zwei Zahlen ohne Rest teilt, z. B. ggT(12, 18) = 6; berechenbar mit dem euklidischen Algorithmus.
+M|Kleinstes gemeinsames Vielfaches;kgV|Kleinste natürliche Zahl, die Vielfaches zweier Zahlen ist, z. B. kgV(4, 6) = 12. Es gilt ggT(a, b) · kgV(a, b) = a · b.
+M|Proportionalität|Zwei Größen sind proportional, wenn ihr Quotient konstant ist (y = k·x), und antiproportional, wenn ihr Produkt konstant ist (x·y = k).
+M|Prozentrechnung|Rechnen mit Anteilen von Hundert: Prozentwert W = Grundwert G · Prozentsatz p / 100.
+M|Satz des Pythagoras|Im rechtwinkligen Dreieck gilt a² + b² = c², wobei c die Hypotenuse (die dem rechten Winkel gegenüberliegende Seite) ist.
+M|Wahrscheinlichkeit|Maß für die Erwartung, dass ein Ereignis eintritt, als Zahl zwischen 0 und 1. Bei gleich wahrscheinlichen Ergebnissen (Laplace): P(E) = Anzahl günstiger / Anzahl möglicher Ergebnisse.
+M|Zufallsexperiment|Vorgang mit mehreren möglichen Ergebnissen, dessen Ausgang nicht vorhersagbar ist, der aber unter gleichen Bedingungen wiederholbar ist, z. B. Würfeln.
+M|Ereignis|Teilmenge der Ergebnismenge Ω eines Zufallsexperiments, z. B. „gerade Augenzahl“ = {2; 4; 6}.|g
+M|Erwartungswert|Mittelwert einer Zufallsgröße X bei vielen Wiederholungen: E(X) = Σ xᵢ · P(X = xᵢ).
+M|Varianz|Mittlere quadratische Abweichung einer Zufallsgröße von ihrem Erwartungswert: Var(X) = Σ (xᵢ − E(X))² · P(X = xᵢ).
+M|Standardabweichung|Wurzel aus der Varianz: σ = √Var(X); Maß für die Streuung in der Einheit der Zufallsgröße.
+M|Binomialverteilung|Verteilung der Anzahl der Treffer bei n unabhängigen Versuchen mit Trefferwahrscheinlichkeit p: P(X = k) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ; E(X) = n·p.
+M|Normalverteilung|Stetige Verteilung mit glockenförmiger Dichte (Gaußsche Glockenkurve), festgelegt durch Erwartungswert μ und Standardabweichung σ.
+M|Vollständige Induktion|Beweisverfahren für Aussagen über alle natürlichen Zahlen: Induktionsanfang (Aussage gilt für n₀) und Induktionsschritt (aus der Gültigkeit für n folgt die für n + 1).
+D|Bit|Kleinste Informationseinheit mit genau zwei Zuständen, 0 oder 1 (binary digit).
+D|Byte|Einheit aus 8 Bit; kann 256 verschiedene Werte (0 bis 255) darstellen.
+D|Dualsystem;Binärsystem|Stellenwertsystem zur Basis 2 mit den Ziffern 0 und 1, z. B. 1011₂ = 8 + 2 + 1 = 11.
+D|Hexadezimalsystem|Stellenwertsystem zur Basis 16 mit den Ziffern 0–9 und A–F; eine Hexziffer entspricht 4 Bit, z. B. FF₁₆ = 255.
+D|Zweierkomplement|Darstellung negativer ganzer Zahlen im Dualsystem: alle Bits invertieren und 1 addieren. Bei n Bit umfasst der Bereich −2ⁿ⁻¹ bis 2ⁿ⁻¹ − 1.
+D|Gleitkommazahl|Darstellung reeller Zahlen als Vorzeichen, Mantisse und Exponent, z. B. nach IEEE 754 (32 oder 64 Bit).
+D|Boolesche Algebra|Algebra der Wahrheitswerte 0 und 1 mit den Verknüpfungen UND (∧), ODER (∨) und NICHT (¬); Grundlage digitaler Schaltungen.
+D|Wahrheitstabelle;Wertetabelle (Logik)|Tabelle, die für jede Kombination der Eingangswerte den Ausgangswert einer logischen Funktion angibt.
+D|Logikgatter;Gatter|Elektronische Schaltung, die eine logische Verknüpfung realisiert, z. B. AND, OR, NOT, NAND, NOR, XOR.
+D|UND-Gatter;AND-Gatter|Ausgang ist genau dann 1, wenn alle Eingänge 1 sind (Konjunktion, y = a ∧ b).
+D|ODER-Gatter;OR-Gatter|Ausgang ist 1, wenn mindestens ein Eingang 1 ist (Disjunktion, y = a ∨ b).
+D|NICHT-Gatter;NOT-Gatter;Inverter|Kehrt den Eingang um: aus 0 wird 1 und aus 1 wird 0 (Negation, y = ¬a).
+D|NAND-Gatter;NAND|Negiertes UND: Ausgang ist nur dann 0, wenn alle Eingänge 1 sind. Mit NAND-Gattern allein lässt sich jede logische Funktion aufbauen.
+D|NOR-Gatter;NOR|Negiertes ODER: Ausgang ist nur dann 1, wenn alle Eingänge 0 sind; ebenfalls funktional vollständig.
+D|XOR-Gatter;XOR;Antivalenz|Exklusives ODER: Ausgang ist 1, wenn die Eingänge verschieden sind (y = a ⊕ b).
+D|De Morgansche Gesetze|¬(a ∧ b) = ¬a ∨ ¬b und ¬(a ∨ b) = ¬a ∧ ¬b.
+D|Disjunktive Normalform;DNF|Darstellung einer logischen Funktion als ODER-Verknüpfung von UND-Termen (Mintermen), abgelesen aus den Zeilen der Wahrheitstabelle mit Ausgang 1.
+D|Konjunktive Normalform;KNF|Darstellung einer logischen Funktion als UND-Verknüpfung von ODER-Termen (Maxtermen), abgelesen aus den Zeilen mit Ausgang 0.
+D|KV-Diagramm;Karnaugh-Veitch-Diagramm|Grafisches Verfahren zur Vereinfachung logischer Funktionen: benachbarte Einsen werden zu möglichst großen Blöcken (1, 2, 4, 8 …) zusammengefasst.
+D|Schaltnetz|Digitale Schaltung ohne Speicher: Die Ausgänge hängen nur von den aktuellen Eingängen ab, z. B. Addierer, Multiplexer, Decoder.
+D|Schaltwerk|Digitale Schaltung mit Speicher (Rückkopplung): Die Ausgänge hängen von den Eingängen und vom inneren Zustand ab, z. B. Zähler und Register.
+D|Flipflop|Speicherelement für ein Bit mit zwei stabilen Zuständen, z. B. RS-, D- und JK-Flipflop; taktflankengesteuert.
+D|Latch|Pegelgesteuertes Speicherelement für ein Bit, das Eingangsänderungen durchlässt, solange das Freigabesignal aktiv ist.
+D|Register|Schnelle Speicherzelle aus mehreren Flipflops, z. B. für ein Datenwort in der CPU; Schieberegister verschieben ihren Inhalt bitweise.|g
+D|Zähler|Schaltwerk, das bei jedem Takt seinen Zählerstand erhöht oder verringert, z. B. asynchroner und synchroner Binärzähler.|g
+D|Multiplexer;MUX|Schaltnetz, das abhängig von Steuersignalen einen von mehreren Eingängen auf den Ausgang durchschaltet.
+D|Demultiplexer;DEMUX|Schaltnetz, das einen Eingang abhängig von Steuersignalen auf einen von mehreren Ausgängen leitet.
+D|Decoder;Dekodierer|Schaltnetz, das einen n-Bit-Code in eines von bis zu 2ⁿ Ausgangssignalen umsetzt (z. B. 2-zu-4-Decoder).
+D|Halbaddierer|Schaltnetz, das zwei Bits addiert: Summe s = a ⊕ b, Übertrag c = a ∧ b.
+D|Volladdierer|Schaltnetz, das zwei Bits und einen Eingangsübertrag addiert; aus zwei Halbaddierern und einem ODER-Gatter aufgebaut. Hintereinandergeschaltet ergibt sich ein Ripple-Carry-Addierer.
+D|Takt;Taktsignal|Periodisches Rechtecksignal, das die Arbeitsschritte synchroner Schaltwerke vorgibt; die Taktfrequenz wird in Hertz angegeben.|g
+D|ALU;Rechenwerk|Arithmetic Logic Unit: Teil der CPU, der arithmetische (z. B. Addition) und logische Operationen (z. B. UND, ODER) ausführt.
+D|CPU;Prozessor|Central Processing Unit: führt die Befehle eines Programms aus; besteht im Kern aus Steuerwerk, Rechenwerk (ALU) und Registern.
+D|Von-Neumann-Architektur|Rechnerarchitektur, in der Programm und Daten im selben Speicher liegen und über einen gemeinsamen Bus zur CPU gelangen; Befehle werden nacheinander geholt, decodiert und ausgeführt.
+D|Bus;Bussystem|Gemeinsamer Übertragungsweg zwischen Komponenten eines Rechners, z. B. Datenbus, Adressbus und Steuerbus.|g
+D|RAM;Arbeitsspeicher|Random Access Memory: flüchtiger Schreib-Lese-Speicher mit wahlfreiem Zugriff; der Inhalt geht beim Abschalten verloren.
+D|ROM;Festwertspeicher|Read-Only Memory: nichtflüchtiger Speicher, der im Betrieb nur gelesen wird, z. B. für Firmware.
+D|Analog-Digital-Wandler;A/D-Wandler;ADC|Setzt ein analoges Signal durch Abtastung und Quantisierung in digitale Werte um.
+D|Abtasttheorem;Nyquist-Shannon-Abtasttheorem|Ein Signal lässt sich fehlerfrei rekonstruieren, wenn die Abtastfrequenz mehr als doppelt so hoch ist wie die höchste im Signal enthaltene Frequenz.
+D|Gray-Code|Binärcode, bei dem sich benachbarte Werte in genau einem Bit unterscheiden; vermeidet Fehler bei Übergängen, z. B. bei Drehgebern.
+D|Paritätsbit;Parität|Zusätzliches Bit, das die Anzahl der Einsen gerade (gerade Parität) oder ungerade macht; erkennt Einzelbitfehler.
+D|Hamming-Abstand;Hamming-Distanz|Anzahl der Stellen, in denen sich zwei gleich lange Codewörter unterscheiden. Ein Code mit Mindestabstand d erkennt d − 1 und korrigiert ⌊(d − 1)/2⌋ Bitfehler.

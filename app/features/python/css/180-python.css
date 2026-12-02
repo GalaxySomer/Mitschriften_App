@@ -1,0 +1,51 @@
+/* ---------- Python-Code ---------- */
+.code-head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.code-lang { font-size: 12px; font-weight: 600; color: var(--muted); }
+.code-hint { flex: 1; display: none; }
+.code-block.focused .code-hint { display: block; }
+.code-head button { padding: 1px 8px; font-size: 12px; margin-left: auto; }
+.code-scroll { display: flex; background: #fafbfc; border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; }
+.code-gutter { flex: none; position: sticky; left: 0; z-index: 1; padding: 10px 8px 10px 10px; text-align: right; color: #a0aab4; background: #f1f3f6; border-right: 1px solid var(--line); white-space: pre;
+  font-family: ui-monospace, Consolas, "Courier New", monospace; font-size: 14px; line-height: 21px; user-select: none; }
+.code-area { position: relative; flex: 1; min-width: max-content; }
+.code-hl, .code-ta { font-family: ui-monospace, Consolas, "Courier New", monospace; font-size: 14px; line-height: 21px; padding: 10px 12px; margin: 0; tab-size: 4;
+  white-space: pre; border: 0; letter-spacing: 0; font-variant-ligatures: none; }
+.code-hl { color: #24292f; min-height: 21px; }
+.code-ta { position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box; resize: none; overflow: hidden; background: transparent; color: transparent;
+  caret-color: #1f2933; outline: none; }
+.code-ta::placeholder { color: #a0aab4; }
+.code-ta::selection { background: rgba(47,111,222,.25); color: transparent; }
+.c-kw { color: #cf222e; font-weight: 600; }
+.c-str { color: #0a7a3b; }
+.c-com { color: #8b949e; font-style: italic; }
+.c-num { color: #0550ae; }
+.c-bi { color: #8250df; }
+.c-fn, .c-call { color: #6639ba; }
+.c-fn { font-weight: 600; }
+.c-cls { color: #953800; font-weight: 600; }
+.c-const { color: #0550ae; font-weight: 600; }
+.c-self { color: #953800; font-style: italic; }
+.c-dec { color: #b35900; }
+.c-op { color: #57606a; }
+#acPop { position: fixed; z-index: 300; display: none; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.16);
+  min-width: 180px; padding: 4px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+.ac-item { padding: 4px 8px; border-radius: 5px; cursor: pointer; display: flex; gap: 8px; align-items: center; }
+.ac-item.sel { background: var(--accent-soft); }
+.ac-item b { color: var(--accent); }
+.ac-k { font-size: 10px; width: 18px; text-align: center; color: #fff; border-radius: 3px; padding: 1px 0; font-family: system-ui, sans-serif; }
+.ac-lbl { font-family: system-ui, sans-serif; color: var(--text); }
+.ac-k.ac-snip { width: 24px; background: #2e9d57; }
+.ac-kw { background: #cf222e; } .ac-bi { background: #8250df; } .ac-mod { background: #0550ae; } .ac-meth { background: #6639ba; } .ac-local { background: #6b7785; }
+
+.code-run { padding: 2px 10px !important; font-size: 12px; background: #e7f6ec !important; border-color: #2e9d57 !important; color: #1d6b3a; margin-left: 0 !important; }
+.code-run[data-running] { background: #fdecea !important; border-color: #c94a3c !important; color: #8f2a1f; }
+.code-in { margin-top: 6px; }
+.code-in textarea { width: 100%; box-sizing: border-box; font-family: ui-monospace, Consolas, monospace; font-size: 13px; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; resize: vertical; }
+.code-out { margin-top: 6px; border: 1px solid #2d333b; border-radius: 8px; overflow: hidden; }
+.code-out-head { display: flex; gap: 10px; align-items: center; background: #2d333b; color: #cdd9e5; font-size: 12px; padding: 3px 6px 3px 10px; }
+.code-out-head span:first-child { font-weight: 600; }
+.code-out-head .small { flex: 1; color: #909dab; }
+.code-out-head button { background: none; border: none; color: #909dab; padding: 0 6px; font-size: 13px; }
+.code-out pre { margin: 0; padding: 8px 12px; background: #1c2128; color: #e6edf3; font-family: ui-monospace, Consolas, monospace; font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; max-height: 360px; overflow-y: auto; }
+.code-out .o-err, .code-out .o-cut { color: #ff7b72; }
+.code-out .o-in { color: #7ee787; }

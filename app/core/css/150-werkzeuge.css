@@ -1,0 +1,141 @@
+/* ---------- Werkzeuge rechts ---------- */
+/* ---------- Werkzeuge als schwebende Fenster ---------- */
+.ab-sep { width: 1px; align-self: stretch; background: var(--line); margin: 4px 4px; }
+.fwin { position: fixed; z-index: 700; display: flex; flex-direction: column; min-width: 240px; min-height: 32px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 14px 40px rgba(15, 23, 42, .16), 0 2px 6px rgba(15, 23, 42, .08); overflow: hidden; }
+.fwin[hidden] { display: none; }
+.fwin.front { border-color: #b9c7dc; box-shadow: 0 18px 48px rgba(15, 23, 42, .22), 0 2px 6px rgba(15, 23, 42, .1); }
+.fw-head { display: flex; align-items: center; gap: 6px; height: 32px; flex: none; padding: 0 4px 0 10px; background: #f6f8fb; border-bottom: 1px solid var(--line); cursor: grab; user-select: none; touch-action: none; }
+.fwin.front .fw-head { background: var(--accent-soft); }
+body.fw-dragging, body.fw-dragging * { cursor: grabbing !important; user-select: none !important; }
+.fw-ic { font-size: 14px; width: 18px; text-align: center; font-weight: 600; }
+.fw-t { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fw-sp { flex: 1; }
+.fw-head button { border: none; background: transparent; width: 26px; height: 24px; padding: 0; border-radius: 6px; color: var(--muted); font-size: 13px; line-height: 1; cursor: pointer; }
+.fw-head button:hover { background: rgba(0,0,0,.06); color: var(--text); }
+.fw-head .fw-x:hover { background: #fbe9e9; color: var(--danger); }
+.fw-body { flex: 1; min-height: 0; overflow: auto; }
+.fwin .tab { display: block; padding: 10px 12px 14px; overflow: visible; }
+.fwin.min { height: auto !important; }
+.fwin.min .fw-body, .fwin.min .fw-rs { display: none; }
+.fwin.min .fw-head { border-bottom: none; }
+.fw-rs { position: absolute; z-index: 2; touch-action: none; }
+.fw-e { top: 32px; right: 0; bottom: 12px; width: 6px; cursor: ew-resize; }
+.fw-w { top: 32px; left: 0; bottom: 12px; width: 6px; cursor: ew-resize; }
+.fw-s { left: 12px; right: 12px; bottom: 0; height: 6px; cursor: ns-resize; }
+.fw-se { right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 55%, #b4bfcd 55%, #b4bfcd 62%, transparent 62%, transparent 72%, #b4bfcd 72%, #b4bfcd 79%, transparent 79%); }
+@media print { .fwin { display: none !important; } }
+.fwin #calcKeys { gap: 4px; } .fwin #calcKeys button { padding: 6px 0; } .fwin #calcResult { font-size: 20px; min-height: 28px; margin: 4px 2px; }
+#tools { background: var(--panel); border-left: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+body.side-closed { --left: 38px; }
+#sidebar { grid-column: 1; grid-row: 2; }
+#main { grid-column: 2; grid-row: 2; }
+#tools { display: none !important; }
+/* ---------- PDF daneben (Split-Screen) ---------- */
+body.split-open:not([data-mode=welcome]) { --split: var(--split-w, min(42vw, 600px)); }
+#split { display: none; grid-column: 3; grid-row: 2; position: relative; flex-direction: column; min-height: 0; min-width: 0; background: #e9edf2; border-left: 1px solid var(--line); }
+body.split-open:not([data-mode=welcome]) #split { display: flex; }
+#spResize { position: absolute; left: -4px; top: 0; bottom: 0; width: 8px; cursor: col-resize; z-index: 5; }
+#spResize:hover, body.sp-dragging #spResize { background: var(--accent-soft); }
+body.sp-dragging { user-select: none; cursor: col-resize; }
+body.sp-dragging iframe, body.sp-dragging #spPages { pointer-events: none; }
+.sp-head, .sp-bar { display: flex; align-items: center; gap: 5px; padding: 6px 8px; background: var(--panel); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.sp-head select { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 6px; padding: 3px 5px; font-size: 13px; background: #fff; }
+.sp-bar button, .sp-head button { padding: 2px 8px; font-size: 13px; }
+.sp-bar .pdf-pagein { width: 50px; }
+#spZoom { font-size: 12px; color: var(--muted); min-width: 40px; text-align: center; }
+#spPages { flex: 1; overflow: auto; padding: 12px 14px 40px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.sp-page { position: relative; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.18); flex: none; }
+.sp-page canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sp-empty { color: var(--muted); padding: 30px 16px; text-align: center; font-size: 14px; }
+.sp-empty.err { color: var(--danger); }
+.sp-snip { position: absolute; inset: 0; display: none; cursor: crosshair; z-index: 3; }
+#split.snipping .sp-snip { display: block; }
+.sp-rect { position: absolute; border: 2px dashed var(--accent); background: rgba(37, 99, 235, .12); z-index: 4; pointer-events: none; }
+#spCopy { position: absolute; z-index: 8; font-size: 12.5px; padding: 3px 9px; box-shadow: 0 3px 10px rgba(0,0,0,.2); }
+#spCopy[hidden], #spMsg[hidden] { display: none; }
+#spMsg { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 8; background: #1f2933; color: #fff; font-size: 13px; padding: 7px 10px; border-radius: 8px; text-align: center; }
+/* Textebene von pdf.js: unsichtbarer Text über dem Bild, damit man markieren und kopieren kann */
+.textLayer { position: absolute; text-align: initial; inset: 0; overflow: hidden; line-height: 1; text-size-adjust: none; forced-color-adjust: none; transform-origin: 0 0; z-index: 2; }
+.textLayer :is(span, br) { color: transparent; position: absolute; white-space: pre; cursor: text; transform-origin: 0% 0%; }
+.textLayer ::selection { background: rgba(37, 99, 235, .3); }
+.textLayer br::selection { background: transparent; }
+.textLayer .endOfContent { display: block; position: absolute; inset: 100% 0 0; z-index: -1; cursor: default; user-select: none; }
+.textLayer .endOfContent.active { top: 0; }
+.tab { display: none; padding: 14px; overflow-y: auto; flex: 1; }
+.tab.active { display: block; }
+.tab h3 { font-size: 14px; margin: 0 0 8px; }
+
+#calcDisplay {
+  width: 100%; font-family: ui-monospace, Consolas, monospace; font-size: 17px;
+  padding: 8px; border: 1px solid var(--line); border-radius: 6px;
+}
+#calcResult { font-family: ui-monospace, Consolas, monospace; font-size: 22px; text-align: right; min-height: 34px; margin: 6px 2px; word-break: break-all; }
+#calcResult.err { color: var(--danger); font-size: 14px; }
+#calcKeys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+#calcKeys button { padding: 8px 0; font-size: 14px; }
+#calcKeys button.op { background: #f3f5f8; }
+#calcKeys button.eq { background: var(--accent); color: #fff; border-color: var(--accent); }
+.calc-opts { display: flex; gap: 8px; align-items: center; margin: 8px 0; font-size: 13px; flex-wrap: wrap; }
+#calcHistory { margin-top: 12px; font-family: ui-monospace, monospace; font-size: 13px; }
+#calcHistory div { padding: 3px 6px; border-radius: 4px; cursor: pointer; }
+#calcHistory div:hover { background: var(--accent-soft); }
+
+#calcWay { overflow-x: auto; margin-top: 8px; }
+#eqOut { overflow-x: auto; }
+#eqErr { color: var(--danger); font-size: 13px; min-height: 18px; }
+.eq-examples { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.eq-examples button { font-size: 12px; padding: 1px 7px; }
+.eq-box { margin: 6px 0 10px; }
+.eq-box i { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-size: 1.08em; }
+.eq-steps { border-collapse: collapse; margin: 4px 0; }
+.eq-steps td { padding: 3px 4px; vertical-align: middle; white-space: nowrap; }
+.eq-steps td.l { text-align: right; }
+.eq-steps td.e { text-align: center; }
+.eq-steps td.op { color: var(--muted); font-size: 13px; padding-left: 16px; }
+.eq-text { font-size: 14px; margin: 6px 4px; }
+.eq-result { display: inline-block; font-weight: 600; border-bottom: 3px double currentColor; margin: 6px 0 4px; padding: 0 2px; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .9em; line-height: 1.2; margin: 0 2px; }
+.fr > span { padding: 0 3px; }
+.fr > span:first-child { border-bottom: 1px solid currentColor; }
+.sq > span { border-top: 1px solid currentColor; padding: 0 2px; margin-left: 1px; }
+.rw-box { margin: 6px 0 10px; }
+.rw-title { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.rw { border-collapse: collapse; font-family: ui-monospace, Consolas, monospace; font-size: 15px; margin: 4px 0; }
+.rw td { width: .85em; min-width: .85em; height: 1.45em; padding: 0 2px; text-align: center; vertical-align: bottom; white-space: nowrap; }
+.rw td.cm { position: relative; }
+.rw td.cm::after { content: ","; position: absolute; right: -3px; bottom: -1px; }
+.rw td.ul { border-bottom: 1.5px solid currentColor; }
+.rw td.ol { border-top: 1.5px solid currentColor; }
+.rw td.carry { font-size: 10px; color: #c0392b; height: 1em; vertical-align: top; }
+.rw-note { font-size: 13px; color: var(--muted); margin: 2px 0; }
+.rw-steps { font-family: ui-monospace, Consolas, monospace; font-size: 14px; }
+.conv-row { display: flex; gap: 6px; margin-bottom: 8px; }
+.conv-row input { flex: 1; min-width: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; font-family: ui-monospace, monospace; }
+.conv-row select, .conv-row input[type=number] { border: 1px solid var(--line); border-radius: 6px; padding: 4px; }
+#convOut { margin-top: 6px; }
+.conv-res { display: grid; grid-template-columns: 70px 1fr; gap: 4px 8px; align-items: baseline; font-size: 13px; padding: 4px 0; border-bottom: 1px solid #f0f2f5; }
+.conv-res code { font-family: ui-monospace, monospace; font-size: 14px; word-break: break-all; }
+#convErr { color: var(--danger); font-size: 13px; min-height: 18px; }
+#convSteps { margin-top: 10px; font-size: 13px; }
+#convSteps pre { background: #f4f6f9; padding: 8px; border-radius: 6px; white-space: pre-wrap; font-size: 12px; }
+.small { font-size: 12px; color: var(--muted); }
+
+@media (max-width: 700px) {
+  .block.has-margin { grid-template-columns: 1fr; }
+  .margin-note { border-left: none; border-top: 1px dashed #f0b4b4; padding: 4px 0 0; margin-top: 4px; min-height: 0; }
+}
+@media (max-width: 1100px) {
+  body { grid-template-columns: 1fr; grid-template-rows: none; height: auto; }
+  #sidebar { border: none; border-bottom: 1px solid var(--line); }
+  #sidebar, #main, #tools, #split { grid-column: auto; grid-row: auto; }
+  #split { height: 75vh; border-left: none; border-top: 1px solid var(--line); }
+  #spResize { display: none; }
+  #noteList { max-height: 180px; }
+  #main { padding: 12px; }
+  #page { padding: 24px 18px; }
+}
+
+/* ---------- Druck / PDF ---------- */
+@page { size: A4; margin: 16mm 16mm 18mm; }

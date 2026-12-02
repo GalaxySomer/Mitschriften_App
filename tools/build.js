@@ -1,0 +1,65 @@
+#!/usr/bin/env node
+// Erstellt app/manifest.json (Dateiliste mit Prüfsummen und Versionen) und dist/mitschriften.html (Browser-Version mit allen Features).
+//   node tools/build.js              Versionen geänderter Features automatisch erhöhen
+//   node tools/build.js --version 2.1.0   App-Version festlegen
+//   node tools/build.js --features core,avr --out dist/test.html   Browser-Version nur mit bestimmten Features
+"use strict";
+const fs = require("fs"), path = require("path"), crypto = require("crypto");
+const { assemble, withDeps } = require("../hub/lib/assemble");
+
+const ROOT = path.join(__dirname, ".."), APP = path.join(ROOT, "app");
+const arg = n => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
+const meta = JSON.parse(fs.readFileSync(path.join(APP, "features.json"), "utf8"));
+const oldMan = (() => { try { return JSON.parse(fs.readFileSync(path.join(APP, "manifest.json"), "utf8")); } catch (e) { return null; } })();
+
+const sha = buf => crypto.createHash("sha256").update(buf).digest("hex");
+const rel = p => path.relative(APP, p).split(path.sep).join("/");
+const list = dir => fs.existsSync(dir) ? fs.readdirSync(dir).sort().map(n => path.join(dir, n)) : [];
+const files = [];
+function collect(fid, dir) {
+  for (const p of list(path.join(dir, "css"))) if (p.endsWith(".css")) files.push({ path: rel(p), feature: fid, type: "css" });
+  for (const p of list(path.join(dir, "js"))) if (p.endsWith(".js")) files.push({ path: rel(p), feature: fid, type: "js" });
+  for (const p of list(path.join(dir, "data"))) files.push({ path: rel(p), feature: fid, type: "data", id: path.basename(p).replace(/\.[^.]+$/, "") });
+  for (const p of list(path.join(dir, "tools"))) files.push({ path: rel(p), feature: fid, type: "tool" });
+}
+collect("core", path.join(APP, "core"));
+files.push({ path: "index.template.html", feature: "core", type: "template" });
+for (const f of meta.features) if (f.id !== "core") {
+  if (!fs.existsSync(path.join(APP, "features", f.id))) throw new Error("Ordner fehlt: features/" + f.id);
+  collect(f.id, path.join(APP, "features", f.id));
+}
+// Ladereihenfolge: Nummer vor dem Dateinamen (über alle Features hinweg)
+const num = p => parseInt(path.basename(p), 10) || 0;
+files.sort((a, b) => (a.type === b.type ? num(a.path) - num(b.path) : 0));
+const typeOrder = { template: 0, css: 1, data: 2, js: 3, tool: 4 };
+files.sort((a, b) => typeOrder[a.type] - typeOrder[b.type] || num(a.path) - num(b.path) || a.path.localeCompare(b.path));
+for (const f of files) {
+  const buf = fs.readFileSync(path.join(APP, f.path));
+  f.size = buf.length; f.sha256 = sha(buf);
+}
+
+const bump = v => { const p = String(v || "0.0.0").split(".").map(Number); p[2]++; return p.join("."); };
+let anyChanged = !oldMan;
+const features = meta.features.map(f => {
+  const own = files.filter(x => x.feature === f.id);
+  const hash = sha(own.map(x => x.path + ":" + x.sha256).join("\n"));
+  const old = oldMan && oldMan.features.find(x => x.id === f.id);
+  const changed = !old || old.hash !== hash;
+  if (changed) anyChanged = true;
+  return Object.assign({}, f, { deps: f.deps || [], required: !!f.required, version: !old ? "1.0.0" : changed ? bump(old.version) : old.version,
+    size: own.reduce((a, x) => a + x.size, 0), hash });
+});
+const version = arg("--version") || (!oldMan ? "2.0.0" : anyChanged ? bump(oldMan.version) : oldMan.version);
+const manifest = {
+  schema: 1, app: meta.app, version, date: anyChanged || !oldMan ? new Date().toISOString().slice(0, 10) : oldMan.date,
+  repo: "GalaxySomer/Mitschriften_App", branch: "main", hub: { latest: (oldMan && oldMan.hub && oldMan.hub.latest) || "1.0.0" },
+  features, files
+};
+if (oldMan && oldMan.hub) manifest.hub = oldMan.hub;
+fs.writeFileSync(path.join(APP, "manifest.json"), JSON.stringify(manifest, null, 1) + "\n");
+
+const want = arg("--features") ? withDeps(manifest, arg("--features").split(",")) : manifest.features.map(f => f.id);
+const out = path.resolve(ROOT, arg("--out") || "dist/mitschriften.html");
+fs.mkdirSync(path.dirname(out), { recursive: true });
+fs.writeFileSync(out, assemble(manifest, want, p => fs.readFileSync(path.join(APP, p), "utf8"), { inline: true }));
+console.log("Version " + version + (anyChanged ? " (geändert)" : "") + " · " + files.length + " Dateien · " + out + " (" + want.join(", ") + ")");

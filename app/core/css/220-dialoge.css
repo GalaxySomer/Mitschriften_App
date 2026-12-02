@@ -1,0 +1,84 @@
+/* Dialoge */
+.lm-overlay { position: fixed; inset: 0; background: rgba(20,30,45,.45); display: flex; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
+.lm-box { background: #fff; border-radius: 12px; padding: 22px 24px; width: 520px; max-width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+.lm-box h3 { margin: 0 0 14px; }
+.lm-types { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lm-type { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; text-align: left; border-radius: 10px; }
+.lm-type-ic { font-size: 26px; }
+.lm-play { width: 640px; min-height: 380px; display: flex; flex-direction: column; }
+.play-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.play-head b { flex: 1; font-size: 16px; }
+.play-body { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.play-acts { display: flex; gap: 8px; justify-content: flex-end; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+.play-acts .fb { margin-right: auto; }
+.flash { border: 1px solid var(--line); border-radius: 12px; min-height: 180px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; text-align: center; background: #fafbfd; cursor: pointer; gap: 14px; }
+.flash-front { font-size: 20px; font-weight: 600; white-space: pre-wrap; }
+.flash-back { font-size: 16px; white-space: pre-wrap; border-top: 1px solid var(--line); padding-top: 14px; width: 100%; }
+.ok-btn { background: #e7f6ec; border-color: #2e9d57; color: #1d6b3a; }
+.bad-btn { background: #fdecea; border-color: #c94a3c; color: #8f2a1f; }
+.quiz-q { font-size: 18px; font-weight: 600; white-space: pre-wrap; }
+.quiz-list { display: flex; flex-direction: column; gap: 8px; }
+.quiz-a { text-align: left; padding: 10px 14px; font-size: 15px; border-radius: 8px; }
+.quiz-a.picked { background: var(--accent-soft); border-color: var(--accent); }
+.quiz-a.right { background: #e7f6ec; border-color: #2e9d57; }
+.quiz-a.wrong { background: #fdecea; border-color: #c94a3c; }
+.fb { font-weight: 600; }
+.fb.ok { color: #1d6b3a; }
+.fb.bad { color: #b3261e; }
+.match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.match-col { display: flex; flex-direction: column; gap: 8px; }
+.match-item { text-align: left; padding: 9px 12px; border-radius: 8px; font-size: 14px; }
+.match-item.sel { background: var(--accent-soft); border-color: var(--accent); }
+.match-item.done { background: #e7f6ec; border-color: #2e9d57; color: #1d6b3a; cursor: default; opacity: .75; }
+.match-item.wrong { background: #fdecea; border-color: #c94a3c; animation: lmShake .3s; }
+@keyframes lmShake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.cloze-play { font-size: 16px; line-height: 2.3; white-space: pre-wrap; }
+.gap-in { width: 120px; padding: 2px 6px !important; }
+.gap-in.right { background: #e7f6ec; border-color: #2e9d57; }
+.gap-in.wrong { background: #fdecea; border-color: #c94a3c; text-decoration: line-through; }
+.gap-sol { color: #1d6b3a; font-weight: 600; margin-left: 4px; }
+.play-result { text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; padding: 20px 0; }
+.play-result .big { font-size: 46px; font-weight: 700; color: var(--accent); }
+.lm-due { width: 560px; }
+.due-list { display: flex; flex-direction: column; gap: 8px; }
+.due-row { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.due-info { flex: 1; min-width: 0; }
+.due-acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 600px) { .lm-types, .match-grid { grid-template-columns: 1fr; } .app-item-body.two { flex-direction: column; } .due-row { flex-direction: column; align-items: stretch; } }
+
+@media print {
+  #appView, .lm-overlay { display: none !important; }
+  .lg-edit, .code-ta, .code-head button, .code-hint, #acPop, .kv-m { display: none !important; }
+  .code-hl { white-space: pre-wrap; word-break: break-all; }
+  .code-out pre { max-height: none; overflow: visible; background: #f4f6f9 !important; color: #1f2933 !important; }
+  .code-out { border-color: #c5ccd6; }
+  .code-out-head { background: #e4e8ee !important; color: #1f2933 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .code-out .o-err { color: #b3261e !important; } .code-out .o-in { color: #1d6b3a !important; }
+  .code-scroll { overflow: visible; }
+  .code-area { min-width: 0; }
+  .logic-block { break-inside: avoid; }
+  .lg-table th, .lg-table td.lg-out, .kv th, .kv-dots i, .lg-term, .code-scroll, .code-gutter { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { display: block; background: #fff; height: auto; }
+  #appbar, #ai, #split, #sidebar, #tools, #toolbar, #addBar, .block-ctrl, .text-bar, .math-edit, .draw-bar, .no-print { display: none !important; }
+  #main { padding: 0; overflow: visible; }
+  #page { box-shadow: none; padding: 0; max-width: none; min-height: 0; }
+  #head .screen-only { display: none !important; }
+  .print-only { display: block; }
+  #page { width: auto; }
+  .block { border-color: transparent !important; }
+  .page-mark { display: none !important; }
+  .pb-block { break-after: page; margin: 0; padding: 0; border: 0; min-height: 0; display: block; }
+  .pb-block .block-body, .pb-block .margin-note { display: none !important; }
+  .math-block, .draw-block { break-inside: avoid; }
+  .draw-canvas { display: none; }
+  .draw-print { display: block; border: 1px solid #ccc; }
+  .text-content:empty, .math-view:empty, .img-caption:empty, .img-empty { display: none; }
+  .table-block, .img-block, .define-block, .toc-block, .eq-box, .rw-box, .plot-block, .chart-block, .graph-block { break-inside: avoid; }
+  .block.has-margin { grid-template-columns: minmax(0, 1fr) 130px; }
+  .margin-note:empty { display: none !important; }
+  .toc-bar { display: none !important; }
+  .def-box, .note-table th, .text-content span[style], .text-content mark { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .text-content a.lnk-note::before { content: ""; }
+  #tip, #linkDlg { display: none !important; }
+  .note-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

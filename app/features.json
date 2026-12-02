@@ -1,0 +1,21 @@
+{
+  "app": "Mitschriften",
+  "features": [
+    { "id": "core", "name": "Grundprogramm", "required": true, "icon": "📒",
+      "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln, Tabellen mit Formeln, Bilder, Erklärungsboxen, Inhaltsverzeichnis, Verlinken, Randnotizen und PDF-Export." },
+    { "id": "zeichnen", "name": "Zeichnen", "icon": "✏️", "desc": "Zeichnung-Block: Freihand, Linien, Pfeile, Formen, Koordinatenachsen und Text." },
+    { "id": "diagramme", "name": "Diagramme & Grafik-Werkzeug", "icon": "📈", "desc": "Koordinatensystem mit Funktionen, Säulen-, Linien- und Kreisdiagramme und das Grafik-Werkzeug für Wirtschaft und Mathe." },
+    { "id": "rechner", "name": "Rechner & Gleichungen", "icon": "🧮", "desc": "Taschenrechner mit schriftlichem Rechenweg, Gleichungslöser und Ergebnis beim Markieren." },
+    { "id": "zahlensysteme", "name": "Zahlensysteme", "icon": "🔢", "desc": "Umrechnen zwischen Basen, Rechnen in Zahlensystemen mit Zweierkomplement und Zahlentabellen." },
+    { "id": "logik", "name": "Logik", "icon": "⊻", "desc": "Logiktabellen, DNF/KNF, Vereinfachung und KV-Diagramme." },
+    { "id": "python", "name": "Python", "icon": "🐍", "desc": "Python-Code-Blöcke mit Farben und Vorschlägen, Ausführen im Hintergrund (Pyodide, braucht Internet) und Datei-Blöcke für open()." },
+    { "id": "avr", "name": "AVR-Assembler & Arduino", "icon": "⚙", "desc": "AVR-Assembler wie Microchip Studio, Simulator mit Debugger, Arduino-Schaltung mit Bauteilen und Flashen auf den echten Arduino (avrdude)." },
+    { "id": "pdf", "name": "PDF-Werkzeuge", "icon": "📕", "desc": "PDFs ansehen, markieren, kommentieren und bearbeiten, PDF daneben (Split-Screen)." },
+    { "id": "lexikon", "name": "Lexikon & Formelsammlung", "icon": "📖", "desc": "Eigene Begriffe und Definitionen, Formelsammlung und Begriffe im Text erkennen." },
+    { "id": "gesetze", "name": "Gesetze", "icon": "⚖", "desc": "GG, VwVfG, BGB, BBG, GRCh und weitere Gesetze mit Suche, Markierungen, Notizen und @-Erwähnungen im Text." },
+    { "id": "kalender", "name": "Kalender", "icon": "📅", "desc": "Stundenplan, Hausaufgaben und Termine mit Erinnerungen." },
+    { "id": "lernapps", "name": "Lern-Apps", "icon": "🃏", "desc": "Karteikarten, Quiz, Zuordnen und Lückentexte mit Wiederholungen." },
+    { "id": "catchup", "name": "Catch-up", "icon": "🧭", "desc": "Lernplan nach Modulhandbuch und Lern-Timer.", "deps": ["kalender", "lernapps"] },
+    { "id": "terminal", "name": "Terminal", "icon": ">_", "desc": "Terminal wie in VS Code für Dateien und Python." }
+  ]
+}

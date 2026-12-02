@@ -1,0 +1,39 @@
+/* ---------- Lern-Apps ---------- */
+#appView { max-width: 820px; margin: 0 auto; }
+.tree-row.due .nm::after, .fv-card.due .fv-title::after { content: " ●"; color: #e0562b; }
+.tree-row.active.due .nm::after { color: #ffd2c2; }
+.fv-card.app { background: #fbf8ff; }
+#btnDue.has-due { background: #fff1ea; border-color: #e0562b; position: relative; }
+.app-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 14px; }
+.app-bar .crumbs { font-size: 13px; font-weight: 400; color: var(--muted); }
+.app-bar .spacer { flex: 1; }
+button.danger { color: #b3261e; }
+button.danger:hover { background: #fdecea; border-color: #b3261e; }
+.app-card { background: #fff; border-radius: 10px; padding: 22px 26px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.app-type { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.app-title { width: 100%; font-size: 22px; font-weight: 700; border: none; border-bottom: 1px solid transparent; padding: 4px 0; outline: none; font-family: inherit; }
+.app-title:focus { border-bottom-color: var(--accent); }
+.app-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 10px 0 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.app-row input, .app-row select, .app-item input, .app-item textarea, .lm-box input, .cloze-play input {
+  font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; background: #fff; }
+.app-row input:focus, .app-item input:focus, .app-item textarea:focus { outline: none; border-color: var(--accent); }
+.app-items { display: flex; flex-direction: column; gap: 10px; }
+.app-item { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: #fafbfd; }
+.app-num { color: var(--muted); font-weight: 600; min-width: 22px; padding-top: 6px; }
+.app-item-body { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.app-item-body.two { flex-direction: row; }
+.app-item-body.two > * { flex: 1; min-width: 0; }
+.app-item textarea { width: 100%; resize: vertical; box-sizing: border-box; }
+.app-item input { width: 100%; box-sizing: border-box; }
+.app-del { border: none; background: none; color: var(--muted); font-size: 15px; padding: 4px 6px; }
+.app-del:hover { color: #b3261e; background: #fdecea; }
+.quiz-ans { display: flex; gap: 8px; align-items: center; }
+.quiz-ans input:not([type=checkbox]) { flex: 1; }
+.quiz-ans label { white-space: nowrap; display: flex; gap: 4px; align-items: center; }
+.quiz-ans input[type=checkbox] { width: auto; }
+.small-btn { font-size: 12px; padding: 3px 8px; align-self: flex-start; }
+.cloze-prev { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; line-height: 1.9; white-space: pre-wrap; background: #fff; }
+.cloze-prev .gap { background: var(--accent-soft); border-bottom: 2px solid var(--accent); padding: 0 6px; border-radius: 3px; }
+.app-items > textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; line-height: 1.6; }
+.app-hist { margin-top: 18px; font-size: 13px; color: var(--muted); }
+.app-card .small, .lm-box .small { font-size: 12px; color: var(--muted); }

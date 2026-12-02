@@ -1,0 +1,736 @@
+{
+ "schema": 1,
+ "app": "Mitschriften",
+ "version": "2.0.0",
+ "date": "2026-12-02",
+ "repo": "GalaxySomer/Mitschriften_App",
+ "branch": "main",
+ "hub": {
+  "latest": "1.0.0"
+ },
+ "features": [
+  {
+   "id": "core",
+   "name": "Grundprogramm",
+   "required": true,
+   "icon": "📒",
+   "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln, Tabellen mit Formeln, Bilder, Erklärungsboxen, Inhaltsverzeichnis, Verlinken, Randnotizen und PDF-Export.",
+   "deps": [],
+   "version": "1.0.0",
+   "size": 296806,
+   "hash": "0676ef16bc7f41d51abd9ca70bf2d29a359f655393e61464ddd534484bb2cea5"
+  },
+  {
+   "id": "zeichnen",
+   "name": "Zeichnen",
+   "icon": "✏️",
+   "desc": "Zeichnung-Block: Freihand, Linien, Pfeile, Formen, Koordinatenachsen und Text.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.0",
+   "size": 13345,
+   "hash": "deff6ab82ee385c47c1363ed5e6d7d00ca9c013405aeef322b845ac5442038fd"
+  },
+  {
+   "id": "diagramme",
+   "name": "Diagramme & Grafik-Werkzeug",
+   "icon": "📈",
+   "desc": "Koordinatensystem mit Funktionen, Säulen-, Linien- und Kreisdiagramme und das Grafik-Werkzeug für Wirtschaft und Mathe.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.0",
+   "size": 102282,
+   "hash": "374ffc15021f1c755e45f3839587524df5c45f5c54aa8c21977cc8685c174d8c"
+  },
+  {
+   "id": "rechner",
+   "name": "Rechner & Gleichungen",
+   "icon": "🧮",
+   "desc": "Taschenrechner mit schriftlichem Rechenweg, Gleichungslöser und Ergebnis beim Markieren.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.0",
+   "size": 65569,
+   "hash": "acceeb29e3fe37731a774ee3293ddec8f2fc0a5a0a071637614307331a399586"
+  },
+  {
+   "id": "zahlensysteme",
+   "name": "Zahlensysteme",
+   "icon": "🔢",
+   "desc": "Umrechnen zwischen Basen, Rechnen in Zahlensystemen mit Zweierkomplement und Zahlentabellen.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.0",
+   "size": 35128,
+   "hash": "84c8e28f51827225c1de7811bfd8193075c3d2e76e1732c932da9b2254249d1e"
+  },
+  {
+   "id": "logik",
+   "name": "Logik",
+   "icon": "⊻",
+   "desc": "Logiktabellen, DNF/KNF, Vereinfachung und KV-Diagramme.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.0",
+   "size": 23938,
+   "hash": "a44712dec12138f24a64af227e9a7d02dc47d51dc07073539004c01a932c7522"
+  },
+  {
+   "id": "python",
+   "name": "Python",
+   "icon": "🐍",
+   "desc": "Python-Code-Blöcke mit Farben und Vorschlägen, Ausführen im Hintergrund (Pyodide, braucht Internet) und Datei-Blöcke für open().",
+   "deps": [],
+   "required": false,
+   "version": "1.0.0",
+   "size": 40560,
+   "hash": "47f2158ce0a8150e627110049db66d352df3f371c6440ce72e1f8788e60b02c3"
+  },
+  {
+   "id": "avr",
+   "name": "AVR-Assembler & Arduino",
+   "icon": "⚙",
+   "desc": "AVR-Assembler wie Microchip Studio, Simulator mit Debugger, Arduino-Schaltung mit Bauteilen und Flashen auf den echten Arduino (avrdude).",
+   "deps": [],
+   "required": false,
+   "version": "1.0.0",
+   "size": 10911916,
+   "hash": "6a6f6735d8b5968252455cfa62bee40522cdcd5c4f107d41654c12282a064d15"
+  },
+  {
+   "id": "pdf",
+   "name": "PDF-Werkzeuge",
+   "icon": "📕",
+   "desc": "PDFs ansehen, markieren, kommentieren und bearbeiten, PDF daneben (Split-Screen).",
+   "deps": [],
+   "required": false,
+   "version": "1.0.0",
+   "size": 46473,
+   "hash": "db00405d4f299b53fb97c590aa81de741cc965b5ef7acd6adc940d8e3b272e47"
+  },
+  {
+   "id": "lexikon",
+   "name": "Lexikon & Formelsammlung",
+   "icon": "📖",
+   "desc": "Eigene Begriffe und Definitionen, Formelsammlung und Begriffe im Text erkennen.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.0",
+   "size": 111575,
+   "hash": "8c05b74547f584e17bf9b988de2b8d0c14e86adb97ebf67cba333bcfa6420824"
+  },
+  {
+   "id": "gesetze",
+   "name": "Gesetze",
+   "icon": "⚖",
+   "desc": "GG, VwVfG, BGB, BBG, GRCh und weitere Gesetze mit Suche, Markierungen, Notizen und @-Erwähnungen im Text.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.0",
+   "size": 897222,
+   "hash": "2d092c75c0457a3d50eabf401c6b8b1af28fc8639feb1140133ca8be0e2e6914"
+  },
+  {
+   "id": "kalender",
+   "name": "Kalender",
+   "icon": "📅",
+   "desc": "Stundenplan, Hausaufgaben und Termine mit Erinnerungen.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.0",
+   "size": 47453,
+   "hash": "16566c773ec30528d8f001aa5058c9dd6c4c2b0cc956ff3977247a0a03714b4e"
+  },
+  {
+   "id": "lernapps",
+   "name": "Lern-Apps",
+   "icon": "🃏",
+   "desc": "Karteikarten, Quiz, Zuordnen und Lückentexte mit Wiederholungen.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.0",
+   "size": 39315,
+   "hash": "4dceeb205ca4ede4ec50fbf09958126ac832eba4508e179454df86b0ad755363"
+  },
+  {
+   "id": "catchup",
+   "name": "Catch-up",
+   "icon": "🧭",
+   "desc": "Lernplan nach Modulhandbuch und Lern-Timer.",
+   "deps": [
+    "kalender",
+    "lernapps"
+   ],
+   "required": false,
+   "version": "1.0.0",
+   "size": 97375,
+   "hash": "9e7eb5e56a5cbe07521626103a590ee66b53e0b4152a206f0c24048a0e053f41"
+  },
+  {
+   "id": "terminal",
+   "name": "Terminal",
+   "icon": ">_",
+   "desc": "Terminal wie in VS Code für Dateien und Python.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.0",
+   "size": 22296,
+   "hash": "49fdf126317d22b5a291234a81502cd2c93ab034654365a7c32ef7510777b13b"
+  }
+ ],
+ "files": [
+  {
+   "path": "index.template.html",
+   "feature": "core",
+   "type": "template",
+   "size": 24179,
+   "sha256": "e4876d3d788c766758a896861587035bd21316a9df0be02edda5b0c72e47c283"
+  },
+  {
+   "path": "core/css/100-basis.css",
+   "feature": "core",
+   "type": "css",
+   "size": 555,
+   "sha256": "3ae9bb92e34a1db087c4a7d3564a1db1d94218066565919649b4a3786d3e26f1"
+  },
+  {
+   "path": "features/diagramme/css/110-diagramme.css",
+   "feature": "diagramme",
+   "type": "css",
+   "size": 8554,
+   "sha256": "c990d584e9a452609e1cbed842a54dadbe8b73cee09c23d410054d7a3739eb84"
+  },
+  {
+   "path": "core/css/120-layout.css",
+   "feature": "core",
+   "type": "css",
+   "size": 38153,
+   "sha256": "68149f2ad8a47fa7fec6bdd4b025f0d7520f230451304e9f664f9c25e5e866a2"
+  },
+  {
+   "path": "features/kalender/css/130-kalender.css",
+   "feature": "kalender",
+   "type": "css",
+   "size": 7806,
+   "sha256": "96d456ad30a8bb43b7c1b556654e2e0e36bde95168a3d9a197219fc465f5578e"
+  },
+  {
+   "path": "core/css/140-nachschlagen.css",
+   "feature": "core",
+   "type": "css",
+   "size": 15245,
+   "sha256": "339e8e5fae83af09bcd4dba689be6a705853180add60911d7a8d98f7807d1a38"
+  },
+  {
+   "path": "core/css/150-werkzeuge.css",
+   "feature": "core",
+   "type": "css",
+   "size": 10708,
+   "sha256": "4b0eba98aeea87b07d84bc9ee3531b491575b188227b13d5c6f5091d63205993"
+  },
+  {
+   "path": "features/zahlensysteme/css/160-zahlensysteme.css",
+   "feature": "zahlensysteme",
+   "type": "css",
+   "size": 1223,
+   "sha256": "a05c48ee4b2f9161641e704fdf9e16a8af89cd8c43db642e48a2eef399c8dbbf"
+  },
+  {
+   "path": "features/logik/css/170-logik.css",
+   "feature": "logik",
+   "type": "css",
+   "size": 3265,
+   "sha256": "d03a6310acb6a3f99d112701bf5427af159b529f63735794333c40eaa90a7519"
+  },
+  {
+   "path": "features/python/css/180-python.css",
+   "feature": "python",
+   "type": "css",
+   "size": 4144,
+   "sha256": "d7dd3a1d4804c2fb06f2ce264122f9482e3971410bc0e9131a02364a20a20177"
+  },
+  {
+   "path": "features/avr/css/190-avr.css",
+   "feature": "avr",
+   "type": "css",
+   "size": 16428,
+   "sha256": "965a422447c5d2eac35bfa1e692e391637a2481ef949fbae0f62705d2098fefb"
+  },
+  {
+   "path": "features/pdf/css/200-pdf-bearbeiten.css",
+   "feature": "pdf",
+   "type": "css",
+   "size": 2974,
+   "sha256": "08418d1185734851bf9ce8e25b38323c2274882539376bc28863f742b9306131"
+  },
+  {
+   "path": "features/lernapps/css/210-lernapps.css",
+   "feature": "lernapps",
+   "type": "css",
+   "size": 3276,
+   "sha256": "dd205836961f55d1c1a8f617f42055d8c5e63ae2e4b6501b76d50d915c85db1d"
+  },
+  {
+   "path": "core/css/220-dialoge.css",
+   "feature": "core",
+   "type": "css",
+   "size": 6329,
+   "sha256": "f247fd8d4bd28aa4a60051d4afdf5ff87114c7b29201a5cf54d23575b028fad9"
+  },
+  {
+   "path": "features/terminal/css/230-terminal.css",
+   "feature": "terminal",
+   "type": "css",
+   "size": 2026,
+   "sha256": "81cd4e249d5196ee5b5503a2be4d7bf0310e6f2a9683b8ac2c35475d8a6bd869"
+  },
+  {
+   "path": "features/lernapps/css/240-karteikarten.css",
+   "feature": "lernapps",
+   "type": "css",
+   "size": 1817,
+   "sha256": "f4c9d6509ed08745647a739c5876919ec53da0a5bd58b56ddfe543cd1a496d36"
+  },
+  {
+   "path": "core/css/250-bloecke.css",
+   "feature": "core",
+   "type": "css",
+   "size": 2763,
+   "sha256": "482d0e57219ff14f472811d321cc3935176912000139383c4e67409cc06333a0"
+  },
+  {
+   "path": "features/python/css/260-datei-block.css",
+   "feature": "python",
+   "type": "css",
+   "size": 1535,
+   "sha256": "7510f752f0fc7dcdd4b4403c531b361ad90010813be53fd460b784adc66cbdbf"
+  },
+  {
+   "path": "features/catchup/data/curriculum.json",
+   "feature": "catchup",
+   "type": "data",
+   "id": "curriculum",
+   "size": 48251,
+   "sha256": "6c203dd16869dc6938384bc84777926ada0ac9c3aabae071b0d6d1d05ea57bf8"
+  },
+  {
+   "path": "features/gesetze/data/lawdata-bbg.txt",
+   "feature": "gesetze",
+   "type": "data",
+   "id": "lawdata-bbg",
+   "size": 73616,
+   "sha256": "9b11c10c649f10a3fda112418bbda35b4057aa08537b8fc01e782b7598e56040"
+  },
+  {
+   "path": "features/gesetze/data/lawdata-bgb.txt",
+   "feature": "gesetze",
+   "type": "data",
+   "id": "lawdata-bgb",
+   "size": 585600,
+   "sha256": "6738dce4cc5f34242c463edef234665397e368adc4507fad051d37332b14751e"
+  },
+  {
+   "path": "features/gesetze/data/lawdata-gg.txt",
+   "feature": "gesetze",
+   "type": "data",
+   "id": "lawdata-gg",
+   "size": 71268,
+   "sha256": "4d8b20f7fc55c82e47d16147c8e75f609073be0bd558f4ae8f92859eda0d89ee"
+  },
+  {
+   "path": "features/gesetze/data/lawdata-grch.txt",
+   "feature": "gesetze",
+   "type": "data",
+   "id": "lawdata-grch",
+   "size": 11064,
+   "sha256": "737a77b38a5d4922220fb6864d910e0cb0641c1b374309829c6256ceae7b62bd"
+  },
+  {
+   "path": "features/gesetze/data/lawdata-vwvfg.txt",
+   "feature": "gesetze",
+   "type": "data",
+   "id": "lawdata-vwvfg",
+   "size": 54748,
+   "sha256": "4cfbcb2b500d0e0803e0df934a3b58fb17d1738140b694dae18b8bdffd4252b8"
+  },
+  {
+   "path": "features/lexikon/data/lexbase.txt",
+   "feature": "lexikon",
+   "type": "data",
+   "id": "lexbase",
+   "size": 37456,
+   "sha256": "6209982371715b12ce2784edf0c7f24967141e1d832144f52d1846193ac6a7ae"
+  },
+  {
+   "path": "features/avr/js/050-avr8js.min.js",
+   "feature": "avr",
+   "type": "js",
+   "size": 49111,
+   "sha256": "cbb9147cb61e440f67cc162f0c66b47a9be3f72b9e5c38c1a83d6cb0aed44b03"
+  },
+  {
+   "path": "core/js/100-features.js",
+   "feature": "core",
+   "type": "js",
+   "size": 1878,
+   "sha256": "21a6a3ff3121852eca03f249383f492b3dc1744500379ecc5713a30a80e7c0b5"
+  },
+  {
+   "path": "core/js/110-ablage.js",
+   "feature": "core",
+   "type": "js",
+   "size": 14232,
+   "sha256": "b09c546fada7ed4f06da12b0002e4a1648685e6588417a2d227c9a820fd4953d"
+  },
+  {
+   "path": "core/js/120-speichern.js",
+   "feature": "core",
+   "type": "js",
+   "size": 2291,
+   "sha256": "7b053d1ad98d99c6aef22e6615c1b22b3636cfd68dbc9c848edcd9e7aef0f0dc"
+  },
+  {
+   "path": "core/js/130-explorer.js",
+   "feature": "core",
+   "type": "js",
+   "size": 25047,
+   "sha256": "24d1ec2fd0b95c63cd53e0f1c3ed6cd05c4a91baec51745052d44c524149da5f"
+  },
+  {
+   "path": "core/js/140-speicher-optimieren.js",
+   "feature": "core",
+   "type": "js",
+   "size": 5370,
+   "sha256": "5e603cda2db5a070265d65a26c8b79552479eab6f93e81f5515691aebb0a147f"
+  },
+  {
+   "path": "core/js/150-dateieinstellungen.js",
+   "feature": "core",
+   "type": "js",
+   "size": 5330,
+   "sha256": "f1a0ecee9bb97f2ed49994f9c0ac64150efc6631ed625c6ec40d48dc966f9ce9"
+  },
+  {
+   "path": "core/js/160-dokument.js",
+   "feature": "core",
+   "type": "js",
+   "size": 18933,
+   "sha256": "b1ec6094407daaa573fac11cc6d63f9e7adf40ed8b0c4fdb1746d57dc13bdeb1"
+  },
+  {
+   "path": "features/zeichnen/js/170-zeichnung.js",
+   "feature": "zeichnen",
+   "type": "js",
+   "size": 13345,
+   "sha256": "5399ab165233d675e337771be2777ba0ec53d0fb0b9a00f4f086077f10302460"
+  },
+  {
+   "path": "core/js/180-tabellenkalkulation.js",
+   "feature": "core",
+   "type": "js",
+   "size": 13414,
+   "sha256": "900a8bb5dbe3ec0a44b54328d2bf2ccf6bcaf6f2b63b5d43378b90654253880f"
+  },
+  {
+   "path": "features/diagramme/js/190-koordinatensystem-diagramme.js",
+   "feature": "diagramme",
+   "type": "js",
+   "size": 41439,
+   "sha256": "b18261166d05a777f3002f2f777f8e771939ead3220cedd57df4cd6cbb7e87db"
+  },
+  {
+   "path": "features/diagramme/js/200-grafik-werkzeug.js",
+   "feature": "diagramme",
+   "type": "js",
+   "size": 52289,
+   "sha256": "c4a286ec2dcc28dd13c4561d3be91503089f6539bdaaa831d0812ceba2657281"
+  },
+  {
+   "path": "core/js/210-tabelle.js",
+   "feature": "core",
+   "type": "js",
+   "size": 29305,
+   "sha256": "45bd2f1181027749ecfade9db68ffdca3d8fb1ef6278389216ab4ed78a99980a"
+  },
+  {
+   "path": "core/js/220-bloecke.js",
+   "feature": "core",
+   "type": "js",
+   "size": 15867,
+   "sha256": "d239f84794f89ff34e9261c968f9c14996ea64dfaa66dd02ea223e1e66aad672"
+  },
+  {
+   "path": "core/js/230-inhaltsverzeichnis-links.js",
+   "feature": "core",
+   "type": "js",
+   "size": 21025,
+   "sha256": "94f14ea21ce718785e7942e02f33b46ec3d023916c4c9717ec8658df9d84a3df"
+  },
+  {
+   "path": "features/rechner/js/240-taschenrechner.js",
+   "feature": "rechner",
+   "type": "js",
+   "size": 8402,
+   "sha256": "093b03f14d6ae2f8f5cd74583e9c93ba9c2c5d4c6a1e286865476363806788be"
+  },
+  {
+   "path": "features/rechner/js/250-schriftlich-rechnen.js",
+   "feature": "rechner",
+   "type": "js",
+   "size": 10239,
+   "sha256": "9683563e35e6bc245bf29503bb242a541bc881bdc09b35bafbe0240ab4b83d98"
+  },
+  {
+   "path": "features/rechner/js/260-gleichungen.js",
+   "feature": "rechner",
+   "type": "js",
+   "size": 34286,
+   "sha256": "4ad55f3f8a74f25f197a45f4125ce0e1d3f897358bf2f1d0a5fdf3bc1961cb90"
+  },
+  {
+   "path": "features/rechner/js/270-ergebnis-beim-markieren.js",
+   "feature": "rechner",
+   "type": "js",
+   "size": 12642,
+   "sha256": "e08ee7a9ea5fc6a54f580fd358d92c2e4f47366b3dc2aaede17941a9214bb98e"
+  },
+  {
+   "path": "features/zahlensysteme/js/280-umrechnen.js",
+   "feature": "zahlensysteme",
+   "type": "js",
+   "size": 6858,
+   "sha256": "aa15c10a48c31d2db84974acc7576325dbdc89caf07fa648be8f8d4fc19d1801"
+  },
+  {
+   "path": "features/zahlensysteme/js/290-rechnen.js",
+   "feature": "zahlensysteme",
+   "type": "js",
+   "size": 21349,
+   "sha256": "6cc38c27ac83b48097567221df8bda88ad61b34c57a7cf75f5ae74fe7351f9f5"
+  },
+  {
+   "path": "features/zahlensysteme/js/300-tabellen.js",
+   "feature": "zahlensysteme",
+   "type": "js",
+   "size": 5698,
+   "sha256": "dbc7d745c5f4aed1b341dedf509ed3cd9183ec32d7b0ab6d0607c92b3be9894f"
+  },
+  {
+   "path": "features/logik/js/310-logik.js",
+   "feature": "logik",
+   "type": "js",
+   "size": 20673,
+   "sha256": "5f5f4a698244267a454406db02cf0417dc10b7a4f5b8bd5e04bf07c6117541fe"
+  },
+  {
+   "path": "features/python/js/320-hervorhebung.js",
+   "feature": "python",
+   "type": "js",
+   "size": 11531,
+   "sha256": "d75fbb3d096a8f49946b349a9fc178f1c87170a7b55413e6f13a2a54fa9ca337"
+  },
+  {
+   "path": "core/js/330-vorschlaege.js",
+   "feature": "core",
+   "type": "js",
+   "size": 22300,
+   "sha256": "975ce8c248bb719c8f3049ab06846b5f9850e31364fff7c8317446a1ebef02e3"
+  },
+  {
+   "path": "features/python/js/340-ausfuehren.js",
+   "feature": "python",
+   "type": "js",
+   "size": 6208,
+   "sha256": "415f1471f6b1bd9ebed77302ceb0af08c64e6db2313d31ca0ee45487688097fe"
+  },
+  {
+   "path": "features/python/js/350-datei-block.js",
+   "feature": "python",
+   "type": "js",
+   "size": 17142,
+   "sha256": "a6286a62264a3e25e334e5d36644298eea66ba4ceeb8d0bcd4a268745e56ef72"
+  },
+  {
+   "path": "features/avr/js/360-assembler.js",
+   "feature": "avr",
+   "type": "js",
+   "size": 54076,
+   "sha256": "fdc6ae55e05cc87b05e04f1611de93e5a34b07bdcf010c7197b197530ce78ac3"
+  },
+  {
+   "path": "features/avr/js/370-simulator.js",
+   "feature": "avr",
+   "type": "js",
+   "size": 5229,
+   "sha256": "9df67d1d00a1a97cccf1ad38a7863e62304d78b42e59a521a7dad6569b169073"
+  },
+  {
+   "path": "features/avr/js/380-beispiele.js",
+   "feature": "avr",
+   "type": "js",
+   "size": 4163,
+   "sha256": "a0dcebef2b95616f4ff189fd56492992b21d433b77121e30bd0e45d1881ec2c7"
+  },
+  {
+   "path": "features/avr/js/390-flashen.js",
+   "feature": "avr",
+   "type": "js",
+   "size": 8980,
+   "sha256": "abe1356c9363e65cb8b74de56c00eb6d07b2909dcb540afe1dc454ab3a0834ff"
+  },
+  {
+   "path": "features/avr/js/400-assembler-block.js",
+   "feature": "avr",
+   "type": "js",
+   "size": 25593,
+   "sha256": "84cb59a92b3f8e8d72e2cd03ce54aa87ae5e35b5c2d20e8576714653c2b74c09"
+  },
+  {
+   "path": "features/avr/js/410-schaltung.js",
+   "feature": "avr",
+   "type": "js",
+   "size": 34327,
+   "sha256": "0c6a459a63030f33d81f7f288bb83722fb32e9080c3213170e708993613856d0"
+  },
+  {
+   "path": "features/pdf/js/420-pdf-editor.js",
+   "feature": "pdf",
+   "type": "js",
+   "size": 29821,
+   "sha256": "e342393c41d7d106eb1a0f2d36cff5cb026f73db2fb566a071511b3bb0963d90"
+  },
+  {
+   "path": "features/pdf/js/430-pdf-daneben.js",
+   "feature": "pdf",
+   "type": "js",
+   "size": 13678,
+   "sha256": "9e6e25bd175086037637c3e38257f932d917562be10c49591c66d28263ca747c"
+  },
+  {
+   "path": "features/lexikon/js/440-formelsammlung-lexikon.js",
+   "feature": "lexikon",
+   "type": "js",
+   "size": 68744,
+   "sha256": "f8bb29498e9f3eece62b37d47dead2e466365cb1cc80889d259af90bedf4e6c8"
+  },
+  {
+   "path": "features/gesetze/js/450-gesetz-daten.js",
+   "feature": "gesetze",
+   "type": "js",
+   "size": 18540,
+   "sha256": "eed3dc583541507edd22d80fd670b6692ff263640c0eb598ea9f5042a4324d40"
+  },
+  {
+   "path": "features/gesetze/js/460-gesetze.js",
+   "feature": "gesetze",
+   "type": "js",
+   "size": 78273,
+   "sha256": "387ea975ee34199b0f6cf88ca44dd74dfcb76f22d7dacb7c3307c44db3be3484"
+  },
+  {
+   "path": "features/gesetze/js/470-erwaehnung.js",
+   "feature": "gesetze",
+   "type": "js",
+   "size": 4113,
+   "sha256": "feeb44ed9ecfced3e73022d06babbe0f9c9ec3961bd97a43636b4aa551335c06"
+  },
+  {
+   "path": "features/lexikon/js/480-begriffe-im-text.js",
+   "feature": "lexikon",
+   "type": "js",
+   "size": 5375,
+   "sha256": "5426ff1dfbffeac288525c004d95f3820e061019d877fbdd355ff6edb0e36e16"
+  },
+  {
+   "path": "features/kalender/js/490-kalender.js",
+   "feature": "kalender",
+   "type": "js",
+   "size": 39647,
+   "sha256": "d964f2e897115d5dba9e9521d99752b98471f1066f63291f2811ba5ff4104a3a"
+  },
+  {
+   "path": "core/js/500-fenster.js",
+   "feature": "core",
+   "type": "js",
+   "size": 7399,
+   "sha256": "f5fdc19d0289c2cdf5474268c22fd46c007c4df5cfe5aab5495ba7619448ffed"
+  },
+  {
+   "path": "features/avr/js/510-simulator-fenster.js",
+   "feature": "avr",
+   "type": "js",
+   "size": 35478,
+   "sha256": "a15a8aa195aea4e46b8a1113b38be266a23f7f9e1e8dee8c30244ed9ba3e23ff"
+  },
+  {
+   "path": "features/avr/js/520-schaltungs-fenster.js",
+   "feature": "avr",
+   "type": "js",
+   "size": 31705,
+   "sha256": "16f6b7d478e8f4b8ee188b31cef5512c404d6e955656ae6cb856dbd34667f3fa"
+  },
+  {
+   "path": "core/js/530-menues.js",
+   "feature": "core",
+   "type": "js",
+   "size": 8875,
+   "sha256": "ef1f8814e21e291ef35ae1ef7101ac2dc453563bd902b77ef7dadbff9f7aa8c1"
+  },
+  {
+   "path": "features/lernapps/js/540-lernapps.js",
+   "feature": "lernapps",
+   "type": "js",
+   "size": 34222,
+   "sha256": "2a09bff0418f4512f16fbe264184ad43ecf4d07e5fc5b3bb300e27a0f95932dc"
+  },
+  {
+   "path": "features/catchup/js/550-catchup.js",
+   "feature": "catchup",
+   "type": "js",
+   "size": 49124,
+   "sha256": "149137dbe46b1b83244d8b3bbc58175e7180d633db06cabb27c53da991ee6aa3"
+  },
+  {
+   "path": "core/js/560-knoepfe-druck.js",
+   "feature": "core",
+   "type": "js",
+   "size": 1799,
+   "sha256": "b736901d0026306f40ba08e94e0e124d26f3da8b385ccbfc659c3885244b3409"
+  },
+  {
+   "path": "core/js/570-ordner-oeffnen.js",
+   "feature": "core",
+   "type": "js",
+   "size": 4358,
+   "sha256": "2c802f181a5c1980d8882a7cae6e41ff62c755b66cfe92cae54f5df440419cd4"
+  },
+  {
+   "path": "features/terminal/js/580-terminal.js",
+   "feature": "terminal",
+   "type": "js",
+   "size": 20270,
+   "sha256": "15d3f3ea20a662ce5213cc1caac4d0e7bdd6e5241848586445b2cb14f17e1164"
+  },
+  {
+   "path": "core/js/590-start.js",
+   "feature": "core",
+   "type": "js",
+   "size": 1451,
+   "sha256": "5e35d77299b23a8bec9988cb13e1245a9727ea234c9b3d1b6ff110af010837f8"
+  },
+  {
+   "path": "features/avr/tools/avrdude.conf",
+   "feature": "avr",
+   "type": "tool",
+   "size": 931626,
+   "sha256": "e75250cffc416f0b6be6bb8491a0f075f45ec7c6673a56a60a15d63586f164ec"
+  },
+  {
+   "path": "features/avr/tools/avrdude.exe",
+   "feature": "avr",
+   "type": "tool",
+   "size": 9715200,
+   "sha256": "525533521be9bb77ee92dfd86fb49fe4ffdce05196ddcb4e8506fe49754f35c8"
+  }
+ ]
+}

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitschriften</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<!--@STYLES-->
+</head>
+<body>
+<header id="appbar">
+  <button class="ab-btn on" id="btnSide" title="Explorer links ein-/ausklappen (Strg+Umschalt+E)">☰</button>
+  <span class="ab-logo">📒 Mitschriften</span>
+  <div class="ab-group ab-acts">
+    <div class="ab-split">
+      <button class="ab-btn primary" id="btnNew" title="Neue Mitschrift im aktuellen Ordner"><span class="ab-ic">📝</span><span class="ab-l">Neue Mitschrift</span></button>
+      <div class="ab-menu">
+        <button class="ab-btn primary ab-caret" aria-haspopup="menu" aria-expanded="false" title="Weitere neue Einträge: Lern-App, Ordner">▾</button>
+        <div class="ab-drop" role="menu">
+          <button class="ab-btn" id="btnNewApp" data-feature="lernapps" role="menuitem" title="Neue Lern-App (Karteikarten, Quiz …)"><span class="ab-ic">🃏</span><span class="ab-l">Neue Lern-App</span></button>
+          <button class="ab-btn" id="btnNewFolder" role="menuitem" title="Neuer Ordner"><span class="ab-ic">📁</span><span class="ab-l">Neuer Ordner</span></button>
+        </div>
+      </div>
+    </div>
+    <button class="ab-btn" id="btnRescan" title="Ordner neu einlesen">⟳</button>
+    <button class="ab-btn" id="btnDue" data-feature="lernapps" title="Fällige Lern-Apps">🔔</button>
+  </div>
+  <span class="ab-spacer"></span>
+  <div class="ab-group ab-acts ab-menus">
+    <div class="ab-menu">
+      <button class="ab-btn ab-trig" aria-haspopup="menu" aria-expanded="false" title="Lernen planen: Catch-up und Kalender"><span class="ab-ic">🗓</span><span class="ab-l">Planen</span><span class="ab-cv">▾</span></button>
+      <div class="ab-drop" role="menu">
+        <button class="ab-btn" id="btnCu" data-feature="catchup" role="menuitem" title="Catch-up: Lernplan nach Curriculum und Lern-Timer"><span class="ab-ic">🧭</span><span class="ab-l">Catch-up</span><span class="ab-hint">Lernplan &amp; Timer</span></button>
+        <button class="ab-btn" id="btnCal" data-feature="kalender" role="menuitem" title="Kalender mit Stundenplan, Hausaufgaben und Terminen"><span class="ab-ic">📅</span><span class="ab-l">Kalender</span><span class="ab-hint">Stundenplan</span></button>
+      </div>
+    </div>
+    <div class="ab-menu">
+      <button class="ab-btn ab-trig" aria-haspopup="menu" aria-expanded="false" title="Nachschlagen: Lexikon und Gesetze"><span class="ab-ic">📚</span><span class="ab-l">Nachschlagen</span><span class="ab-cv">▾</span></button>
+      <div class="ab-drop" role="menu">
+        <button class="ab-btn" id="btnLex" data-feature="lexikon" role="menuitem" title="Lexikon: eigene Begriffe, Definitionen und Formelsammlung. Markierter Text wird direkt gesucht."><span class="ab-ic">📖</span><span class="ab-l">Lexikon</span><span class="ab-hint">Strg+Umschalt+L</span></button>
+        <button class="ab-btn" id="btnGlex" data-feature="gesetze" role="menuitem" title="Gesetze: GG, VwVfG, weitere Bundesgesetze und Europarecht. Markierter Text wird direkt gesucht."><span class="ab-ic">⚖</span><span class="ab-l">Gesetze</span><span class="ab-hint">Strg+Umschalt+G</span></button>
+      </div>
+    </div>
+    <div class="ab-menu">
+      <button class="ab-btn ab-trig" aria-haspopup="menu" aria-expanded="false" title="Werkzeuge: Rechner, Zahlensysteme, Gleichungen, Terminal, PDF daneben"><span class="ab-ic">🧰</span><span class="ab-l">Werkzeuge</span><span class="ab-cv">▾</span></button>
+      <div class="ab-drop" role="menu">
+        <button class="ab-btn ab-tool" id="btnToolCalc" data-feature="rechner" role="menuitem" data-tool="tabCalc" title="Taschenrechner als schwebendes Fenster öffnen"><span class="ab-ic">🧮</span><span class="ab-l">Rechner</span></button>
+        <button class="ab-btn ab-tool" id="btnToolConv" data-feature="zahlensysteme" role="menuitem" data-tool="tabConv" title="Zahlensysteme und Zahlentabellen als schwebendes Fenster öffnen"><span class="ab-ic">🔢</span><span class="ab-l">Zahlensysteme</span></button>
+        <button class="ab-btn ab-tool" id="btnToolEq" data-feature="rechner" role="menuitem" data-tool="tabEq" title="Gleichungslöser als schwebendes Fenster öffnen"><span class="ab-ic ab-mono">x=</span><span class="ab-l">Gleichungen</span></button>
+        <button class="ab-btn" id="btnAvrSim" data-feature="avr" role="menuitem" title="AVR-Simulator wie in Microchip Studio: Schritt für Schritt, Register, I/O, Speicher"><span class="ab-ic">🐞</span><span class="ab-l">AVR-Simulator</span></button>
+        <button class="ab-btn" id="btnCirc" data-feature="avr" role="menuitem" title="Arduino mit Steckbrett, Bauteilen und Kabeln aufbauen und mit einem Assembler-Block laufen lassen"><span class="ab-ic">🔌</span><span class="ab-l">Arduino-Schaltung</span></button>
+        <button class="ab-btn" id="btnQuick" data-feature="rechner" role="menuitem" title="Markierte Rechnungen, Gleichungen und Festkomma-Aufgaben sofort ausrechnen"><span class="ab-ic">⚡</span><span class="ab-l">Ergebnis beim Markieren</span><span class="ab-hint" id="btnQuickState">an</span></button>
+        <div class="ab-dsep"></div>
+        <button class="ab-btn" id="btnSplit" data-feature="pdf" role="menuitem" title="PDF neben der Mitschrift oder Lern-App öffnen (Split-Screen)"><span class="ab-ic">◫</span><span class="ab-l">PDF daneben</span></button>
+        <button class="ab-btn" id="btnTerm" data-feature="terminal" role="menuitem" title="Terminal öffnen/schließen"><span class="ab-ic ab-mono">&gt;_</span><span class="ab-l">Terminal</span><span class="ab-hint">Strg+Ö</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="ab-group">
+    <button class="ab-btn" id="btnSwitch" title="Anderen Ordner öffnen"><span class="ab-ic">🗂</span><span class="ab-l" id="abFolder">Ordner wechseln</span></button>
+  </div>
+</header>
+
+<aside id="sidebar">
+  <div class="side-head">
+    <span class="side-search"><input id="sideSearch" type="search" placeholder="Suchen: Name oder Inhalt …" autocomplete="off" spellcheck="false" title="Dateien, Ordner und Inhalte durchsuchen (Strg+Umschalt+F)"></span>
+    <button id="sideClose" title="Explorer einklappen (Strg+Umschalt+E)">«</button>
+  </div>
+  <button id="sideOpen" title="Explorer ausklappen (Strg+Umschalt+E)">»</button>
+  <div id="searchRes" hidden></div>
+  <div id="tree"></div>
+  <div class="sb-foot"><span id="driveInfo"></span></div>
+</aside>
+
+<main id="main">
+  <section id="welcome">
+    <h1>Mitschriften</h1>
+    <p>Wähle einen Ordner auf deinem Computer, zum Beispiel „Dokumente/Mitschriften“. Jede Mitschrift wird dort als eigene Datei (<b>.mitschrift</b>) gespeichert, Unterordner erscheinen links im Explorer. Andere Dateien im Ordner, etwa PDFs oder Bilder, kannst du von hier aus öffnen.</p>
+    <div class="w-acts">
+      <button class="primary" id="wReopen" hidden></button>
+      <button class="primary" id="wPick">Ordner auswählen …</button>
+      <button id="wLocal">Ohne Ordner im Browser arbeiten</button>
+      <button id="wBack" hidden>Zurück</button>
+    </div>
+    <p class="small" id="wNote">Der Browser fragt einmal, ob das Programm den Ordner bearbeiten darf. Beim nächsten Start reicht ein Klick, um ihn wieder zu öffnen.</p>
+  </section>
+  <section id="folderView"></section>
+  <section id="appView" data-feature="lernapps"></section>
+  <section id="pdfView" data-feature="pdf"></section>
+  <section id="calView" data-feature="kalender"></section>
+  <section id="cuView" data-feature="catchup"></section>
+  <div id="toolbar">
+    <span id="docCrumb"></span>
+    <span class="spacer"></span>
+    <span id="pageCount" hidden></span>
+    <span id="saveState"></span>
+  </div>
+
+  <article id="page">
+    <header id="head">
+      <div class="screen-only">
+        <div class="row">
+          <label for="fach">Fach</label>
+          <input id="fach" placeholder="z. B. Mathematik" autocomplete="off">
+          <label for="datum">Datum</label>
+          <input id="datum" type="date">
+        </div>
+        <input id="titel" placeholder="Überschrift" autocomplete="off">
+      </div>
+      <div class="print-only">
+        <div id="pFach"><span id="pFachText"></span><span id="pDatum"></span></div>
+        <div id="pTitel"></div>
+      </div>
+    </header>
+
+    <section id="blocks"></section>
+
+    <div id="addBar">
+      <button id="addPlus" title="Element einfügen (Strg+Shift+Enter)" aria-haspopup="true">+</button>
+      <div id="addMenu" hidden>
+        <input id="addSearch" placeholder="Element suchen …" autocomplete="off" spellcheck="false">
+        <div class="add-list">
+        <button class="add-item" id="addText" data-k="text schreiben absatz liste überschrift"><span class="ai-ic">¶</span><span class="ai-t"><b>Text</b><small>Absätze, Listen, Überschriften</small></span></button>
+        <button class="add-item" id="addMath" data-k="mathe-formel formel latex gleichung bruch integral wurzel rechnen"><span class="ai-ic">∑</span><span class="ai-t"><b>Mathe-Formel</b><small>Formel mit Vorschau, auch rechnen und lösen</small></span></button>
+        <button class="add-item" id="addDraw" data-feature="zeichnen" data-k="zeichnung zeichnen skizze malen graph diagramm"><span class="ai-ic">✏️</span><span class="ai-t"><b>Zeichnung</b><small>Freihand, Linien, Formen, Koordinatensystem</small></span></button>
+        <button class="add-item" id="addPlot" data-feature="diagramme" data-k="koordinatensystem funktion graph plotter funktionsgraph parabel gerade achsen"><span class="ai-ic">📈</span><span class="ai-t"><b>Koordinatensystem</b><small>Funktionen zeichnen</small></span></button>
+        <button class="add-item" id="addChart" data-feature="diagramme" data-k="diagramm chart säulen balken kreis torte linie statistik"><span class="ai-ic">📊</span><span class="ai-t"><b>Diagramm</b><small>Säulen, Linie, Kreis</small></span></button>
+        <button class="add-item" id="addGraph" data-feature="diagramme" data-k="grafik werkzeug grafikwerkzeug kostenvergleich kritische menge break even gewinnschwelle wirtschaft kostenfunktion schraffur pfeil kasten angebot nachfrage"><span class="ai-ic">📐</span><span class="ai-t"><b>Grafik-Werkzeug</b><small>Kostenvergleich, Break-even, Schraffur, Pfeile</small></span></button>
+        <button class="add-item" id="addTable" data-k="tabelle tabelle zeilen spalten"><span class="ai-ic">▦</span><span class="ai-t"><b>Tabelle</b><small>Zeilen und Spalten</small></span></button>
+        <button class="add-item" id="addImage" data-k="bild bild foto grafik screenshot png jpg"><span class="ai-ic">🖼️</span><span class="ai-t"><b>Bild</b><small>Foto oder Bild einfügen (auch per Ziehen)</small></span></button>
+        <button class="add-item" id="addDefine" data-k="erklärungsbox definition merksatz box hinweis satz"><span class="ai-ic">💡</span><span class="ai-t"><b>Erklärungsbox</b><small>Hervorgehobene Definition oder Merksatz</small></span></button>
+        <button class="add-item" id="addCode" data-feature="python" data-k="python-code python code programm skript programmieren"><span class="ai-ic">🐍</span><span class="ai-t"><b>Python-Code</b><small>Mit Farben, Vorschlägen und ▶ Ausführen</small></span></button>
+        <button class="add-item" id="addAsm" data-feature="avr" data-k="avr-assembler assembler asm avr atmega arduino mikrocontroller microchip maschinensprache"><span class="ai-ic">⚙</span><span class="ai-t"><b>AVR-Assembler</b><small>ATmega328P (Arduino) · ▶ Ausführen · 🐞 Simulator</small></span></button>
+        <button class="add-item" id="addFile" data-feature="python" data-k="datei txt csv open python simuliert textdatei words"><span class="ai-ic">📄</span><span class="ai-t"><b>Datei</b><small>Textdatei im Dokument, z. B. words.txt</small></span></button>
+        <button class="add-item" id="addLogic" data-feature="logik" data-k="logiktabelle logik wahrheitstabelle boolesch und oder nicht dnf knf kv digitaltechnik"><span class="ai-ic">⊻</span><span class="ai-t"><b>Logiktabelle</b><small>Wahrheitstabelle, DNF/KNF, KV-Diagramm</small></span></button>
+        <button class="add-item" id="addNumTable" data-feature="zahlensysteme" data-k="zahlentabelle zahlensystem binär hex oktal dezimal umrechnen"><span class="ai-ic">🔢</span><span class="ai-t"><b>Zahlentabelle</b><small>Dezimal, Binär, Oktal, Hexadezimal</small></span></button>
+        <button class="add-item" id="addToc" data-k="inhaltsverzeichnis inhalt verzeichnis überschriften"><span class="ai-ic">☰</span><span class="ai-t"><b>Inhaltsverzeichnis</b><small>Alle Überschriften, ganz oben</small></span></button>
+          <div class="add-none" hidden>Nichts gefunden</div>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+
+<aside id="tools">
+
+  <div class="tab active" id="tabCalc" data-feature="rechner">
+    <input id="calcDisplay" placeholder="z. B. 2^10 + sqrt(16)" autocomplete="off" spellcheck="false">
+    <div id="calcResult"></div>
+    <div class="calc-opts">
+      <label><input type="radio" name="angle" value="deg" checked> Grad</label>
+      <label><input type="radio" name="angle" value="rad"> Bogenmaß</label>
+    </div>
+    <div id="calcKeys"></div>
+    <div class="calc-opts" style="margin-top:10px">
+      <button id="calcInsert">In Mitschrift einfügen</button>
+      <label><input type="checkbox" id="calcWayOn"> schriftlicher Rechenweg</label>
+    </div>
+    <div id="calcWay"></div>
+    <p class="small">Tastatur geht auch: Enter rechnet, Esc löscht. Funktionen: sin, cos, tan, asin, acos, atan, sqrt, cbrt, ln, log, log2, abs, round, floor, ceil, n! sowie pi, e und ans (letztes Ergebnis). „mod“ ist der Rest einer Division (17 mod 5 = 2).</p>
+    <h3 style="margin-top:14px">Verlauf</h3>
+    <div id="calcHistory" class="small">Noch nichts gerechnet.</div>
+  </div>
+
+  <div class="tab" id="tabAvr" data-feature="avr"></div>
+  <div class="tab" id="tabCirc" data-feature="avr"></div>
+  <div class="tab" id="tabEq" data-feature="rechner">
+    <h3>Gleichung lösen</h3>
+    <div class="conv-row">
+      <input id="eqIn" placeholder="z. B. 3x + 5 = 20" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="conv-row">
+      <label class="small" style="align-self:center">auflösen nach</label>
+      <select id="eqVar"></select>
+      <button class="primary" id="eqSolve">Lösen</button>
+    </div>
+    <div class="eq-examples"></div>
+    <div id="eqErr"></div>
+    <div id="eqOut"></div>
+    <div class="calc-opts"><button id="eqInsert">In Mitschrift einfügen</button></div>
+    <p class="small">Schreibweise wie im Heft: 3x, 2(x − 3), x^2 oder x², a/b, sqrt(x) oder √x. Mehrere Buchstaben hintereinander sind ein Produkt (mc = m·c), Indizes gehen mit v_0 oder x1. Formeln lassen sich nach jeder Variable umstellen. Quadratische Gleichungen werden mit der pq-Formel gelöst, alles andere notfalls näherungsweise.</p>
+  </div>
+
+  <div class="tab" id="tabConv" data-feature="zahlensysteme">
+    <h3>Zahl umrechnen</h3>
+    <div class="conv-row">
+      <input id="convIn" placeholder="Zahl, z. B. 1001.1010 oder 101,11" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="conv-row">
+      <label class="small" style="align-self:center">von Basis</label>
+      <select id="convFrom">
+        <option value="2">2 (Binär)</option>
+        <option value="8">8 (Oktal)</option>
+        <option value="10" selected>10 (Dezimal)</option>
+        <option value="16">16 (Hexadezimal)</option>
+        <option value="custom">andere …</option>
+      </select>
+      <input id="convFromCustom" type="number" min="2" max="36" value="5" style="width:60px; display:none">
+    </div>
+    <div class="conv-row">
+      <label class="small" style="align-self:center">zusätzlich Basis</label>
+      <input id="convExtra" type="number" min="2" max="36" value="3" style="width:70px; flex:none">
+    </div>
+    <div id="convErr"></div>
+    <div id="convOut"></div>
+    <div id="convSteps"></div>
+    <div class="calc-opts">
+      <button id="convInsert">In Mitschrift einfügen</button>
+      <label><input type="checkbox" id="convInsertSteps" checked> mit Rechenweg</label>
+    </div>
+    <p class="small">Erlaubt sind Basen von 2 bis 36, negative Zahlen und Nachkommastellen. Wie im Skript gliedern Punkte die Zahl nur (1001.1010), Nachkommastellen kommen nach einem Komma (101,11). Binärzahlen werden in 4er-Blöcken angezeigt, negative als Zweierkomplement. Ziffern über 9 sind A–Z.</p>
+
+    <div id="nsBox">
+      <h3 style="margin-top:18px">Rechnen in Zahlensystemen</h3>
+      <div class="conv-row"><input id="nsIn" placeholder="z. B. 1001.1010 + 0011.0110" autocomplete="off" spellcheck="false"></div>
+      <div class="conv-row">
+        <label class="small" style="align-self:center">Basis</label>
+        <select id="nsBase"><option value="2" selected>2 (Binär)</option><option value="8">8 (Oktal)</option><option value="10">10 (Dezimal)</option><option value="16">16 (Hex)</option></select>
+        <label class="small" style="align-self:center; white-space:nowrap"><input type="checkbox" id="nsZk"> Zweierkomplement</label>
+        <select id="nsBits" disabled><option>4</option><option selected>8</option><option>12</option><option>16</option><option>32</option></select>
+      </div>
+      <div class="eq-examples" id="nsExamples">
+        <button data-x="1001.1010 + 0011.0110" data-b="2">Addition</button>
+        <button data-x="110.1110 - 1.0111" data-b="2">Subtraktion</button>
+        <button data-x="1100 * 1101" data-b="2">Multiplikation</button>
+        <button data-x="100.0010 : 11" data-b="2">Division</button>
+        <button data-x="27 - 9" data-b="10" data-zk="8">ZK: 27 − 9</button>
+        <button data-x="-7 * -3" data-b="10" data-zk="8">ZK: −7 · −3</button>
+        <button data-x="1011.1101" data-b="2" data-zk="8">ZK → dezimal</button>
+      </div>
+      <div id="nsErr"></div>
+      <div id="nsOut"></div>
+      <div class="calc-opts"><button id="nsInsert">In Mitschrift einfügen</button></div>
+      <p class="small">Rechenzeichen: + − · : (auch * und /). Mehrere Summanden gehen. Wie im Skript gliedern Punkte nur (1001.1010), Nachkommastellen kommen nach einem Komma (1,1011). Mit Zweierkomplement: Zahlen mit Vorzeichen eingeben (−67) oder als Bitmuster im Binärsystem.</p>
+    </div>
+
+    <div id="ntBox">
+      <h3 style="margin-top:18px">Zahlensystem-Tabelle</h3>
+      <div class="conv-row">
+        <label class="small" style="align-self:center">von</label><input id="ntFrom" type="number" value="0" style="width:70px; flex:none">
+        <label class="small" style="align-self:center">bis</label><input id="ntTo" type="number" value="15" style="width:70px; flex:none">
+        <span id="ntInfo" class="small" style="align-self:center"></span>
+      </div>
+      <div class="nt-cols small">
+        <label><input type="checkbox" id="ntDec" checked> Dezimal</label>
+        <label><input type="checkbox" id="ntBin" checked> Binär</label>
+        <label><input type="checkbox" id="ntOct"> Oktal</label>
+        <label><input type="checkbox" id="ntHex" checked> Hexadezimal</label>
+        <label><input type="checkbox" id="ntZk"> Zweierkomplement</label>
+        <label><input type="checkbox" id="ntOtherOn"> Basis <input type="number" id="ntOther" min="2" max="36" value="3" style="width:46px"></label>
+      </div>
+      <div class="conv-row small" style="align-items:center">
+        <label>Binär auffüllen auf <input type="number" id="ntPad" min="0" max="64" value="4" style="width:50px"> Stellen</label>
+        <label>ZK-Breite <input type="number" id="ntBits" min="2" max="16" value="8" style="width:46px"> Bit</label>
+      </div>
+      <div class="calc-opts"><button class="primary" id="ntInsert">Als Tabelle einfügen</button></div>
+      <div class="eq-examples" id="ntPresets">
+        <span class="small">Vorlagen aus dem Skript:</span>
+        <button data-p="oct">Binär ↔ Oktalziffer</button>
+        <button data-p="hex">Binär ↔ Hexziffer</button>
+        <button data-p="zk">Zweierkomplement 4 Bit</button>
+        <button data-p="pow">Zweierpotenzen</button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<div id="tip"></div>
+<div id="linkDlg"><div class="box"></div></div>
+
+<div id="calDlg" data-feature="kalender"><div class="cd-box" role="dialog" aria-label="Kalendereintrag"></div></div>
+<div id="calToasts" data-feature="kalender"></div>
+<section id="lex" data-feature="lexikon" hidden aria-label="Lexikon">
+  <div class="lex-head"><b>📖 Lexikon</b><span id="lexCount" class="small"></span><span class="spacer"></span>
+    <button id="lexMarks" class="gl-plus" title="Begriffe in Mitschriften und Gesetzen dezent markieren (an/aus)">≋</button>
+    <button id="lexNew" class="primary" title="Neuen Begriff oder weitere Definition anlegen">＋ Begriff</button>
+    <button id="lexClose" title="Schließen (Esc)">✕</button></div>
+  <div class="lex-search"><input id="lexQ" type="search" placeholder="Begriff oder Definition suchen …" autocomplete="off" spellcheck="false"></div>
+  <div id="lexFilter"></div>
+  <div id="lexList"></div>
+  <div class="lex-foot small"><span id="lexState"></span></div>
+</section>
+
+<section id="glex" data-feature="gesetze" hidden aria-label="Gesetze">
+  <div class="lex-head"><b>⚖ Gesetze</b><span class="spacer"></span>
+    <button id="glexMarks" title="Meine Klebezettel, Markierungen und Notizen">🔖</button>
+    <button id="glexAdd" class="gl-plus" title="Weiteres Gesetz hinzufügen (Bundesgesetze, Europarecht)">+</button>
+    <button id="glexDock" class="gl-plus" title="Gesetzbuch neben der Datei öffnen (wie „PDF daneben“) – nochmal klicken: wieder klein">◫</button>
+    <button id="glexClose" title="Schließen (Esc)">✕</button></div>
+  <div class="lex-search"><input id="glexQ" type="search" placeholder="§ 35 VwVfG, Art. 20 GG, Verwaltungsakt …" autocomplete="off" spellcheck="false"></div>
+  <div id="glexLaws"></div>
+  <div id="glexBody"></div>
+  <div id="glexResize" title="Breite ändern"></div>
+  <div class="lex-foot small"><span id="glexState"></span></div>
+</section>
+<aside id="split" data-feature="pdf" aria-label="PDF daneben">
+  <div id="spResize" title="Breite ändern"></div>
+  <div class="sp-head"><span>📕</span><select id="spFile" title="PDF auswählen"></select>
+    <button id="spMain" title="Im PDF-Editor öffnen (zum Bearbeiten)">⤢</button>
+    <button id="spClose" title="Schließen">✕</button></div>
+  <div class="sp-bar">
+    <button id="spPrev" title="Vorherige Seite">‹</button>
+    <span class="pdf-nav">Seite <input id="spPage" class="pdf-pagein" type="number" min="1" value="1" title="Seitenzahl eingeben und Enter drücken"> <span id="spOf">/ 0</span></span>
+    <button id="spNext" title="Nächste Seite">›</button>
+    <span class="pdf-sep"></span>
+    <button id="spOut" title="Verkleinern">−</button><span id="spZoom"></span><button id="spIn" title="Vergrößern">+</button>
+    <button id="spFit" title="An Breite anpassen">↔</button>
+    <span class="pdf-sep"></span>
+    <button id="spSnipBtn" title="Bereich als Bild in die Mitschrift übernehmen">✂ Ausschnitt</button>
+  </div>
+  <div id="spPages"></div>
+  <button id="spCopy" class="primary" hidden title="Markierten Text in die Mitschrift einfügen">→ In Mitschrift</button>
+  <div id="spMsg" hidden></div>
+</aside>
+
+<div id="term" data-feature="terminal">
+  <div class="term-resize" title="Höhe ändern"></div>
+  <div class="term-head"><b>Terminal</b><span id="termInfo"></span><span class="spacer"></span>
+    <button id="termKill" title="Laufenden Befehl abbrechen (Strg+C)">■</button>
+    <button id="termClear" title="Leeren (Strg+L)">⌫</button>
+    <button id="termClose" title="Schließen (Strg+Ö)">✕</button></div>
+  <div id="termOut"></div>
+</div>
+<!--@DATA-->
+<!--@SCRIPTS-->
+</body>
+</html>

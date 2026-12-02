@@ -1,0 +1,16 @@
+/* ---------- Datei-Block ---------- */
+.file-head { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+.file-ic { font-size: 16px; }
+.file-name { font: 600 13.5px ui-monospace, Consolas, monospace; border: 1px solid transparent; border-radius: 5px; padding: 2px 6px; background: transparent; min-width: 80px; width: 14em; }
+.file-name:hover, .file-name:focus { border-color: var(--line); background: #fff; outline: none; }
+.file-sp { flex: 1; }
+.file-ic { cursor: pointer; user-select: none; }
+.file-tog { padding: 0 5px !important; border: none; background: transparent; color: var(--muted); cursor: pointer; }
+.file-zu .file-text, .file-zu .file-head > button:not(.file-tog) { display: none; }
+.file-zu .file-head { margin-bottom: 0; }
+.file-head button { padding: 0 7px; font-size: 13px; }
+.file-text { width: 100%; resize: vertical; font: 13px/1.45 ui-monospace, Consolas, monospace; border: 1px solid var(--line); border-left: 4px solid #8a9bb0; border-radius: 6px; padding: 6px 9px; background: #fbfcfd; tab-size: 4; white-space: pre; overflow: auto; }
+.file-text:focus { outline: none; border-color: var(--accent); border-left-color: var(--accent); }
+.file-print { display: none; }
+.o-note { color: #9fd8ab; font-style: italic; }
+@media print { .file-text { display: none; } .file-print { display: block; margin: 0; font: 9.5pt/1.35 ui-monospace, Consolas, monospace; white-space: pre-wrap; border: 1px solid #ccc; border-left: 3px solid #8a9bb0; padding: 4px 8px; } .file-name { border: none; padding: 0; } }

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Mitschriften HUB</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<style>
+  :root { --bg: #eef1f5; --card: #fff; --text: #1f2933; --muted: #6b7785; --line: #d5dbe3; --accent: #2f6fde; --accent-soft: #e5eefc;
+          --ok: #1d7a43; --ok-soft: #e4f5ea; --warn: #8a5a00; --warn-soft: #fff4d6; --err: #a3281b; --err-soft: #fdecea; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 14px/1.45 "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); display: flex; flex-direction: column; }
+  button { font: inherit; border: 1px solid var(--line); background: #fff; color: var(--text); border-radius: 8px; padding: 7px 14px; cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .5; cursor: default; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button.primary:hover:not(:disabled) { background: #245bc0; }
+  button.link { border: 0; background: none; color: var(--accent); padding: 4px 6px; }
+  button.danger { color: var(--err); }
+  header { display: flex; align-items: center; gap: 12px; padding: 14px 24px; background: #fff; border-bottom: 1px solid var(--line); }
+  header .logo { font-size: 26px; }
+  header h1 { font-size: 18px; margin: 0; }
+  header .sub { color: var(--muted); font-size: 12.5px; }
+  header .sp { flex: 1; }
+  main { flex: 1; overflow: auto; padding: 20px 24px 28px; display: flex; flex-direction: column; gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .hero { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .hero .txt { flex: 1; min-width: 260px; }
+  .hero h2 { margin: 0 0 4px; font-size: 20px; }
+  .hero p { margin: 0; color: var(--muted); }
+  #btnStart { font-size: 16px; padding: 12px 26px; border-radius: 10px; }
+  .banner { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 10px; flex-wrap: wrap; }
+  .banner .txt { flex: 1; min-width: 240px; }
+  .banner.update { background: var(--accent-soft); border: 1px solid #bcd2f6; }
+  .banner.warn { background: var(--warn-soft); border: 1px solid #f0d58c; color: var(--warn); }
+  .banner.err { background: var(--err-soft); border: 1px solid #f2b8b0; color: var(--err); }
+  .banner.ok { background: var(--ok-soft); border: 1px solid #b5e0c4; color: var(--ok); }
+  .sec-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .sec-head h3 { margin: 0; font-size: 16px; }
+  .sec-head .muted { color: var(--muted); font-size: 12.5px; }
+  .sec-head .sp { flex: 1; }
+  .feats { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 10px; }
+  .feat { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 12px; align-items: start; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fafbfd; cursor: pointer; }
+  .feat.on { background: #fff; border-color: #b9cdf3; }
+  .feat.req { cursor: default; }
+  .feat input { margin: 3px 0 0; width: 16px; height: 16px; accent-color: var(--accent); }
+  .feat .nm { font-weight: 600; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .feat .ic { width: 22px; text-align: center; }
+  .feat .ds { grid-column: 2 / 4; color: var(--muted); font-size: 12.5px; }
+  .feat .sz { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .chip { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 99px; }
+  .chip.inst { background: var(--ok-soft); color: var(--ok); }
+  .chip.add { background: var(--accent-soft); color: var(--accent); }
+  .chip.rem { background: var(--err-soft); color: var(--err); }
+  .chip.upd { background: var(--warn-soft); color: var(--warn); }
+  .chip.new { background: #efe5fc; color: #6b3fb5; }
+  .apply-bar { display: flex; align-items: center; gap: 12px; margin: 14px -20px -18px; padding: 12px 20px; flex-wrap: wrap; position: sticky; bottom: -28px;
+               background: #fff; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; }
+  .apply-bar .txt { flex: 1; color: var(--muted); }
+  footer { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; padding: 10px 24px; border-top: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 12.5px; }
+  footer .sp { flex: 1; }
+  .dir { font-family: Consolas, ui-monospace, monospace; font-size: 12px; background: var(--bg); padding: 2px 6px; border-radius: 4px; word-break: break-all; }
+  #overlay { position: fixed; inset: 0; background: rgba(20,30,45,.45); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  #overlay[hidden] { display: none; }
+  .ov-box { background: #fff; border-radius: 12px; padding: 22px 24px; width: 460px; max-width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+  .ov-box h3 { margin: 0 0 12px; }
+  .bar { height: 10px; background: var(--bg); border-radius: 99px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .15s; }
+  .ov-file { color: var(--muted); font-size: 12px; margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .spin { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--accent-soft); border-top-color: var(--accent); border-radius: 50%; animation: sp 1s linear infinite; vertical-align: -2px; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">📒</span>
+  <div><h1>Mitschriften HUB</h1><div class="sub" id="hubSub">Installieren, aktualisieren und starten</div></div>
+  <span class="sp"></span>
+  <button class="link" id="btnCheck" title="Auf GitHub nach einer neuen Version suchen">⟳ Nach Updates suchen</button>
+</header>
+<main>
+  <section class="card hero">
+    <div class="txt"><h2 id="stTitle">Wird geprüft …</h2><p id="stText"></p></div>
+    <button class="primary" id="btnStart" hidden>▶ Mitschriften starten</button>
+  </section>
+  <div id="banners"></div>
+  <section class="card" id="featCard" hidden>
+    <div class="sec-head"><h3 id="featTitle">Features</h3><span class="muted" id="featInfo"></span><span class="sp"></span>
+      <button class="link" id="selAll">alle</button><button class="link" id="selNone">nur Grundprogramm</button></div>
+    <div class="feats" id="feats"></div>
+    <div class="apply-bar"><span class="txt" id="applyTxt"></span>
+      <button id="btnReset" hidden>Zurücksetzen</button>
+      <button class="primary" id="btnApply" disabled>Installieren</button></div>
+  </section>
+</main>
+<footer>
+  <span>Installiert in <span class="dir" id="dirTxt"></span></span>
+  <button class="link" id="btnDir" title="Installationsordner im Explorer öffnen">Ordner öffnen</button>
+  <button class="link" id="btnChooseDir" hidden title="Anderen Installationsordner wählen">Ordner ändern</button>
+  <span class="sp"></span>
+  <button class="link" id="btnRepo" title="Quellcode auf GitHub">GitHub</button>
+  <button class="link danger" id="btnUninstall" hidden>Mitschriften deinstallieren</button>
+  <span id="hubVer"></span>
+</footer>
+<div id="overlay" hidden><div class="ov-box"><h3 id="ovTitle">Wird installiert …</h3><div class="bar"><div id="ovBar"></div></div><div class="ov-file" id="ovFile"></div></div></div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const mb = n => n >= 1048576 ? (n / 1048576).toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
+const deDate = iso => { try { return new Date(iso).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }); } catch (e) { return ""; } };
+let L = null, R = null, sel = new Set(), checking = false;
+
+// Feature-Liste: installierte Version oder (falls nicht installiert/neuer) die von GitHub
+function catalog() {
+  const inst = L.installed, rm = R && R.ok ? R.manifest : null;
+  if (!inst) return rm ? rm.features : [];
+  const list = inst.manifest.features.slice();
+  if (rm) rm.features.forEach(f => { if (!list.some(x => x.id === f.id)) list.push(Object.assign({ fresh: true }, f)); });
+  return list;
+}
+const installedSet = () => new Set(L.installed ? L.installed.features : []);
+const byId = id => catalog().find(f => f.id === id);
+function closeDeps(set) {   // Abhängigkeiten ergänzen
+  let grew = true;
+  while (grew) { grew = false; for (const id of [...set]) for (const d of (byId(id) || {}).deps || []) if (!set.has(d)) { set.add(d); grew = true; } }
+  catalog().filter(f => f.required).forEach(f => set.add(f.id));
+  return set;
+}
+
+function render() {
+  const inst = L.installed, cat = catalog(), on = installedSet();
+  $("hubVer").textContent = "HUB " + L.hubVersion;
+  $("dirTxt").textContent = L.dir;
+  $("btnChooseDir").hidden = !!inst;
+  $("btnUninstall").hidden = !inst;
+  // Status oben
+  const banners = [];
+  if (inst) {
+    $("stTitle").textContent = "Mitschriften " + inst.version;
+    $("stText").textContent = inst.features.length + " von " + cat.filter(f => !f.fresh).length + " Features installiert · Stand " + deDate(inst.date);
+    $("btnStart").hidden = false;
+    if (!inst.check.ok) banners.push('<div class="banner err"><span class="txt"><b>Die Installation ist unvollständig</b> (' + inst.check.broken.length + ' Dateien fehlen oder sind beschädigt).</span><button class="primary" data-act="repair">Reparieren</button></div>');
+  } else {
+    $("stTitle").textContent = "Mitschriften ist noch nicht installiert";
+    $("stText").textContent = R && R.ok ? "Wähle unten aus, welche Features du haben möchtest, und klicke auf „Installieren“. Die Dateien kommen direkt aus GitHub." : checking ? "Verbindung zu GitHub wird hergestellt …" : "";
+    $("btnStart").hidden = true;
+  }
+  if (checking) banners.push('<div class="banner update"><span class="txt"><span class="spin"></span> Suche auf GitHub nach der neuesten Version …</span></div>');
+  else if (R && !R.ok) banners.push('<div class="banner ' + (inst ? "warn" : "err") + '"><span class="txt"><b>GitHub ist nicht erreichbar.</b> ' + esc(R.error) + (inst ? " Du kannst Mitschriften trotzdem starten." : " Für die Installation wird eine Internetverbindung gebraucht.") + '</span><button data-act="check">Nochmal versuchen</button></div>');
+  else if (R && R.ok && inst && R.update && R.update.available) {
+    const ch = R.update.changed.map(f => f.name).join(", ");
+    banners.push('<div class="banner update"><span class="txt"><b>Update auf Version ' + esc(R.update.version) + ' verfügbar.</b> ' + (ch ? "Neu oder geändert: " + esc(ch) + "." : "") +
+      (R.update.newFeatures.length ? " Neue Features zum Installieren: " + esc(R.update.newFeatures.map(f => f.name).join(", ")) + "." : "") + '</span><button class="primary" data-act="update">Jetzt aktualisieren</button></div>');
+  } else if (R && R.ok && inst && !(R.update && R.update.available) && R.shown) banners.push('<div class="banner ok"><span class="txt">✓ Du hast die neueste Version.</span></div>');
+  if (R && R.ok && R.hubUpdate) banners.push('<div class="banner warn"><span class="txt">Es gibt einen neuen Mitschriften HUB (' + esc(R.hubUpdate.latest) + '). Lade ihn auf GitHub herunter.</span><button data-act="repo">Zu GitHub</button></div>');
+  $("banners").innerHTML = banners.join("");
+  // Features
+  $("featCard").hidden = !cat.length;
+  $("featTitle").textContent = inst ? "Features" : "Features auswählen";
+  const upd = new Set(R && R.ok && R.update ? R.update.changed.map(f => f.id) : []);
+  let size = 0;
+  $("feats").innerHTML = cat.map(f => {
+    const want = sel.has(f.id), has = on.has(f.id);
+    if (want) size += f.size || 0;
+    const chip = !inst ? "" : want && !has ? '<span class="chip add">wird installiert</span>' : !want && has ? '<span class="chip rem">wird entfernt</span>' :
+      has && upd.has(f.id) ? '<span class="chip upd">Update</span>' : has ? '<span class="chip inst">installiert</span>' : f.fresh ? '<span class="chip new">neu</span>' : "";
+    const deps = (f.deps || []).length ? " Braucht: " + f.deps.map(d => (byId(d) || { name: d }).name).join(", ") + "." : "";
+    return '<label class="feat' + (want ? " on" : "") + (f.required ? " req" : "") + '" data-id="' + esc(f.id) + '">' +
+      '<input type="checkbox"' + (want ? " checked" : "") + (f.required ? " disabled" : "") + '>' +
+      '<span class="nm"><span class="ic">' + esc(f.icon || "•") + "</span>" + esc(f.name) + (f.required ? ' <span class="chip inst">immer dabei</span>' : "") + " " + chip + "</span>" +
+      '<span class="sz">' + mb(f.size || 0) + "</span>" +
+      '<span class="ds">' + esc(f.desc || "") + esc(deps) + "</span></label>";
+  }).join("");
+  const add = [...sel].filter(id => !on.has(id)), rem = [...on].filter(id => !sel.has(id));
+  $("featInfo").textContent = sel.size + " ausgewählt · " + mb(size);
+  if (!inst) { $("btnApply").textContent = "Installieren"; $("btnApply").disabled = !(R && R.ok) || !sel.size; $("applyTxt").textContent = "Wird installiert nach " + L.dir; $("btnReset").hidden = true; }
+  else {
+    $("btnApply").textContent = "Änderungen übernehmen";
+    $("btnApply").disabled = !add.length && !rem.length;
+    $("btnReset").hidden = !add.length && !rem.length;
+    $("applyTxt").textContent = !add.length && !rem.length ? "Haken setzen oder entfernen, um Features zu installieren oder zu deinstallieren." :
+      [add.length ? add.length + " installieren" : "", rem.length ? rem.length + " entfernen" : ""].filter(Boolean).join(", ") + ". Deine Mitschriften bleiben dabei erhalten.";
+  }
+}
+
+async function toggle(id, want) {
+  const f = byId(id);
+  if (!f || f.required) return;
+  if (want) { sel.add(id); closeDeps(sel); }
+  else {
+    // Features, die dieses brauchen, ebenfalls abwählen
+    const drop = new Set([id]);
+    let grew = true;
+    while (grew) { grew = false; for (const g of catalog()) if (sel.has(g.id) && !drop.has(g.id) && (g.deps || []).some(d => drop.has(d))) { drop.add(g.id); grew = true; } }
+    if (drop.size > 1 && !confirm("„" + f.name + "“ wird auch gebraucht von: " + [...drop].filter(x => x !== id).map(x => byId(x).name).join(", ") + ".\n\nDiese werden ebenfalls abgewählt.")) return render();
+    drop.forEach(x => sel.delete(x));
+  }
+  render();
+}
+$("feats").addEventListener("change", e => { const l = e.target.closest(".feat"); if (l) toggle(l.dataset.id, e.target.checked); });
+$("selAll").onclick = () => { catalog().forEach(f => sel.add(f.id)); render(); };
+$("selNone").onclick = () => { sel = closeDeps(new Set()); render(); };
+$("btnReset").onclick = () => { sel = closeDeps(new Set(installedSet())); render(); };
+
+function progress(on, title) { $("overlay").hidden = !on; if (title) $("ovTitle").textContent = title; $("ovBar").style.width = "0"; $("ovFile").textContent = ""; }
+hub.onProgress(p => {
+  if (p.phase === "download") { $("ovBar").style.width = (p.total ? Math.round(p.done / p.total * 100) : 100) + "%"; $("ovFile").textContent = p.file ? p.file : p.files ? p.files + " Dateien, " + mb(p.total) : "Alles schon vorhanden"; }
+  if (p.phase === "finish") { $("ovBar").style.width = "100%"; $("ovFile").textContent = "Wird eingerichtet …"; }
+});
+async function run(mode, features, title) {
+  progress(true, title);
+  const r = await hub.apply(mode, features);
+  progress(false);
+  if (r.local) L = r.local;
+  if (!r.ok) { alert("Das hat nicht geklappt:\n\n" + r.error); }
+  sel = closeDeps(new Set(L.installed ? L.installed.features : [...sel]));
+  if (r.ok && mode !== "features") await check(false);
+  render();
+  return r.ok;
+}
+$("btnApply").onclick = () => {
+  if (!L.installed) return run("install", [...sel], "Mitschriften wird installiert …");
+  return run("features", [...sel], "Features werden geändert …");
+};
+$("banners").addEventListener("click", e => {
+  const a = e.target.dataset.act;
+  if (a === "update") run("update", null, "Update wird installiert …");
+  if (a === "repair") run(R && R.ok ? "update" : "features", L.installed.features, "Wird repariert …");
+  if (a === "check") check(true);
+  if (a === "repo") hub.openRepo();
+});
+$("btnStart").onclick = async () => {
+  $("btnStart").disabled = true;
+  const r = await hub.launch();
+  if (!r.ok) { alert(r.error); $("btnStart").disabled = false; }
+};
+$("btnCheck").onclick = () => check(true);
+$("btnDir").onclick = () => hub.openDir();
+$("btnRepo").onclick = () => hub.openRepo();
+$("btnChooseDir").onclick = async () => { const r = await hub.chooseDir(); if (r.ok) { L = r.local; render(); } else if (r.error) alert(r.error); };
+$("btnUninstall").onclick = async () => { const r = await hub.uninstallAll(); if (r.ok) { L = r.local; sel = closeDeps(new Set(catalog().map(f => f.id))); render(); } };
+
+async function check(shown) {
+  checking = true; render();
+  R = await hub.remote();
+  R.shown = shown;
+  checking = false;
+  if (!L.installed && R.ok && !sel.size) sel = closeDeps(new Set(R.manifest.features.map(f => f.id)));   // Neuinstallation: alles vorgewählt
+  render();
+}
+(async () => {
+  L = await hub.local();
+  if (L.installed) sel = new Set(L.installed.features);
+  render();
+  await check(false);
+})();
+</script>
+</body>
+</html>

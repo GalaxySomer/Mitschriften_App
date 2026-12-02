@@ -1,0 +1,176 @@
+/* ---------- Lexikon ---------- */
+#lex { position: fixed; top: 54px; right: 16px; width: min(460px, calc(100vw - 32px)); max-height: calc(100vh - 76px); z-index: 70; display: flex; flex-direction: column;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 40px rgba(0,0,0,.22); }
+#lex[hidden] { display: none; }
+.lex-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px 6px; }
+.lex-head .spacer { flex: 1; }
+.lex-head button { padding: 3px 9px; font-size: 13px; }
+.lex-search { padding: 4px 12px 8px; border-bottom: 1px solid var(--line); }
+#lexQ { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 14.5px; background: #fff; }
+#lexQ:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+#lexList { overflow-y: auto; padding: 6px 8px 10px; min-height: 80px; }
+#lexFilter { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 12px; border-bottom: 1px solid var(--line); }
+.lex-tab { padding: 3px 11px; font-size: 13px; border-radius: 8px; font-weight: 600; }
+.lex-tab.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.lex-tabbr { flex-basis: 100%; height: 0; }
+.lex-other { display: block; width: 100%; text-align: left; margin: 2px 0 6px; padding: 4px 9px; border-style: dashed; color: var(--muted); }
+.lex-entry.lex-formula { border-left-color: #b9a2e8; }
+.lex-fx { font-size: 17px; padding: 4px 0 6px; overflow-x: auto; }
+.lex-vars { color: var(--muted); margin: 4px 0 2px; line-height: 1.5; }
+.lex-acts button.lex-off { opacity: .5; }
+.lex-look { color: var(--muted); align-self: center; }
+.lex-applymsg { margin-top: 6px; padding: 5px 8px; background: #f3f0fb; border-radius: 7px; color: #3c3360; }
+#lexMarks.on { color: var(--accent); background: var(--accent-soft); }
+.lex-alt { font-weight: 400; color: var(--muted); font-size: 12.5px; }
+.lex-tag.own { background: #eaf1fd; color: var(--accent); }
+.lex-tag.n { background: #fff4d6; color: #8a6100; }
+.lex-item.open { cursor: default; background: #fafbfd; border-color: var(--line); }
+.lex-art { margin-top: 4px; }
+.lex-entry { border-left: 3px solid var(--line); padding: 3px 0 4px 9px; margin: 7px 0 9px; }
+.lex-entry:hover { border-left-color: var(--accent); }
+.lex-ehead { font-size: 11.5px; color: var(--muted); margin-bottom: 2px; }
+.lex-item.open .lex-acts { display: flex; }
+.lex-artacts { padding-top: 6px; border-top: 1px dashed var(--line); }
+.lex-refs { font-size: 13px; margin-top: 7px; line-height: 1.7; }
+a.lx-x { color: inherit; text-decoration: underline dotted 1.5px; text-decoration-color: #8d97a3; text-underline-offset: 3px; cursor: pointer; }
+a.lx-x:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.lex-refs a.lx-x { background: #eef1f5; border-radius: 10px; padding: 1px 8px; text-decoration: none; white-space: nowrap; }
+.lex-uses { margin-top: 9px; display: flex; flex-direction: column; gap: 3px; }
+.lex-use { text-align: left; display: block; padding: 4px 8px; font-size: 12.5px; border-radius: 7px; }
+.lex-use .lex-snip { display: block; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#lexList a.lnk-law { color: #6b3fb5; text-decoration: none; border-bottom: 1px solid #c9b3ee; cursor: pointer; }
+::highlight(lexref) { text-decoration: underline dotted 1.5px #98a2ae; text-underline-offset: 3px; }
+.lex-letter { font-size: 11.5px; font-weight: 700; color: var(--muted); padding: 8px 6px 2px; letter-spacing: .05em; }
+.lex-item { padding: 7px 9px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; }
+.lex-item:hover { background: #f4f7fb; }
+.lex-item.sel { border-color: var(--accent); background: var(--accent-soft); }
+.lex-term { font-weight: 600; }
+.lex-tag { font-weight: 400; font-size: 11.5px; color: var(--muted); background: #eef1f5; border-radius: 10px; padding: 1px 7px; margin-left: 4px; white-space: nowrap; }
+.lex-tag.note { background: #eef6ee; color: #2e7d32; }
+.lex-def { font-size: 13.5px; color: #3c4650; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; margin-top: 1px; }
+.lex-item.open .lex-def { display: block; -webkit-line-clamp: unset; white-space: normal; }
+.lex-acts { display: none; gap: 5px; flex-wrap: wrap; margin-top: 7px; }
+.lex-item.open .lex-acts { display: flex; }
+.lex-acts button { padding: 2px 8px; font-size: 12.5px; }
+#lex mark { background: #fff1a8; color: inherit; border-radius: 2px; }
+.lex-none { color: var(--muted); text-align: center; padding: 22px 10px; font-size: 14px; }
+.lex-none button { margin-top: 8px; }
+.lex-form { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid var(--accent); border-radius: 8px; margin: 4px 0 8px; background: #fff; }
+.lex-fdefwrap { position: relative; border: 1px solid var(--line); border-radius: 6px; }
+.lex-fdef { min-height: 90px; max-height: 300px; overflow-y: auto; padding: 5px 8px 26px; font-size: 14px; outline: none; }
+.lex-fdef:empty::before { content: attr(data-ph); color: var(--muted); }
+.lex-fdefwrap:focus-within { border-color: var(--accent); }
+.lex-ftools { position: absolute; right: 4px; bottom: 3px; display: flex; gap: 2px; }
+.lex-item:not(.open) .lex-def img { display: none; }
+.lex-item.rich .lex-def { -webkit-line-clamp: 3; }
+.lex-form input, .lex-form textarea { border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font-size: 14px; resize: vertical; }
+.lex-form .lex-fterm { font-weight: 600; }
+.lex-fbtns { display: flex; gap: 6px; align-items: center; }
+.lex-foot { padding: 4px 12px 8px; min-height: 22px; }
+@media print { #lex, #ctxMenu { display: none !important; } }
+/* ---------- Gesetze ---------- */
+#glex { position: fixed; top: 54px; right: 16px; width: min(560px, calc(100vw - 32px)); height: calc(100vh - 76px); min-width: 320px; min-height: 260px; max-width: calc(100vw - 16px); z-index: 71; display: flex; flex-direction: column;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 40px rgba(0,0,0,.22); resize: both; overflow: hidden; }
+#glex[hidden] { display: none; }
+#glexLaws { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 12px 6px; }
+.gl-chip { padding: 2px 9px; font-size: 12.5px; border-radius: 12px; }
+.gl-chip.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.gl-chip.off { opacity: .55; }
+.gl-chip.gl-add { border-style: dashed; }
+#glexBody { overflow-y: auto; padding: 6px 10px 12px; flex: 1; min-height: 0; }
+.gl-item { padding: 6px 9px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; }
+.gl-item:hover { background: #f4f7fb; }
+.gl-item.sel { border-color: var(--accent); background: var(--accent-soft); }
+.gl-item.busy { opacity: .5; pointer-events: none; }
+.gl-item.gl-missing .gl-sub { color: #b26a00; }
+.gl-sub { font-size: 12.5px; color: var(--muted); margin-top: 1px; }
+.gl-ab { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.gl-hb { font-weight: 700; color: #5b4bb5; }
+.gl-head .gl-it { font-weight: 600; }
+.gl-intro { padding: 4px 6px 8px; }
+.gl-tochead { padding: 4px 6px 8px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.gl-toch { font-weight: 600; padding-top: 8px; }
+.gl-toch.l2 { margin-left: 12px; } .gl-toch.l3 { margin-left: 24px; } .gl-toch.l4 { margin-left: 36px; }
+.gl-tocn { padding: 3px 9px 3px 22px; font-size: 14px; }
+.gl-tocn.nat { font-style: italic; } .gl-tocn.nat b { font-style: normal; }
+#glexQ { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 14.5px; background: #fff; }
+#glexQ:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.gl-text .gx-p { margin: 0 0 7px; }
+.gl-nat { font-size: 11px; color: var(--muted); border: 1px dashed #c3cad3; border-radius: 8px; padding: 0 5px; white-space: nowrap; font-weight: 400; }
+.gl-back { margin: 2px 0 6px; font-size: 12.5px; padding: 2px 8px; }
+.gl-nav { display: flex; gap: 4px; align-items: center; position: sticky; top: -6px; background: var(--panel); padding: 2px 0 4px; z-index: 1; }
+.gl-nav .spacer { flex: 1; }
+.gl-nav button { padding: 2px 9px; font-size: 13px; }
+.gl-path { margin: 2px 2px 6px; } .gl-path a { color: var(--muted); text-decoration: none; } .gl-path a:hover { color: var(--accent); text-decoration: underline; }
+.gl-ntitle { font-size: 16px; margin: 2px 2px 6px; }
+.gl-acts { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 2px 8px; }
+.gl-acts button { padding: 3px 9px; font-size: 13px; }
+.gl-tags { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 2px 8px; }
+.gl-tags button { border: none; background: none; padding: 0 2px; font-size: 11px; cursor: pointer; }
+.gl-text { font-size: 14.5px; line-height: 1.5; padding: 0 4px; }
+.gl-text p { margin: 0 0 7px; }
+.gl-abs { position: relative; border-radius: 6px; padding: 2px 34px 2px 6px; margin: 0 -6px; }
+.gl-abs:hover { background: #f6f8fb; }
+.gl-abs.hit { background: #fff7d6; }
+.gl-absacts { position: absolute; right: 2px; top: 2px; display: none; flex-direction: column; gap: 2px; }
+.gl-abs:hover .gl-absacts { display: flex; }
+.gl-absacts button { padding: 0 5px; font-size: 12px; line-height: 1.5; }
+.gx-dl { margin: 2px 0 6px; } .gx-li { display: flex; gap: 6px; } .gx-dt { min-width: 22px; flex: none; } .gx-dd { flex: 1; }
+.gx-sp { letter-spacing: .04em; } .gx-ex { color: var(--muted); font-size: 12.5px; } .gx-ind { padding-left: 18px; }
+.gx-tab { border-collapse: collapse; font-size: 13px; } .gx-tab td { border: 1px solid var(--line); padding: 2px 5px; }
+.gl-foot { margin-top: 10px; padding-top: 6px; border-top: 1px solid var(--line); }
+.gl-text a.gl-ref { color: #4a3aa8; text-decoration: none; border-bottom: 1px dotted #8f84d6; }
+.gl-text a.gl-ref:hover { background: #eeebfb; border-bottom-style: solid; }
+#glex mark { background: #fff1a8; color: inherit; border-radius: 2px; }
+.gl-add h4 { margin: 12px 2px 4px; } .gl-add p { margin: 4px 2px; }
+.gl-add input[type=search] { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; font-size: 14px; }
+.gl-tocres { max-height: 260px; overflow-y: auto; margin: 4px 0; }
+.gl-paste { width: 100%; height: 90px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font-size: 13px; resize: vertical; }
+.gl-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+.gl-eurow { padding: 3px 2px; font-size: 13.5px; } .gl-eurow a { font-size: 12.5px; } .gl-eurow button { font-size: 12px; padding: 1px 7px; margin-left: 4px; }
+.gl-msg.err { color: #c62828; }
+.gl-plus { font-weight: 700; padding: 1px 8px !important; color: var(--muted); }
+#glexDock.on { color: var(--accent); background: var(--accent-soft); }
+/* Gesetzbuch daneben: belegt die Spalte der „PDF daneben“, die PDF bleibt darunter erhalten */
+body.glex-docked:not([data-mode=welcome]) { --split: var(--glex-w, var(--split-w, min(42vw, 600px))); }
+body.glex-docked:not([data-mode=welcome]) #split { display: none !important; }
+body.glex-docked:not([data-mode=welcome]) #glex:not([hidden]) { position: relative; top: auto; right: auto; width: auto; height: auto; min-width: 0; max-width: none; min-height: 0;
+  grid-column: 3; grid-row: 2; z-index: 5; border-radius: 0; border-width: 0 0 0 1px; box-shadow: none; resize: none; }
+#glexResize { display: none; position: absolute; left: -4px; top: 0; bottom: 0; width: 8px; cursor: col-resize; z-index: 6; }
+body.glex-docked #glexResize { display: block; }
+#glexResize:hover, body.gl-dragging #glexResize { background: var(--accent-soft); }
+body.gl-dragging { user-select: none; cursor: col-resize; }
+@media (max-width: 1100px) { body.glex-docked:not([data-mode=welcome]) #glex:not([hidden]) { grid-column: auto; grid-row: auto; height: 75vh; border-width: 1px 0 0; } #glexResize { display: none !important; } }
+#glHlBar { position: absolute; z-index: 5; display: flex; gap: 3px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.18); padding: 4px; }
+#glHlBar[hidden] { display: none; }
+#glHlBar button { font-size: 12.5px; padding: 2px 7px; }
+.gl-sw { width: 20px; height: 20px; padding: 0 !important; border-radius: 50%; border: 1px solid #b8c0ca; }
+.gl-sw.on { outline: 2px solid var(--accent); outline-offset: 1px; }
+.gl-sw.c-y, .gl-hl.c-y, .gl-flag.c-y { background: #fff176; } .gl-sw.c-g, .gl-hl.c-g, .gl-flag.c-g { background: #b9f6ca; } .gl-sw.c-b, .gl-hl.c-b, .gl-flag.c-b { background: #bbdefb; }
+.gl-sw.c-p, .gl-hl.c-p, .gl-flag.c-p { background: #f8bbd0; } .gl-sw.c-o, .gl-hl.c-o, .gl-flag.c-o { background: #ffcc80; }
+.gl-hl { border-radius: 2px; cursor: pointer; }
+.gl-flag { display: inline-block; min-width: 10px; height: 18px; line-height: 18px; vertical-align: 1px; padding: 0 6px; margin-right: 5px; font-size: 11.5px; font-weight: 600; color: #3b3b3b; border-radius: 2px 6px 6px 2px; box-shadow: 1px 1px 2px rgba(0,0,0,.18); transform: rotate(-1.5deg); }
+.gl-ntitle .gl-flag { height: 20px; line-height: 20px; font-size: 12.5px; }
+.gl-annic { font-size: 11px; }
+.gl-stform { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; margin: -2px 2px 8px; padding: 6px; border: 1px dashed var(--line); border-radius: 8px; }
+.gl-stform input { flex: 1; min-width: 140px; border: 1px solid var(--line); border-radius: 6px; padding: 3px 7px; font-size: 13px; }
+.gl-stform button { font-size: 12.5px; padding: 2px 8px; }
+.gl-anote { margin: 2px 0 8px 10px; padding: 5px 8px 3px; background: #fffbe0; border-left: 3px solid #f2c94c; border-radius: 4px; font-size: 13.5px; }
+.gl-nq { color: var(--muted); font-style: italic; font-size: 12.5px; margin-bottom: 2px; }
+.gl-nt { outline: none; min-height: 1.4em; white-space: pre-wrap; }
+.gl-nt:empty::before { content: attr(data-ph); color: var(--muted); }
+.gl-nf { display: flex; justify-content: space-between; align-items: center; }
+.gl-nf button { border: none; background: none; padding: 0 3px; font-size: 11px; cursor: pointer; color: var(--muted); }
+.gl-notes { margin-top: 6px; }
+
+.def-box.k-gesetz { --k: #5b4bb5; --kbg: #f3f1fb; }
+.def-box.k-gesetz small { color: var(--muted); }
+.text-content a.lnk-law, .def-text a.lnk-law { color: #4a3aa8; text-decoration: none; border-bottom: 1px solid #b9b0e6; }
+@media print { #glex { display: none !important; } .text-content a.lnk-law { border-bottom: none; color: inherit; } }
+#ctxMenu { position: fixed; z-index: 400; display: none; min-width: 210px; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 26px rgba(0,0,0,.18); padding: 4px; }
+.cm-item { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; border: none; background: transparent; padding: 6px 10px; font-size: 13.5px; border-radius: 5px; }
+.cm-item:hover, .cm-item:focus { background: var(--accent-soft); outline: none; }
+.cm-item.danger:hover, .cm-item.danger:focus { background: #fbe9e9; color: var(--danger); }
+.cm-ic { width: 18px; text-align: center; }
+.cm-sep { height: 1px; background: var(--line); margin: 4px 6px; }
+.add-none { color: var(--muted); font-size: 13px; padding: 8px; text-align: center; }
