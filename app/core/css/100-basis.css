@@ -1,0 +1,17 @@
+:root {
+  --bg: #eef1f5;
+  --panel: #ffffff;
+  --page: #ffffff;
+  --text: #1f2933;
+  --muted: #6b7785;
+  --line: #d5dbe3;
+  --accent: #2f6fde;
+  --accent-soft: #e5eefc;
+  --danger: #c93c3c;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  height: 100vh; display: grid; --left: 260px; --right: 0px; --split: 0px; grid-template-columns: var(--left) minmax(0, 1fr) var(--split) var(--right); grid-template-rows: auto minmax(0, 1fr);
+}

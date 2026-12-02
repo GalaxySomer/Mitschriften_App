@@ -1,0 +1,40 @@
+/* ---------- Logiktabelle ---------- */
+.lg-edit { display: none; background: #f7f9fc; border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin-bottom: 8px; }
+.logic-block.editing .lg-edit, .logic-block.focused .lg-edit { display: block; }
+.lg-bar { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 13px; margin-bottom: 6px; }
+.lg-bar label { display: inline-flex; gap: 4px; align-items: center; }
+.lg-bar select, .lg-manual input { border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; font: inherit; font-size: 13px; }
+.lg-syms { display: flex; gap: 4px; margin-bottom: 4px; }
+.lg-syms button { padding: 1px 9px; font-size: 14px; }
+.lg-formula textarea { width: 100%; box-sizing: border-box; font-family: ui-monospace, Consolas, monospace; font-size: 15px; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; resize: vertical; }
+.lg-manual { display: none; }
+.lg-is-manual .lg-manual { display: block; }
+.lg-is-manual .lg-formula, .lg-is-manual .lg-bar label:first-of-type { display: none; }
+.lg-err { color: var(--danger); font-size: 13px; }
+.lg-view { overflow-x: auto; }
+.lg-empty { color: var(--muted); padding: 10px 0; cursor: text; }
+.lg-eqs { font-size: 16px; margin: 4px 0 8px; }
+.lg-eqs div { margin: 2px 0; }
+.ov { text-decoration: overline; text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
+.lg-table { border-collapse: collapse; font-family: ui-monospace, Consolas, monospace; font-size: 14px; margin: 4px 0 10px; }
+.lg-table th, .lg-table td { border: 1px solid #9aa5b1; padding: 3px 10px; text-align: center; }
+.lg-table th { background: #eef2f7; font-family: system-ui, sans-serif; font-weight: 600; white-space: nowrap; }
+.lg-table .lg-sep { border-left: 3px double #5f6b7a; }
+.lg-table td.lg-mid { color: #52606d; }
+.lg-table td.lg-out { font-weight: 700; background: #f3f7ff; }
+.lg-table td.lg-click { cursor: pointer; user-select: none; }
+.lg-table td.lg-click:hover { background: var(--accent-soft); }
+.lg-res { font-size: 15px; margin: 4px 0 8px; display: flex; flex-direction: column; gap: 4px; }
+.lg-lbl { display: inline-block; min-width: 62px; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.lg-term { border-bottom: 3px solid var(--c); padding: 0 1px; }
+.kv-wrap { margin: 6px 0 10px; }
+.kv { border-collapse: collapse; font-family: ui-monospace, Consolas, monospace; font-size: 14px; margin-top: 4px; }
+.kv th, .kv td { border: 1px solid #9aa5b1; width: 46px; height: 38px; text-align: center; position: relative; }
+.kv th { background: #eef2f7; font-weight: 600; font-size: 12px; }
+.kv td.one { font-weight: 700; }
+.kv-corner { background: linear-gradient(to top right, #eef2f7 calc(50% - 1px), #9aa5b1, #eef2f7 calc(50% + 1px)) !important; width: 56px !important; }
+.kv-corner .kv-r { position: absolute; left: 4px; bottom: 2px; font-size: 11px; }
+.kv-corner .kv-c { position: absolute; right: 4px; top: 2px; font-size: 11px; }
+.kv-dots { position: absolute; left: 3px; right: 3px; bottom: 3px; display: flex; gap: 2px; }
+.kv-dots i { flex: 1; height: 4px; border-radius: 2px; }
+.kv-m { position: absolute; top: 1px; right: 3px; font-size: 9px; color: #9aa5b1; font-weight: 400; }

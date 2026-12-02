@@ -1,0 +1,24 @@
+/* ---------- Terminal ---------- */
+#term { position: fixed; bottom: 0; height: 280px; display: none; flex-direction: column; z-index: 40;
+  background: #1e1f24; color: #d8dde5; border-top: 1px solid #3a3d45; box-shadow: 0 -4px 14px rgba(0,0,0,.12); }
+body.term-open #term { display: flex; }
+body.term-open #main { padding-bottom: calc(var(--term-h, 280px) + 24px); }
+body[data-mode=welcome] #term { display: none; }
+.term-resize { height: 5px; cursor: ns-resize; flex: none; margin-top: -3px; }
+.term-resize:hover { background: var(--accent); }
+.term-head { display: flex; align-items: center; gap: 6px; padding: 3px 8px; font-size: 12px; border-bottom: 1px solid #33363e; flex: none; }
+.term-head b { text-transform: uppercase; letter-spacing: .06em; font-size: 11px; color: #fff; }
+#termInfo { color: #8c93a0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.term-head .spacer { flex: 1; }
+.term-head button { background: transparent; border: 1px solid transparent; color: #c3c8d1; padding: 0 7px; font-size: 13px; }
+.term-head button:hover { background: #33363e; border-color: #4a4e58; color: #fff; }
+#termOut { flex: 1; overflow-y: auto; padding: 6px 10px 10px; font: 13px/1.45 ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; cursor: text; }
+.term-log { white-space: pre-wrap; word-break: break-word; }
+.term-line { display: flex; align-items: baseline; }
+.term-prompt { white-space: pre; color: #8fd18f; }
+.term-in { flex: 1; min-width: 40px; background: transparent; border: 0; outline: 0; color: #fff; font: inherit; padding: 0; caret-color: #fff; }
+.t-err { color: #ff8f8f; } .t-ok { color: #8fd18f; } .t-dim, .t-info { color: #8c93a0; } .t-dir { color: #7fb4ff; }
+.t-cmd { color: #e8ebf0; } .t-in { color: #f0d58c; } .t-venv { color: #f0d58c; } .t-where { color: #7fb4ff; } .t-mode { color: #8fd18f; }
+.term-btn { margin: 4px 0; background: #2f6fde; color: #fff; border-color: #2f6fde; }
+
+@media print { #term { display: none !important; } body.term-open #main { padding-bottom: 0; } }

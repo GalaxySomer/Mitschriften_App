@@ -1,0 +1,35 @@
+/* ---------- PDF bearbeiten ---------- */
+#pdfView { margin: -24px -24px 0; }
+.pdf-loading { padding: 40px; text-align: center; color: var(--muted); }
+.pdf-loading.err { color: var(--danger); }
+.pdf-bar, .pdf-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.pdf-head { position: sticky; top: -24px; z-index: 6; }
+.pdf-bar { padding-top: 10px; }
+.pdf-bar .crumbs { font-size: 13px; font-weight: 400; color: var(--muted); }
+.pdf-name { font-size: 15px; }
+.pdf-state { color: #c0392b; }
+.pdf-tools { background: #f7f9fc; }
+.tree-row.active .nm { color: inherit !important; }
+.pdf-tools button { padding: 3px 9px; font-size: 13px; }
+.pdf-tools select { border: 1px solid var(--line); border-radius: 6px; padding: 2px 4px; font-size: 13px; }
+.pdf-sep { width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
+.pdf-col { width: 22px; height: 22px; padding: 0 !important; border-radius: 50% !important; border: 2px solid #fff !important; box-shadow: 0 0 0 1px var(--line); }
+.pdf-col.on { box-shadow: 0 0 0 2px var(--accent); }
+.pdf-cpick { width: 26px; height: 24px; padding: 0 1px; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; }
+.pdf-cpick.on { box-shadow: 0 0 0 2px var(--accent); }
+.pdf-nav { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.pdf-pagein { width: 52px; border: 1px solid var(--line); border-radius: 6px; padding: 2px 4px; font-size: 13px; text-align: center; color: var(--text); }
+.pdf-pages { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 20px 16px 60px; }
+.pdf-page { position: relative; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.18); flex: none; }
+.pdf-page canvas { width: 100%; height: 100%; display: block; }
+.pdf-ov { position: absolute; inset: 0; touch-action: none; }
+#pdfView[data-cur-tool=pen] .pdf-ov, #pdfView[data-cur-tool=marker] .pdf-ov, #pdfView[data-cur-tool=white] .pdf-ov, #pdfView[data-cur-tool=rect] .pdf-ov, #pdfView[data-cur-tool=line] .pdf-ov { cursor: crosshair; }
+#pdfView[data-cur-tool=text] .pdf-ov, #pdfView[data-cur-tool=edit] .pdf-ov { cursor: text; }
+#pdfView[data-cur-tool=erase] .pdf-ov { cursor: not-allowed; }
+.pdf-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pdf-selbox { fill: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.pdf-txt { position: absolute; inset: 0; }
+.pdf-t { position: absolute; white-space: pre; line-height: 1.2; font-family: Helvetica, Arial, sans-serif; min-width: 4px; padding: 0 1px; outline: none; }
+.pdf-t.sel { outline: 1px dashed var(--accent); }
+.pdf-t.editing { outline: 1.5px solid var(--accent); background: rgba(255,255,255,.85); cursor: text; min-width: 20px; }
+#pdfView[data-cur-tool=select] .pdf-t { cursor: move; }
