@@ -2,6 +2,14 @@
 
 /* ---------- Zeichnung ---------- */
 const DRAW_W = 800;
+// Bilder in Zeichnungen (aus Diaplot): einmal laden, danach neu zeichnen
+const drawImgCache = new Map();
+function drawImg(src, redraw) {
+  let e = drawImgCache.get(src);
+  if (!e) { e = { im: new Image(), ok: false, wait: new Set() }; e.im.onload = () => { e.ok = true; e.wait.forEach(f => f()); e.wait.clear(); }; e.im.src = src; drawImgCache.set(src, e); }
+  if (!e.ok) e.wait.add(redraw);
+  return e.ok ? e.im : null;
+}
 const DRAW_TOOLS = [
   ["select", "↖ Auswählen"], ["pen", "✎ Stift"], ["line", "╱ Linie"], ["arrow", "→ Pfeil"],
   ["rect", "▭ Rechteck"], ["ellipse", "◯ Kreis/Ellipse"], ["triangle", "△ Dreieck"],
@@ -113,12 +121,21 @@ function makeDrawBlock(data) {
     s.x1 += dx; s.y1 += dy;
     if (s.x2 !== undefined) { s.x2 += dx; s.y2 += dy; }
   }
-  function textFont(s) { return s.size + "px system-ui, -apple-system, Segoe UI, Roboto, sans-serif"; }
+  function textFont(s) { return (s.i ? "italic " : "") + (s.b ? "bold " : "") + s.size + "px system-ui, -apple-system, Segoe UI, Roboto, sans-serif"; }
 
   function drawShape(s, c) {
-    c.strokeStyle = s.color; c.fillStyle = s.color; c.lineWidth = s.w;
+    c.save();
+    // Zusätze aus Diaplot: Deckkraft, Strichart, eigene Füllfarbe, ohne Rand, runde Ecken, Bilder
+    if (s.op != null && s.op < 1) c.globalAlpha = s.op;
+    c.strokeStyle = s.color; c.fillStyle = s.color; c.lineWidth = s.w || 0.0001;
     c.lineCap = "round"; c.lineJoin = "round";
-    const fillIt = () => { c.save(); c.globalAlpha = 0.25; c.fill(); c.restore(); };
+    if (s.dash === "dash") c.setLineDash([10 * Math.max(1, s.w / 2), 7 * Math.max(1, s.w / 2)]); else if (s.dash === "dot") c.setLineDash([1, 6 * Math.max(1, s.w / 2)]);
+    const fillIt = () => { c.save(); c.fillStyle = s.fc || s.color; c.globalAlpha *= s.fo != null ? s.fo : s.fc ? 1 : 0.25; c.fill(); c.restore(); };
+    const strokeIt = () => { if (s.w !== 0) c.stroke(); };
+    drawShapeInner(s, c, fillIt, strokeIt);
+    c.restore();
+  }
+  function drawShapeInner(s, c, fillIt, strokeIt) {
     switch (s.t) {
       case "pen":
         c.beginPath();
@@ -136,16 +153,18 @@ function makeDrawBlock(data) {
         c.closePath(); c.fill(); break;
       }
       case "rect":
-        c.beginPath(); c.rect(s.x1, s.y1, s.x2 - s.x1, s.y2 - s.y1);
-        if (s.fill) fillIt(); c.stroke(); break;
+        c.beginPath();
+        if (s.r && c.roundRect) { const b = bbox(s); c.roundRect(b.x1, b.y1, b.x2 - b.x1, b.y2 - b.y1, s.r); } else c.rect(s.x1, s.y1, s.x2 - s.x1, s.y2 - s.y1);
+        if (s.fill) fillIt(); strokeIt(); break;
       case "ellipse":
         c.beginPath();
         c.ellipse((s.x1 + s.x2) / 2, (s.y1 + s.y2) / 2, Math.abs(s.x2 - s.x1) / 2, Math.abs(s.y2 - s.y1) / 2, 0, 0, Math.PI * 2);
-        if (s.fill) fillIt(); c.stroke(); break;
+        if (s.fill) fillIt(); strokeIt(); break;
       case "triangle":
         c.beginPath(); c.moveTo((s.x1 + s.x2) / 2, s.y1); c.lineTo(s.x2, s.y2); c.lineTo(s.x1, s.y2); c.closePath();
-        if (s.fill) fillIt(); c.stroke(); break;
-      case "axes": drawAxes(s, c); break;
+        if (s.fill) fillIt(); strokeIt(); break;
+      case "axes": c.setLineDash([]); drawAxes(s, c); break;
+      case "img": { const b = bbox(s), im = drawImg(s.src, () => draw()); if (im) c.drawImage(im, b.x1, b.y1, b.x2 - b.x1, b.y2 - b.y1); break; }
       case "text":
         c.font = textFont(s); c.textBaseline = "top";
         s.text.split("\n").forEach((l, i) => c.fillText(l, s.x1, s.y1 + i * s.size * 1.25));
