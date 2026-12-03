@@ -146,11 +146,9 @@ const Search = (() => {
 })();
 function setSideOpen(open) {
   document.body.classList.toggle("side-closed", !open);
-  document.getElementById("btnSide").classList.toggle("on", open);
   lsSet("mitschriften-side-closed", open ? "" : "1");
   window.dispatchEvent(new Event("resize"));
 }
-document.getElementById("btnSide").onclick = () => setSideOpen(document.body.classList.contains("side-closed"));
 document.getElementById("sideClose").onclick = () => setSideOpen(false);
 document.getElementById("sideOpen").onclick = () => setSideOpen(true);
 if (lsGet("mitschriften-side-closed")) setSideOpen(false);
@@ -189,6 +187,18 @@ function showCtxMenu(x, y, items) {
   m.style.top = Math.max(4, Math.min(y, innerHeight - r.height - 6)) + "px";
   const f = m.querySelector("button"); if (f) f.focus();
 }
+// „Neu“-Einträge für einen Ordner (Rechtsklick im Explorer)
+function newItems(dir) {
+  return [{ icon: "📝", label: "Neue Mitschrift", fn: () => newNoteIn(dir) },
+    ...(feat("Learn") ? [{ icon: "🃏", label: "Neue Lern-App", fn: () => Learn.newIn(dir) }] : []),
+    { icon: "📁", label: "Neuer Ordner", fn: () => newFolderIn(dir) }];
+}
+// Rechtsklick auf den obersten Ordner oder auf eine freie Stelle: nur „Neu“
+function newMenu(e, dir) {
+  if (!Drive.kind) return;
+  e.preventDefault(); e.stopPropagation();
+  showCtxMenu(e.clientX, e.clientY, newItems(dir));
+}
 function entryMenu(e, path, isDir, open) {
   e.preventDefault(); e.stopPropagation();
   const name = baseOf(path), low = name.toLowerCase();
@@ -198,7 +208,7 @@ function entryMenu(e, path, isDir, open) {
     if (feat("PdfEdit")) items.push({ icon: "✎", label: "Im PDF-Editor bearbeiten", fn: () => PdfEdit.open(path) });
     if (feat("Kalender")) items.push({ icon: "📅", label: "Als Stundenplan in den Kalender", fn: () => Kalender.importPaths([path]) });
   }
-  if (isDir) items.push({ icon: "📝", label: "Neue Mitschrift hier", fn: () => newNoteIn(path) });
+  if (isDir) items.push("-", ...newItems(path));
   if (!isDir && low.endsWith(EXT)) items.push({ icon: "⤓", label: "Als PDF exportieren", fn: () => exportPdf(path) });
   if (!isDir && (low.endsWith(EXT) || low.endsWith(APP_EXT))) items.push({ icon: "⚙", label: "Dateieinstellungen", fn: () => FileSettings.open(path) });
   items.push("-", { icon: "✎", label: "Umbenennen", fn: () => renameEntry(path, isDir) }, { icon: "🗑", label: "Löschen", danger: true, fn: () => deleteEntry(path, isDir) });
@@ -241,7 +251,7 @@ function renderTree() {
     }
     if (opts.twisty) tw.onclick = e => { e.stopPropagation(); toggle(path); };
     r.onclick = opts.onclick;
-    if (path.length) r.addEventListener("contextmenu", e => entryMenu(e, path, !!opts.isDir, opts.onclick));
+    r.addEventListener("contextmenu", e => path.length ? entryMenu(e, path, !!opts.isDir, opts.onclick) : newMenu(e, []));
     setDnD(r, path, opts.isDir);
     box.appendChild(r);
   };
@@ -464,3 +474,7 @@ async function openOther(path) {
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   } catch (e) { alert("Datei konnte nicht geöffnet werden: " + e.message); }
 }
+
+// Rechtsklick auf eine freie Stelle im Explorer oder in der Ordneransicht: Neue Mitschrift, Lern-App oder Ordner
+document.getElementById("sidebar").addEventListener("contextmenu", e => { if (!e.target.closest("input, textarea, #searchRes")) newMenu(e, []); });
+document.getElementById("folderView").addEventListener("contextmenu", e => { if (!e.target.closest("input, textarea, [contenteditable=true]")) newMenu(e, viewDir); });
