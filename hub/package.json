@@ -1,7 +1,7 @@
 {
   "name": "hub-launcher",
   "productName": "HUB",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "HUB – installiert, aktualisiert und startet Apps wie Skriva",
   "main": "main.js",
   "author": "HUB",
@@ -55,5 +55,6 @@
       "requestExecutionLevel": "user",
       "unpackDirName": "HUB"
     }
-  }
+  },
+  "hubRepo": "GalaxySomer/Mitschriften_App"
 }

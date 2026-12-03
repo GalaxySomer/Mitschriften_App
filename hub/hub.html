@@ -286,6 +286,7 @@ const deDate = iso => { try { return new Date(iso).toLocaleDateString("de-DE", {
 const icon = a => "assets/" + a.id + ".svg";
 
 let HUBV = "", APPS = [];                 // Apps mit lokalem Stand
+let SELF = null, selfChecking = false;   // HUB-Update (GitHub-Release)
 const R = {}, checking = {}, sel = {}, S = {};   // S: App-Einstellungen    // GitHub-Stand, Prüfung läuft, Feature-Auswahl je App
 let view = "apps", cur = null, tab = "features";
 
@@ -328,8 +329,8 @@ function rowHtml(a) {
 }
 function render() {
   $("hubVer").textContent = "HUB " + HUBV;
-  const ups = APPS.filter(hasUpdate);
-  $("updBadge").hidden = !ups.length; $("updBadge").textContent = ups.length;
+  const ups = APPS.filter(hasUpdate), nUp = ups.length + (selfUp() ? 1 : 0);
+  $("updBadge").hidden = !nUp; $("updBadge").textContent = nUp;
   document.querySelectorAll(".nav").forEach(b => b.classList.toggle("on", b.dataset.view === view));
   ["apps", "updates", "about", "app"].forEach(v => $("v-" + v).hidden = v !== view);
   // Seitenleiste: installierte Apps
@@ -345,8 +346,7 @@ function renderApps() {
   const f = APPS[0];
   const b = [];
   APPS.forEach(a => { const r = R[a.id]; if (r && !r.ok && !checking[a.id]) b.push('<div class="banner ' + (a.installed ? "warn" : "err") + '"><span class="txt"><b>' + esc(a.name) + ": GitHub ist nicht erreichbar.</b> " + esc(r.error) + (a.installed ? " Starten geht trotzdem." : "") + '</span><button class="btn" data-act="check" data-id="' + a.id + '">Nochmal versuchen</button></div>'); });
-  const hubUp = APPS.map(a => R[a.id]).find(r => r && r.ok && r.hubUpdate);
-  if (hubUp) b.push('<div class="banner warn"><span class="txt">Es gibt einen neuen HUB (' + esc(hubUp.hubUpdate.latest) + ').</span><button class="btn" data-act="repo" data-id="' + APPS[0].id + '">Auf GitHub ansehen</button></div>');
+  if (selfUp()) b.unshift('<div class="banner update"><span class="txt"><b>HUB ' + esc(SELF.latest) + ' ist da.</b> Du hast ' + esc(SELF.current) + '. Das Update dauert nur einen Moment, danach startet der HUB neu.</span><button class="btn ghost" data-act="selfnotes">Was ist neu?</button><button class="btn primary" data-act="selfupdate">HUB aktualisieren</button></div>');
   $("banners").innerHTML = b.join("");
   $("hero").innerHTML = f ? '<div class="hero"><img src="' + icon(f) + '" alt=""><div class="txt"><div class="kicker">' + esc(f.category || "App") + "</div><h3>" + esc(f.name) + "</h3><p>" + esc(f.tagline) + "</p></div>" +
     '<div class="acts">' + (f.installed ? '<button class="btn primary big" data-act="open" data-id="' + f.id + '">▶ Öffnen</button>' : '<button class="btn primary big" data-act="install" data-id="' + f.id + '">Installieren</button>') +
@@ -354,19 +354,27 @@ function renderApps() {
   $("secInst").hidden = !inst.length; $("listInst").innerHTML = inst.map(rowHtml).join("");
   $("secAvail").hidden = !avail.length; $("listAvail").innerHTML = avail.map(rowHtml).join("");
 }
+const selfUp = () => !!(SELF && SELF.ok && SELF.available);
+function selfRow() {
+  return '<div class="row"><img src="assets/hub.svg" alt=""><div class="info"><div class="nm">HUB <span class="chip upd">' + esc(SELF.current) + " → " + esc(SELF.latest) + "</span></div>" +
+    '<div class="sub">Der HUB selbst' + (SELF.size ? " · " + mb(SELF.size) : "") + " · startet danach neu</div></div>" +
+    '<div class="acts"><button class="btn ghost" data-act="selfnotes">Was ist neu?</button><button class="btn primary" data-act="selfupdate">Aktualisieren</button></div></div>';
+}
 function renderUpdates() {
-  const ups = APPS.filter(hasUpdate);
+  const ups = APPS.filter(hasUpdate), n = ups.length + (selfUp() ? 1 : 0);
   $("btnUpdAll").hidden = ups.length < 2;
-  $("updSub").textContent = ups.length ? ups.length + (ups.length === 1 ? " Update verfügbar." : " Updates verfügbar.") : "Neue Versionen deiner installierten Apps.";
-  $("listUpd").innerHTML = ups.length ? ups.map(a => {
+  $("updSub").textContent = n ? n + (n === 1 ? " Update verfügbar." : " Updates verfügbar.") : "Neue Versionen des HUB und deiner installierten Apps.";
+  $("listUpd").innerHTML = n ? (selfUp() ? selfRow() : "") + ups.map(a => {
     const u = R[a.id].update;
     return '<div class="row"><img src="' + icon(a) + '" alt=""><div class="info"><div class="nm">' + esc(a.name) + ' <span class="chip upd">' + esc(a.installed.version) + " → " + esc(u.version) + "</span></div>" +
       '<div class="sub">' + (u.changed.length ? "Geändert: " + esc(u.changed.map(f => f.name).join(", ")) : "Kleinere Änderungen") + (u.newFeatures.length ? " · Neu: " + esc(u.newFeatures.map(f => f.name).join(", ")) : "") + "</div></div>" +
       '<div class="acts"><button class="btn primary" data-act="update" data-id="' + a.id + '">Aktualisieren</button></div></div>';
-  }).join("") : '<div class="empty"><div class="big">✓</div><b>Alles ist aktuell.</b><div>' + (Object.values(checking).some(Boolean) ? '<span class="spin"></span> Wird geprüft …' : '<button class="link" data-act="checkall">Jetzt prüfen</button>') + "</div></div>";
+  }).join("") : '<div class="empty"><div class="big">✓</div><b>Alles ist aktuell.</b><div>' + (Object.values(checking).some(Boolean) || selfChecking ? '<span class="spin"></span> Wird geprüft …' : '<button class="link" data-act="checkall">Jetzt prüfen</button>') + "</div></div>";
 }
 function renderAbout() {
-  $("aboutKv").innerHTML = [["HUB-Version", esc(HUBV)], ["Apps", esc(APPS.map(a => a.name).join(", "))],
+  const sv = selfChecking ? '<span class="spin"></span> wird geprüft …' : !SELF ? "" : !SELF.ok ? '<span style="color:var(--warn)">Prüfen ging nicht: ' + esc(SELF.error) + "</span>" :
+    selfUp() ? '<span class="chip upd">' + esc(SELF.latest) + ' verfügbar</span> <button class="link" data-act="selfupdate">Jetzt aktualisieren</button>' : '<span class="chip inst">Aktuell</span>';
+  $("aboutKv").innerHTML = [["HUB-Version", esc(HUBV) + " " + sv + (selfChecking ? "" : ' · <button class="link" data-act="selfcheck">Nach HUB-Updates suchen</button>')], ["Apps", esc(APPS.map(a => a.name).join(", "))],
     ["Quelle", APPS.map(a => '<button class="link" data-act="repo" data-id="' + a.id + '">github.com/' + esc(a.repo) + "</button>").join("<br>")],
     ["Deine Daten", "Mitschriften, Ordner und Einstellungen bleiben bei Updates und beim Entfernen von Features immer erhalten."]].map(([k, v]) => "<div>" + k + "</div><div>" + v + "</div>").join("");
 }
@@ -437,6 +445,9 @@ async function act(k, id, el) {
   const a = A(id);
   if (k !== "more") closeMenu();
   if (k === "more") return $("menu").hidden ? openMenu(el, id) : closeMenu();
+  if (k === "selfcheck") return selfCheck();
+  if (k === "selfnotes") return SELF && SELF.page && hub.openUrl(SELF.page);
+  if (k === "selfupdate") return selfInstall();
   if (k === "detail" || k === "install") { if (!sel[id] || !sel[id].size) sel[id] = closeDeps(a, new Set(a.installed ? a.installed.features : catalog(a).map(f => f.id))); return go("app", id); }
   if (k === "open") {
     el && (el.disabled = true);
@@ -575,7 +586,18 @@ async function check(id) {
   if (!a.installed && R[id].ok && !(sel[id] && sel[id].size)) sel[id] = closeDeps(a, new Set(R[id].manifest.features.map(f => f.id)));
   render();
 }
-const checkAll = () => Promise.all(APPS.map(a => check(a.id)));
+async function selfCheck() { selfChecking = true; render(); SELF = await hub.selfCheck(); selfChecking = false; render(); }
+async function selfInstall() {
+  if (!selfUp()) return;
+  if (!SELF.canInstall) { hub.openUrl(SELF.page); return; }
+  $("ovIcon").src = "assets/hub.svg"; $("ovTitle").textContent = "HUB " + SELF.latest + " wird geladen …"; $("ovSub").textContent = "Aus github.com/" + APPS[0].repo + " (Releases)"; $("ovBar").style.width = "0"; $("ovFile").textContent = "";
+  $("overlay").hidden = false;
+  const r = await hub.selfInstall();
+  if (r.ok) { $("ovTitle").textContent = "HUB wird neu gestartet …"; $("ovFile").textContent = ""; return; }
+  $("overlay").hidden = true;
+  alert("Das HUB-Update hat nicht geklappt:\n\n" + r.error);
+}
+const checkAll = () => Promise.all([selfCheck(), ...APPS.map(a => check(a.id))]);
 
 (async () => {
   const r = await hub.apps();

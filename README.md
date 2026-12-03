@@ -83,4 +83,12 @@ npm install
 npx electron-builder --win portable --x64
 ```
 
-Ergebnis: `hub/dist/HUB.exe`. `build-seticon.cjs` setzt danach Symbol und Versionsinfo (siehe Kommentar in der Datei).
+Ergebnis: `hub/dist/HUB.exe`.
+
+### Neue HUB-Version veröffentlichen
+
+1. In `hub/package.json` die `version` erhöhen (z. B. 2.3.0) und `node tools/build.js` laufen lassen (trägt die Version als `hub.latest` ins Manifest ein, damit auch ältere HUBs einen Hinweis zeigen).
+2. HUB.exe bauen (siehe oben).
+3. Auf GitHub ein Release mit dem Tag `hub-v2.3.0` anlegen und `HUB.exe` als Datei anhängen.
+
+Installierte HUBs finden das Release beim nächsten Start und bieten **HUB aktualisieren** an. `build-seticon.cjs` setzt danach Symbol und Versionsinfo (siehe Kommentar in der Datei).

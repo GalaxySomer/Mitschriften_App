@@ -13,5 +13,7 @@ contextBridge.exposeInMainWorld("hub", {
   settings: id => ipcRenderer.invoke("hub:settings", id),
   setDesign: (id, design) => ipcRenderer.invoke("hub:setDesign", id, design),
   setPassword: (id, oldPw, newPw) => ipcRenderer.invoke("hub:setPassword", id, oldPw, newPw),
+  selfCheck: () => ipcRenderer.invoke("hub:selfCheck"),
+  selfInstall: () => ipcRenderer.invoke("hub:selfInstall"),
   onProgress: fn => ipcRenderer.on("hub:progress", (e, p) => fn(p))
 });

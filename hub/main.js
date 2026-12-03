@@ -7,6 +7,7 @@ const { pathToFileURL } = require("url");
 const { spawn, execFile } = require("child_process");
 const { Installer, cmpVer } = require("./lib/installer");
 const { withDeps, dependents } = require("./lib/assemble");
+const selfUpdate = require("./lib/selfupdate");
 
 const HUB_VERSION = require("./package.json").version;
 const APPS = require("./apps.json");          // Apps, die der HUB kennt
@@ -40,6 +41,22 @@ async function httpGet(url, opts = {}) {
   const r = await net.fetch(url, { headers: Object.assign({ "User-Agent": "HUB-Launcher" }, opts.headers || {}), cache: "no-store" });
   const buffer = Buffer.from(await r.arrayBuffer());
   return { ok: r.ok, status: r.status, buffer, get text() { return buffer.toString("utf8"); } };
+}
+// Download mit Fortschritt (für die neue HUB.exe)
+async function httpStream(url, onChunk) {
+  const r = await net.fetch(url, { headers: { "User-Agent": "HUB-Launcher" }, cache: "no-store" });
+  if (!r.ok) throw new Error("Download fehlgeschlagen (HTTP " + r.status + ").");
+  const total = Number(r.headers.get("content-length")) || 0, parts = [];
+  let done = 0, last = 0;
+  const rd = r.body.getReader();
+  for (;;) {
+    const { done: end, value } = await rd.read();
+    if (end) break;
+    parts.push(Buffer.from(value)); done += value.length;
+    if (Date.now() - last > 100) { last = Date.now(); onChunk(done, total); }
+  }
+  onChunk(done, total);
+  return Buffer.concat(parts);
 }
 const inst = id => { const a = appById(id); return new Installer({ dir: installDir(id), repo: a.repo, branch: a.branch, fetch: httpGet, source: process.env.MITSCHRIFTEN_HUB_SOURCE || "" }); };
 
@@ -122,6 +139,40 @@ ipcMain.handle("hub:launch", (e, id, password) => {
     if (!v.ok) return Object.assign({ ok: false, locked: true }, v);
   }
   launch(a, st);
+  return { ok: true };
+});
+
+/* ---------- Selbst-Update des HUB ---------- */
+// Pfad der gestarteten HUB.exe (bei der portablen exe steht er in PORTABLE_EXECUTABLE_FILE)
+const hubExe = () => process.env.MITSCHRIFTEN_HUB_EXE || process.env.PORTABLE_EXECUTABLE_FILE || (app.isPackaged ? process.execPath : null);
+const HUB_REPO = require("./package.json").hubRepo;
+let selfInfo = null;
+ipcMain.handle("hub:selfCheck", async () => {
+  try {
+    selfInfo = await selfUpdate.check({ repo: HUB_REPO, current: HUB_VERSION, fetch: httpGet, api: process.env.MITSCHRIFTEN_HUB_RELEASES });
+    return Object.assign({ ok: true, canInstall: !!hubExe() }, selfInfo, { asset: undefined, size: selfInfo.asset && selfInfo.asset.size });
+  } catch (err) { return { ok: false, current: HUB_VERSION, error: String(err && err.message || err) }; }
+});
+ipcMain.handle("hub:selfInstall", async () => {
+  if (busy) return { ok: false, error: "Es läuft gerade eine Installation." };
+  if (!selfInfo || !selfInfo.available) return { ok: false, error: "Kein HUB-Update gefunden." };
+  const exe = hubExe();
+  if (!exe) { shell.openExternal(selfInfo.page); return { ok: false, error: "Diese HUB-Version kann sich nicht selbst austauschen. Die Release-Seite wurde geöffnet." }; }
+  busy = true;
+  try {
+    await selfUpdate.download({ asset: selfInfo.asset, exe, stream: httpStream, onProgress: p => send("hub:progress", p) });
+    send("hub:progress", { phase: "finish" });
+    selfUpdate.swap(exe);
+  } catch (err) {
+    busy = false;
+    const msg = String(err && err.message || err);
+    if (/EPERM|EACCES|EBUSY/.test(msg)) { shell.openExternal(selfInfo.page); return { ok: false, error: "Der HUB darf seine Datei hier nicht ersetzen (" + path.dirname(exe) + "). Bitte die neue HUB.exe von der Release-Seite laden, sie ist geöffnet." }; }
+    return { ok: false, error: msg };
+  }
+  // neu starten: kurz warten, damit die alte portable exe ihren Entpack-Ordner aufräumen kann
+  if (process.platform === "win32") spawn("cmd.exe", ["/d", "/c", "ping -n 3 127.0.0.1 >nul & start \"\" \"" + exe + "\""], { detached: true, stdio: "ignore", windowsHide: true }).on("error", () => {}).unref();
+  else spawn(exe, [], { detached: true, stdio: "ignore" }).on("error", () => {}).unref();
+  setTimeout(() => app.exit(0), 300);
   return { ok: true };
 });
 
@@ -323,6 +374,8 @@ app.whenReady().then(() => {
   session.defaultSession.setPermissionRequestHandler((wc, perm, cb) => cb(true));
   session.defaultSession.setPermissionCheckHandler(() => true);
   migrate();
+  selfUpdate.cleanup(hubExe());
+  setTimeout(() => selfUpdate.cleanup(hubExe()), 8000);   // falls die alte exe beim ersten Versuch noch lief
   createHub();
 });
 app.on("window-all-closed", () => app.quit());
