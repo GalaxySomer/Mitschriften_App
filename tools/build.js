@@ -50,13 +50,15 @@ const features = meta.features.map(f => {
   return Object.assign({}, f, { deps: f.deps || [], required: !!f.required, version: !old ? "1.0.0" : changed ? bump(old.version) : old.version,
     size: own.reduce((a, x) => a + x.size, 0), hash });
 });
+// neueste HUB-Version (aus hub/package.json): ältere HUBs zeigen damit einen Hinweis, neuere holen sich das Release selbst
+const HUB_VER = require("../hub/package.json").version;
+const HUB_INFO = { latest: HUB_VER, release: "https://github.com/GalaxySomer/Mitschriften_App/releases/tag/hub-v" + HUB_VER };
 const version = arg("--version") || (!oldMan ? "2.0.0" : anyChanged ? bump(oldMan.version) : oldMan.version);
 const manifest = {
   schema: 1, app: meta.app, version, date: anyChanged || !oldMan ? new Date().toISOString().slice(0, 10) : oldMan.date,
-  repo: "GalaxySomer/Mitschriften_App", branch: "main", hub: { latest: (oldMan && oldMan.hub && oldMan.hub.latest) || "1.0.0" },
+  repo: "GalaxySomer/Mitschriften_App", branch: "main", hub: HUB_INFO,
   features, files
 };
-if (oldMan && oldMan.hub) manifest.hub = oldMan.hub;
 fs.writeFileSync(path.join(APP, "manifest.json"), JSON.stringify(manifest, null, 1) + "\n");
 
 const want = arg("--features") ? withDeps(manifest, arg("--features").split(",")) : manifest.features.map(f => f.id);
