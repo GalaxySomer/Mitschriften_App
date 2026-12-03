@@ -1,12 +1,15 @@
 "use strict";
 
-/* ================= Diaplot: Grafiken in der Grafik-App bearbeiten und hineinziehen =================
-   Nur in der Desktop-Version über den HUB. Diagramme, Koordinatensysteme, Grafiken, Zeichnungen und
-   Bilder bekommen den Knopf „◆ Diaplot“; Änderungen aus Diaplot kommen in denselben Block zurück.
-   Aus Diaplot gezogene Grafiken landen als bearbeitbarer Block an der Stelle, wo man sie loslässt. */
+/* ================= Diaplot: Grafiken entstehen und werden bearbeitet in der Grafik-App =================
+   Nur über den HUB und nur, wenn Diaplot installiert ist. Diagramme, Koordinatensysteme, Funktionsgrafiken
+   und Zeichnungen zeigt Skriva nur an; bearbeitet werden sie in Diaplot (Knopf oder Doppelklick).
+   Bilder lassen sich in Diaplot beschriften. Änderungen aus Diaplot kommen in denselben Block zurück.
+   Aus Diaplot gezogene Grafiken landen als Block an der Stelle, wo man sie loslässt. */
 const Diaplot = (() => {
   const L = window.hubLink && typeof window.hubLink.edit === "function" ? window.hubLink : null;
   const TYPES = new Set(["chart", "plot", "graph", "draw", "image"]);
+  const VIEW = new Set(["chart", "plot", "graph", "draw"]);   // nur Anzeige in Skriva
+  const installed = () => !!L && (typeof L.installed !== "function" || L.installed("diaplot"));
   const TYPE = "application/x-skriva-block";
   const jobs = new Map();   // Auftrag → { el, path, index }
 
@@ -17,10 +20,15 @@ const Diaplot = (() => {
     if (!ctrl || ctrl.querySelector("[data-a=diaplot]")) return;
     const b = document.createElement("button");
     b.dataset.a = "diaplot"; b.className = "dp-btn";
-    b.textContent = "◆ Diaplot";
-    b.title = "In Diaplot bearbeiten: Farben, Daten, Beschriftungen und Formen im Detail ändern";
+    b.textContent = data.type === "image" ? "◆ In Diaplot beschriften" : "◆ In Diaplot bearbeiten";
+    b.title = "Öffnet den Block in Diaplot. Änderungen erscheinen sofort hier in der Mitschrift.";
     b.onclick = () => edit(el);
     ctrl.insertBefore(b, ctrl.querySelector("button"));
+    if (VIEW.has(data.type)) {
+      el.classList.add("dp-view");
+      el.title = "Doppelklick: in Diaplot bearbeiten";
+      el.addEventListener("dblclick", e => { if (!e.target.closest(".block-ctrl, .margin-note")) edit(el); });
+    }
   }
   const noteName = () => current ? (current.titel || (current.path ? baseOf(current.path).replace(/\.[^.]+$/, "") : "") || "Mitschrift") : "";
   function blockName(d) {
@@ -36,9 +44,10 @@ const Diaplot = (() => {
     // Diagramm aus einer Tabelle: aktuelle Werte mitschicken
     if (data.type === "chart" && el._rows) { const r = el._rows(); if (r) data.chart.rows = r.map(x => x.map(v => v == null ? "" : String(v))); }
     const r = await L.edit("diaplot", { block: data, name: blockName(data), note: noteName() });
-    if (!r || !r.ok) { if (r && r.error) alert(r.error); return; }
+    if (!r || !r.ok) { if (r && r.error) alert(r.error); return r; }
     jobs.set(r.job, { el, path: current && current.path, index: [...el.parentNode.children].indexOf(el) });
     el.classList.add("dp-linked");
+    return r;
   }
   // Ergebnis aus Diaplot: Block ersetzen (Randnotiz bleibt)
   function clean(b) { const o = JSON.parse(JSON.stringify(b)); delete o.from; delete o.name; delete o.margin; return o; }
@@ -111,11 +120,37 @@ const Diaplot = (() => {
   }, true);
   document.addEventListener("dragend", hideMark, true);
 
-  // „+“-Menü: neues Diagramm direkt in Diaplot gestalten
-  const add = document.getElementById("addDiaplot");
-  if (add) {
-    add.hidden = !L;
-    add.onclick = () => { const el = addBlock({ type: "chart" }); if (el) edit(el); };
+  /* ---------- „+“-Menü: neue Grafik anlegen und gleich in Diaplot öffnen ---------- */
+  async function create(data) {
+    const el = addBlock(data);
+    if (!el) return;
+    const r = await edit(el);
+    if (r && r.notInstalled && el.isConnected && !el.classList.contains("dp-linked")) { el.remove(); scheduleSave(); }
   }
-  return { available: !!L, decorate, edit };
+  const NEW = {
+    dpChart: () => {
+      // Gibt es schon eine Tabelle mit Zahlen? Dann diese als Datenquelle nehmen
+      const t = [...blocksEl.querySelectorAll(":scope > .table-block")].pop();
+      return create(t ? { type: "chart", chart: { src: "table:" + t.dataset.tid } } : { type: "chart" });
+    },
+    dpPlot: () => create({ type: "plot" }),
+    dpGraph: () => create({ type: "graph" }),
+    dpDraw: () => create({ type: "draw", shapes: [], h: 400 }),
+    dpImage: () => {
+      const f = document.createElement("input");
+      f.type = "file"; f.accept = "image/*";
+      f.onchange = () => { const file = f.files[0]; if (file) readImage(file).then(src => create({ type: "image", src, width: 75, caption: "" })).catch(e => alert(e.message)); };
+      f.click();
+    }
+  };
+  for (const [id, fn] of Object.entries(NEW)) {
+    const b = document.getElementById(id);
+    if (!b) continue;
+    if (!L) { b.remove(); continue; }   // nur über den HUB
+    b.onclick = () => {
+      if (!installed()) { L.edit("diaplot", { block: { type: "chart" } }).then(r => alert((r && r.error) || "Dafür muss Diaplot installiert sein. Du kannst es im HUB installieren.")); return; }
+      fn();
+    };
+  }
+  return { available: !!L, installed, decorate, edit };
 })();

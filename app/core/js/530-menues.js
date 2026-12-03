@@ -64,14 +64,6 @@ document.getElementById("addToc").onclick = () => {
   scheduleSave();
 };
 document.getElementById("addTable").onclick = () => addBlock({ type: "table" });
-document.getElementById("addGraph").onclick = () => { const el = addBlock({ type: "graph" }); if (el && el._open) el._open(); };
-document.getElementById("addPlot").onclick = () => { const el = addBlock({ type: "plot" }); if (el && el._focus) el._focus(); };
-document.getElementById("addChart").onclick = () => {
-  // Gibt es schon eine Tabelle mit Zahlen? Dann diese als Datenquelle vorschlagen
-  const t = [...blocksEl.querySelectorAll(":scope > .table-block")].pop();
-  const el = addBlock(t ? { type: "chart", chart: { src: "table:" + t.dataset.tid } } : { type: "chart" });
-  if (el && el._focus) el._focus();
-};
 document.getElementById("addImage").onclick = () => addBlock({ type: "image" });
 /* + Menü zum Einfügen mit Suche (für Mitschriften und Karteikarten) */
 const AddMenu = (() => {
@@ -137,4 +129,3 @@ document.getElementById("page").addEventListener("drop", e => {
   e.preventDefault();
   readImage(f).then(src => { const el = addBlock({ type: "image", src, width: 75, caption: "" }); el.scrollIntoView({ block: "center" }); });
 });
-document.getElementById("addDraw").onclick = () => addBlock({ type: "draw", shapes: [], h: 400 });

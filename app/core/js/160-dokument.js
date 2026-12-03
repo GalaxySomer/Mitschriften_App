@@ -59,14 +59,14 @@ function collect() {
 }
 
 // Blöcke aus Features: fehlt das Feature, bleibt der Inhalt als Platzhalter erhalten
-const FEATURE_BLOCKS = { draw: ["zeichnen", "makeDrawBlock"], plot: ["diagramme", "makePlotBlock"], chart: ["diagramme", "makeChartBlock"], graph: ["diagramme", "makeGraphBlock"],
+const FEATURE_BLOCKS = { draw: ["diagramme", "makeDrawBlock"], plot: ["diagramme", "makePlotBlock"], chart: ["diagramme", "makeChartBlock"], graph: ["diagramme", "makeGraphBlock"],
   logic: ["logik", "makeLogicBlock"], code: ["python", "makeCodeBlock"], file: ["python", "makeFileBlock"], asm: ["avr", "makeAsmBlock"] };
 function makeBlock(data) {
   const fb = FEATURE_BLOCKS[data.type];
   const make = fb ? (feat(fb[1]) ? (0, eval)(fb[1]) : makeMissingBlock) :
     { math: makeMathBlock, table: makeTableBlock, image: makeImageBlock, define: makeDefineBlock, toc: makeTocBlock, pagebreak: makePageBreakBlock }[data.type] || makeTextBlock;
   const el = attachMargin(make(data), data.margin);
-  if (typeof Diaplot !== "undefined") Diaplot.decorate(el, data);   // „◆ Diaplot“ (nur in der Desktop-Version)
+  if (typeof Diaplot !== "undefined") Diaplot.decorate(el, data);   // „◆ In Diaplot bearbeiten“ (nur über den HUB)
   return el;
 }
 function makeMissingBlock(data) {
