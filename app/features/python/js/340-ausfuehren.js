@@ -4,7 +4,7 @@
 const PyRun = (() => {
   const BASE = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
   const SRC = `
-let py = null;
+let py = null, venvKey = null;
 const enc = new TextDecoder();
 const WRAP = [
   "import sys, traceback, linecache",
@@ -29,7 +29,7 @@ const WRAP = [
   "        print(''.join(traceback.format_exception_only(type(e), e)).rstrip(), file=sys.stderr)",
 ].join("\\n");
 self.onmessage = async (e) => {
-  const { id, code, stdin, base, pkgs, installOnly, files } = e.data;
+  const { id, code, stdin, base, pkgs, installOnly, files, venv } = e.data;
   const post = (kind, text) => self.postMessage({ id, kind, text });
   // Datei-Blöcke der Mitschrift als eigener, leerer Ordner: nur darauf hat open() Zugriff
   const DOC = "/mitschrift";
@@ -65,6 +65,19 @@ self.onmessage = async (e) => {
       if (mp) mp.destroy();
     }
     if (installOnly) { post("done", ""); return; }
+    // reine Python-Pakete aus der Umgebung (.venv) im Mitschriften-Ordner, die Codia installiert hat
+    if (venv && venv.key !== venvKey) {
+      const V = "/home/pyodide/codia-venv";
+      try { py.FS.mkdir(V); } catch (err) {}
+      rmTree(V);
+      for (const [name, data] of Object.entries(venv.files || {})) {
+        const parts = name.split("/"); let d = V;
+        parts.slice(0, -1).forEach(x => { d += "/" + x; try { py.FS.mkdir(d); } catch (err) {} });
+        py.FS.writeFile(V + "/" + name, data);
+      }
+      py.runPython("import sys, importlib\\nif '" + V + "' not in sys.path: sys.path.append('" + V + "')\\nimportlib.invalidate_caches()");
+      venvKey = venv.key;
+    }
     if (files) {
       try { py.FS.mkdir(DOC); } catch (err) {}
       rmTree(DOC);
@@ -106,11 +119,32 @@ self.onmessage = async (e) => {
     if (active) stop();
     const id = ++seq;
     active = { id, on: m => { on(m); if (m.kind === "done") active = null; } };
-    ensure().postMessage({ id, code, stdin, base: BASE, pkgs: opts.pkgs || [], installOnly: !!opts.installOnly, files: opts.files || null });
+    ensure().postMessage({ id, code, stdin, base: BASE, pkgs: opts.pkgs || [], installOnly: !!opts.installOnly, files: opts.files || null, venv: opts.venv || null });
   }
   function stop() {
     if (worker) { worker.terminate(); worker = null; }
     if (active) { const a = active; active = null; a.on({ kind: "err", text: "\nAbgebrochen.\n" }); a.on({ kind: "done", text: "" }); }
   }
   return { run, stop, get busy() { return !!active; } };
+})();
+
+/* ================= Pakete aus der Python-Umgebung von Codia =================
+   Codia installiert Bibliotheken in die Umgebung .venv im Mitschriften-Ordner (über den HUB ab 2.5.0).
+   Reine Python-Pakete kommen von dort direkt in die Python-Blöcke; Pakete mit kompilierten Teilen (numpy, pandas …)
+   lädt Pyodide in seiner eigenen Fassung. */
+const PyLocal = (() => {
+  const H = window.hubPy && typeof window.hubPy.pureFiles === "function" ? window.hubPy : null;
+  let cache = null;
+  async function venv() {
+    if (!H) return null;
+    try {
+      const st = await H.status();
+      if (!st || !st.env) return null;
+      const list = await H.packages();
+      const key = st.env.path + "|" + list.map(p => p.name + "@" + p.version).join(",");
+      if (!cache || cache.key !== key) { const r = await H.pureFiles([]); cache = { key, files: r.files, used: r.used, all: list }; }
+      return cache;
+    } catch (e) { return null; }
+  }
+  return { venv, available: !!H };
 })();

@@ -49,3 +49,7 @@
 .code-out pre { margin: 0; padding: 8px 12px; background: #1c2128; color: #e6edf3; font-family: ui-monospace, Consolas, monospace; font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; max-height: 360px; overflow-y: auto; }
 .code-out .o-err, .code-out .o-cut { color: #ff7b72; }
 .code-out .o-in { color: #7ee787; }
+.code-codia { padding: 2px 10px !important; font-size: 12px; margin-left: 0 !important; font-weight: 600; color: #fff !important; border: 0 !important;
+  background: linear-gradient(135deg, #f26b3a, #d9367d) !important; border-radius: 6px; }
+.code-codia:hover { filter: brightness(1.08); }
+.code-block.codia-linked { box-shadow: inset 3px 0 0 #f26b3a; }
