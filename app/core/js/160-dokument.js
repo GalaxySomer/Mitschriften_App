@@ -402,6 +402,7 @@ function mathTidy(tex) {
 }
 function mathLabel(tpl) {
   const span = document.createElement("span");
+  if (tpl.startsWith("\\text")) { span.textContent = "Text"; return span; }
   const tex = tpl.replace(/#@|#\?/g, "\\square");
   if (window.katex) { try { katex.render(tex, span, { throwOnError: true }); return span; } catch (e) {} }
   span.textContent = tex.replace(/\\/g, "");

@@ -20,9 +20,9 @@
    "icon": "✦",
    "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln zum Anklicken und Tippen (ohne LaTeX), Tabellen mit Formeln, Bilder, Erklärungsboxen, Randnotizen und PDF-Export.",
    "deps": [],
-   "version": "1.0.12",
-   "size": 1162542,
-   "hash": "3e63b013c1c1214fc50d31daddee184efabdd0b7cd1195c672f94391bfa7fbc4"
+   "version": "1.0.13",
+   "size": 1162618,
+   "hash": "16661774324b880a508dbed64bfe6945e36fbabc70a758baaadde36239097d5f"
   },
   {
    "id": "diagramme",
@@ -451,8 +451,8 @@
    "path": "core/js/160-dokument.js",
    "feature": "core",
    "type": "js",
-   "size": 29083,
-   "sha256": "d7140a0937a46c7b3e805dfa9bc51a1d7616c776e86b3c22dac27a0d214d6778"
+   "size": 29159,
+   "sha256": "e6df62a3d2f56893ce47261d295fda207d35d3855e502ea03546e8fe73f8860d"
   },
   {
    "path": "features/diagramme/js/170-zeichnung.js",
