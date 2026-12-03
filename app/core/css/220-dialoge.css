@@ -73,12 +73,11 @@
   .draw-canvas { display: none; }
   .draw-print { display: block; border: 1px solid #ccc; }
   .text-content:empty, .math-view:empty, .img-caption:empty, .img-empty { display: none; }
-  .table-block, .img-block, .define-block, .toc-block, .eq-box, .rw-box, .plot-block, .chart-block, .graph-block { break-inside: avoid; }
+  .table-block, .img-block, .define-block, .eq-box, .rw-box, .plot-block, .chart-block, .graph-block { break-inside: avoid; }
   .block.has-margin { grid-template-columns: minmax(0, 1fr) 130px; }
   .margin-note:empty { display: none !important; }
-  .toc-bar { display: none !important; }
   .def-box, .note-table th, .text-content span[style], .text-content mark { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .text-content a.lnk-note::before { content: ""; }
-  #tip, #linkDlg { display: none !important; }
+  #tip { display: none !important; }
   .note-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

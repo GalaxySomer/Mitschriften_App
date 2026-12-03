@@ -1,153 +1,7 @@
 "use strict";
 
-/* ---------- Inhaltsverzeichnis ---------- */
-function makeTocBlock(data) {
-  const el = blockShell("toc-block", "Inhaltsverzeichnis");
-  let showNotes = !!data.notes;
-  const bar = document.createElement("div");
-  bar.className = "toc-bar";
-  const lbl = document.createElement("label");
-  const cb = document.createElement("input");
-  cb.type = "checkbox"; cb.checked = showNotes;
-  cb.onchange = () => { showNotes = cb.checked; render(); scheduleSave(); };
-  lbl.append(cb, " andere Mitschriften dieses Fachs auflisten");
-  const hint = document.createElement("span");
-  hint.className = "small";
-  hint.textContent = "Einträge entstehen aus Zwischenüberschriften (Knopf „H“) und Erklärungsboxen.";
-  bar.append(lbl, hint);
-  const box = document.createElement("nav");
-  box.className = "toc";
-  box.tabIndex = -1;
-
-  function link(text, href, noteId) {
-    const li = document.createElement("li");
-    const a = document.createElement("a");
-    a.textContent = text; a.href = href;
-    if (noteId) a.dataset.note = noteId;
-    li.appendChild(a);
-    return li;
-  }
-  function render() {
-    ensureHeadingIds();
-    box.innerHTML = '<div class="toc-title">Inhaltsverzeichnis</div>';
-    const heads = [...blocksEl.querySelectorAll(".text-content h3")].filter(h => h.textContent.trim());
-    if (heads.length) {
-      const ol = document.createElement("ol");
-      heads.forEach(h => ol.appendChild(link(h.textContent.trim(), "#" + h.id)));
-      box.appendChild(ol);
-    } else {
-      const p = document.createElement("div");
-      p.className = "empty";
-      p.textContent = "Noch keine Zwischenüberschriften. Im Text mit dem Knopf „H“ anlegen.";
-      box.appendChild(p);
-    }
-    const defs = [...blocksEl.querySelectorAll(".define-block")];
-    if (defs.length) {
-      const sub = document.createElement("div"); sub.className = "toc-sub"; sub.textContent = "Begriffe";
-      const ul = document.createElement("ul");
-      defs.forEach(d => ul.appendChild(link(d._term(), "#" + d.id)));
-      box.append(sub, ul);
-    }
-    if (showNotes && current) {
-      const others = notes.filter(n => n.id !== current.id && n.fach.trim() === document.getElementById("fach").value.trim())
-        .sort((a, b) => (a.datum || "").localeCompare(b.datum || ""));
-      const sub = document.createElement("div"); sub.className = "toc-sub";
-      sub.textContent = "Weitere Mitschriften" + (current.fach ? " in " + document.getElementById("fach").value : "");
-      const ul = document.createElement("ul");
-      others.forEach(n => ul.appendChild(link((n.titel || "(ohne Überschrift)") + " – " + deDate(n.datum), "#", n.id)));
-      if (!others.length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = "keine"; ul.appendChild(li); }
-      box.append(sub, ul);
-    }
-  }
-  el.append(bar, box);
-  el._refresh = render;
-  el._getData = () => ({ type: "toc", notes: showNotes });
-  el._focus = () => box.focus();
-  setTimeout(render, 0);
-  return el;
-}
-
-function refreshTocs() { blocksEl.querySelectorAll(".toc-block").forEach(el => el._refresh()); }
-
-/* Überschriften brauchen eindeutige IDs, damit man zu ihnen springen kann */
-function ensureHeadingIds() {
-  const seen = new Set();
-  blocksEl.querySelectorAll(".text-content h3").forEach(h => {
-    if (!h.id || seen.has(h.id)) h.id = "h-" + uid();
-    seen.add(h.id);
-  });
-}
-
-/* ---------- Verlinken ---------- */
-function openLinkDialog(content, blockEl) {
-  const sel = window.getSelection();
-  if (!sel.rangeCount || sel.isCollapsed || !content.contains(sel.anchorNode)) {
-    alert("Markiere zuerst im Text das Wort, das verlinkt werden soll.");
-    return;
-  }
-  const range = sel.getRangeAt(0).cloneRange();
-  const word = sel.toString().trim();
-  ensureHeadingIds();
-  const dlg = document.getElementById("linkDlg"), box = dlg.querySelector(".box");
-  box.innerHTML = "";
-  const h = document.createElement("h3");
-  h.textContent = "„" + word + "“ verlinken mit …";
-  box.appendChild(h);
-  const close = () => dlg.classList.remove("open");
-  function apply(attrs) {
-    close();
-    const a = document.createElement("a");
-    Object.entries(attrs).forEach(([k, v]) => a.setAttribute(k, v));
-    a.appendChild(range.extractContents());
-    range.insertNode(a);
-    content.dispatchEvent(new Event("input"));
-    scheduleSave();
-  }
-  function group(title, items, empty) {
-    const g = document.createElement("div"); g.className = "grp"; g.textContent = title; box.appendChild(g);
-    if (!items.length) { const n = document.createElement("div"); n.className = "none"; n.textContent = empty; box.appendChild(n); }
-    items.forEach(([label, fn]) => {
-      const b = document.createElement("button"); b.className = "opt"; b.textContent = label; b.onclick = fn; box.appendChild(b);
-    });
-  }
-  const newBtn = document.createElement("button");
-  newBtn.className = "opt primary";
-  newBtn.textContent = "+ Neue Erklärungsbox für „" + word + "“";
-  newBtn.onclick = () => {
-    const id = "def-" + uid();
-    apply({ href: "#" + id, class: "lnk-term" });
-    const nb = insertBlockAfter(blockEl, { type: "define", id, kind: "def", term: word, html: "" });
-    nb.scrollIntoView({ behavior: "smooth", block: "center" });
-    nb._focus();
-  };
-  box.appendChild(newBtn);
-  group("Erklärungsboxen", [...blocksEl.querySelectorAll(".define-block")].map(d =>
-    [d._term(), () => apply({ href: "#" + d.id, class: "lnk-term" })]), "Noch keine Erklärungsbox in dieser Mitschrift.");
-  group("Überschriften", [...blocksEl.querySelectorAll(".text-content h3")].filter(x => x.textContent.trim()).map(x =>
-    [x.textContent.trim(), () => apply({ href: "#" + x.id, class: "lnk-head" })]), "Keine Zwischenüberschriften.");
-  group("Andere Mitschriften", notes.filter(n => n.id !== current.id).map(n =>
-    [(n.fach ? n.fach + ": " : "") + (n.titel || "(ohne Überschrift)") + " – " + deDate(n.datum),
-     () => apply({ href: "#", class: "lnk-note", "data-note": n.id })]), "Keine anderen Mitschriften.");
-  const cancel = document.createElement("button");
-  cancel.textContent = "Abbrechen"; cancel.style.marginTop = "14px"; cancel.onclick = close;
-  box.appendChild(cancel);
-  dlg.classList.add("open");
-}
-document.getElementById("linkDlg").addEventListener("click", e => { if (e.target.id === "linkDlg") e.target.classList.remove("open"); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("linkDlg").classList.remove("open"); });
-
-function removeLink(content) {
-  const sel = window.getSelection();
-  if (!sel.rangeCount) return;
-  const r = sel.getRangeAt(0);
-  const up = n => { while (n && n !== content && n.nodeName !== "A") n = n.parentNode; return n && n !== content ? n : null; };
-  const found = new Set([up(r.startContainer), up(r.endContainer)].filter(Boolean));
-  content.querySelectorAll("a").forEach(a => { if (r.intersectsNode(a)) found.add(a); });
-  if (!found.size) { alert("Markiere den verlinkten Begriff (oder setze die Schreibmarke mit Umschalt+Klick hinein)."); return; }
-  found.forEach(a => a.replaceWith(...a.childNodes));
-  content.dispatchEvent(new Event("input"));
-}
-
+/* ---------- Sprungziele ----------
+   Inhaltsverzeichnis und „Verlinken“ gibt es nicht mehr. Links in älteren Mitschriften springen weiter zu ihrem Ziel. */
 function jumpTo(id) {
   const t = document.getElementById(id);
   if (!t) { alert("Das Ziel gibt es nicht mehr (vielleicht gelöscht)."); return; }
@@ -288,7 +142,7 @@ function applyPageFormat(s) {
   st.textContent = "@page { size: " + d.w + "mm " + d.h + "mm; margin: 16mm 16mm 18mm; }";
   updatePageMarks();
 }
-const SCREEN_ONLY = ".text-bar, .table-bar, .img-bar, .draw-bar, .toc-bar, .math-edit, .img-empty";
+const SCREEN_ONLY = ".text-bar, .table-bar, .img-bar, .draw-bar, .math-edit, .img-empty";
 function printHeadHeight() {
   const src = document.querySelector("#head .print-only");
   const probe = src.cloneNode(true);
@@ -324,7 +178,7 @@ function snapText(el, y) {
   }
   return y;
 }
-const NO_SPLIT = ["math-block", "draw-block", "table-block", "img-block", "define-block", "toc-block"];
+const NO_SPLIT = ["math-block", "draw-block", "table-block", "img-block", "define-block"];
 let marksTimer = null;
 function updatePageMarks() {
   clearTimeout(marksTimer);

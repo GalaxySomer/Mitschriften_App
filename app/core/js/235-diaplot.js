@@ -68,7 +68,6 @@ const Diaplot = (() => {
     j.el = nb;
     if (lastTextEl && !document.body.contains(lastTextEl)) lastTextEl = null;
     scheduleSave();
-    if (typeof refreshTocs === "function") refreshTocs();
   }
   if (L) L.onResult(r => { result(r).catch(e => console.warn("Diaplot:", e)); });
 

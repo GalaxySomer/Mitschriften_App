@@ -7,7 +7,7 @@ const TermMarks = (() => {
   const can = typeof CSS !== "undefined" && CSS.highlights && typeof Highlight === "function";
   let on = lsGet("mitschriften-lexmarks") !== "0";
   const zones = { doc: { items: [], byNode: new Map() }, law: { items: [], byNode: new Map() } };
-  const SKIP = "a, button, select, option, label, input, textarea, code, pre, svg, style, script, [data-tex], .katex, .code-block, .math-edit, .text-bar, .table-bar, .img-bar, .draw-bar, .toc-bar, .block-bar, .pb-block, .margin-add, .gl-absacts, [contenteditable=false]";
+  const SKIP = "a, button, select, option, label, input, textarea, code, pre, svg, style, script, [data-tex], .katex, .code-block, .math-edit, .text-bar, .table-bar, .img-bar, .draw-bar, .block-bar, .pb-block, .margin-add, .gl-absacts, [contenteditable=false]";
   function collect(zone, units, ctx) {
     const z = zones[zone]; z.items = []; z.byNode = new Map();
     if (!on || !can) return;

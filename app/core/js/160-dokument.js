@@ -9,6 +9,7 @@ async function openPath(path) {
   let data;
   try { data = JSON.parse(await readText(path)); }
   catch (e) { alert("„" + baseOf(path) + "“ ist keine lesbare Mitschrift."); return; }
+  if (Array.isArray(data.blocks)) data.blocks = data.blocks.filter(b => b && b.type !== "toc");   // Inhaltsverzeichnis gibt es nicht mehr
   if (!Array.isArray(data.blocks) || !data.blocks.length) data.blocks = [{ type: "text", html: "" }];
   currentApp = null;
   current = { id: data.id || uid(), fach: data.fach || "", titel: data.titel || "", datum: data.datum || today(),
@@ -24,7 +25,6 @@ async function openPath(path) {
   viewDir = parentOf(path);
   for (let i = 0; i <= viewDir.length; i++) expanded.add(pkey(viewDir.slice(0, i)));
   setMode("doc");
-  refreshTocs();
   renderTree();
   updateCrumb();
   updatePageMarks();
@@ -64,7 +64,7 @@ const FEATURE_BLOCKS = { draw: ["diagramme", "makeDrawBlock"], plot: ["diagramme
 function makeBlock(data) {
   const fb = FEATURE_BLOCKS[data.type];
   const make = fb ? (feat(fb[1]) ? (0, eval)(fb[1]) : makeMissingBlock) :
-    { math: makeMathBlock, table: makeTableBlock, image: makeImageBlock, define: makeDefineBlock, toc: makeTocBlock, pagebreak: makePageBreakBlock }[data.type] || makeTextBlock;
+    { math: makeMathBlock, table: makeTableBlock, image: makeImageBlock, define: makeDefineBlock, pagebreak: makePageBreakBlock }[data.type] || makeTextBlock;
   const el = attachMargin(make(data), data.margin);
   if (typeof Diaplot !== "undefined") Diaplot.decorate(el, data);   // „◆ In Diaplot bearbeiten“ (nur über den HUB)
   return el;
@@ -159,9 +159,7 @@ function makeTextBlock(data) {
   const cmds = [
     ["<b>F</b>", "bold", "Fett (Strg+B)"], ["<i>K</i>", "italic", "Kursiv (Strg+I)"], ["<u>U</u>", "underline", "Unterstrichen (Strg+U)"],
     ["H", "h3", "Zwischenüberschrift"], ["¶", "p", "Normaler Absatz"], ["• Liste", "insertUnorderedList", "Aufzählung"],
-    ["1. Liste", "insertOrderedList", "Nummerierte Liste"], ["x²", "superscript", "Hochgestellt"], ["x₂", "subscript", "Tiefgestellt"],
-    ["🔗 Verlinken", "link", "Markierten Begriff mit Erklärungsbox, Überschrift oder anderer Mitschrift verbinden"],
-    ["Link weg", "unlink", "Verlinkung an der Schreibmarke entfernen"]
+    ["1. Liste", "insertOrderedList", "Nummerierte Liste"], ["x²", "superscript", "Hochgestellt"], ["x₂", "subscript", "Tiefgestellt"]
   ];
   cmds.forEach(([label, cmd, title]) => {
     const b = document.createElement("button");
@@ -170,8 +168,6 @@ function makeTextBlock(data) {
     b.onclick = () => {
       if (cmd === "h3" || cmd === "p") document.execCommand("formatBlock", false, cmd);
       else if (cmd === "hilite") document.execCommand("hiliteColor", false, "#fff176");
-      else if (cmd === "link") return openLinkDialog(content, el);
-      else if (cmd === "unlink") return removeLink(content);
       else document.execCommand(cmd);
       scheduleSave();
     };
@@ -337,7 +333,170 @@ function renderMath(src, view) {
   });
 }
 
+/* Formel-Editor ohne LaTeX: MathLive zeigt die Formel beim Tippen schon richtig an
+   („/“ macht einen Bruch, „^“ hochstellen, „sqrt“ Wurzel, „alpha“ α, „<=“ ≤ …).
+   Gespeichert wird weiter LaTeX (eine Formel je Zeile), alte Mitschriften bleiben lesbar. */
+const MATH_PALETTE = [
+  ["Grundlagen", [
+    ["\\frac{#@}{#?}", "Bruch (oder einfach / tippen)"], ["#@^{2}", "Quadrat"], ["#@^{#?}", "Hochstellen (oder ^ tippen)"], ["#@_{#?}", "Tiefstellen (oder _ tippen)"],
+    ["\\sqrt{#@}", "Wurzel (oder sqrt tippen)"], ["\\sqrt[#?]{#@}", "n-te Wurzel"], ["\\left(#@\\right)", "Klammern"], ["\\left|#@\\right|", "Betrag"],
+    ["\\cdot", "Mal"], ["\\times", "Kreuz"], ["\\div", "Geteilt"], ["\\pm", "Plus-Minus (oder +- tippen)"], ["#?\\%", "Prozent"], ["#?^{\\circ}", "Grad"], ["\\text{#?}", "Text in der Formel"]]],
+  ["Vergleiche", [
+    ["=", "gleich"], ["\\neq", "ungleich (oder != tippen)"], ["\\approx", "ungefähr"], ["<", "kleiner"], [">", "größer"], ["\\leq", "kleiner gleich (oder <= tippen)"], ["\\geq", "größer gleich (oder >= tippen)"],
+    ["\\equiv", "identisch"], ["\\sim", "proportional / ähnlich"], ["\\Rightarrow", "daraus folgt (oder => tippen)"], ["\\Leftrightarrow", "genau dann wenn (oder <=> tippen)"], ["\\to", "Pfeil (oder -> tippen)"],
+    ["\\neg", "nicht"], ["\\land", "und"], ["\\lor", "oder"]]],
+  ["Griechisch", ["alpha", "beta", "gamma", "delta", "varepsilon", "theta", "lambda", "mu", "pi", "rho", "sigma", "tau", "varphi", "omega", "Gamma", "Delta", "Sigma", "Phi", "Omega"]
+    .map(n => ["\\" + n, n + " (oder " + n + " tippen)"])],
+  ["Analysis", [
+    ["f\\left(#?\\right)", "Funktion"], ["f'\\left(#?\\right)", "Ableitung"], ["\\frac{\\mathrm{d}#?}{\\mathrm{d}x}", "Ableitung nach x"], ["\\frac{\\partial #?}{\\partial #?}", "partielle Ableitung"],
+    ["\\sum_{#?}^{#?}", "Summe"], ["\\prod_{#?}^{#?}", "Produkt"], ["\\int_{#?}^{#?}#?\\,\\mathrm{d}x", "Integral mit Grenzen"], ["\\int #?\\,\\mathrm{d}x", "Integral ohne Grenzen"],
+    ["\\lim_{#?\\to #?}", "Grenzwert"], ["\\infty", "unendlich (oder oo tippen)"], ["e^{#?}", "e hoch"], ["\\ln\\left(#?\\right)", "natürlicher Logarithmus"], ["\\log_{#?}\\left(#?\\right)", "Logarithmus zur Basis"],
+    ["\\sin\\left(#?\\right)", "Sinus"], ["\\cos\\left(#?\\right)", "Kosinus"], ["\\tan\\left(#?\\right)", "Tangens"], ["#?!", "Fakultät"], ["\\binom{#?}{#?}", "Binomialkoeffizient"]]],
+  ["Mengen", [
+    ["\\in", "Element von"], ["\\notin", "nicht Element von"], ["\\subseteq", "Teilmenge"], ["\\subset", "echte Teilmenge"], ["\\cup", "vereinigt"], ["\\cap", "geschnitten"], ["\\setminus", "ohne"],
+    ["\\emptyset", "leere Menge"], ["\\left\\lbrace #?\\right\\rbrace", "Menge"], ["\\mathbb{N}", "natürliche Zahlen"], ["\\mathbb{Z}", "ganze Zahlen"], ["\\mathbb{Q}", "rationale Zahlen"], ["\\mathbb{R}", "reelle Zahlen"], ["\\mathbb{C}", "komplexe Zahlen"],
+    ["\\forall", "für alle"], ["\\exists", "es gibt"], ["\\left[#?,#?\\right]", "Intervall"]]],
+  ["Matrix & Vektor", [
+    ["\\vec{#?}", "Vektorpfeil"], ["\\begin{pmatrix}#?\\\\#?\\end{pmatrix}", "Vektor mit 2 Zeilen"], ["\\begin{pmatrix}#?\\\\#?\\\\#?\\end{pmatrix}", "Vektor mit 3 Zeilen"],
+    ["\\begin{pmatrix}#?&#?\\\\#?&#?\\end{pmatrix}", "Matrix 2×2"], ["\\begin{pmatrix}#?&#?&#?\\\\#?&#?&#?\\\\#?&#?&#?\\end{pmatrix}", "Matrix 3×3"], ["\\begin{vmatrix}#?&#?\\\\#?&#?\\end{vmatrix}", "Determinante"],
+    ["\\left\\Vert #?\\right\\Vert", "Länge / Norm"], ["\\begin{cases}#?&#?\\\\#?&#?\\end{cases}", "Fallunterscheidung"], ["\\overline{#?}", "Strich darüber"], ["\\hat{#?}", "Dach"]]]
+];
+// Zusätzliche Kürzel zum Tippen (deutsch), ergänzt die von MathLive (sqrt, alpha, pi, <=, ->, +- …)
+const MATH_SHORTCUTS = { "wurzel": "\\sqrt{#?}", "unendlich": "\\infty", "summe": "\\sum_{#?}^{#?}", "integral": "\\int_{#?}^{#?}", "=>": "\\Rightarrow", "<=>": "\\Leftrightarrow", "*": "\\cdot", "ungleich": "\\neq" };
+let mathPalTab = 0;
+const mathReady = () => typeof window.MathfieldElement === "function" && customElements.get("math-field");
+(function setupMathLive() {
+  if (!mathReady()) return;
+  try {
+    MathfieldElement.fontsDirectory = "https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/fonts/";
+    MathfieldElement.soundsDirectory = null;
+    MathfieldElement.locale = "de";
+  } catch (e) {}
+})();
+// (a+b)/(c) tippen ergibt in MathLive einen Bruch mit Klammern im Zähler/Nenner: die überflüssigen Klammern entfernen
+function mathTidy(tex) {
+  const group = (s, i) => { let d = 0; for (let k = i; k < s.length; k++) { if (s[k] === "\\") { k++; continue; } if (s[k] === "{") d++; else if (s[k] === "}" && --d === 0) return k; } return -1; };
+  const bare = a => {
+    const m = /^\\left\(([\s\S]*)\\right\)$/.exec(a);
+    if (!m) return a;
+    let d = 0;                                   // nur, wenn die Klammer wirklich das ganze Argument umschließt
+    for (const t of m[1].match(/\\left|\\right/g) || []) { d += t === "\\left" ? 1 : -1; if (d < 0) return a; }
+    return d === 0 ? m[1] : a;
+  };
+  // \frac{…}{…} und \sqrt{…}: Argumente ohne äußere Klammern
+  let out = "", i = 0;
+  const re = /\\(frac|sqrt)(?=\{)/g;
+  let m;
+  while ((m = re.exec(tex))) {
+    let k = m.index + m[0].length, args = [];
+    for (let n = 0; n < (m[1] === "frac" ? 2 : 1); n++) {
+      const e = tex[k] === "{" ? group(tex, k) : -1;
+      if (e < 0) { args = null; break; }
+      args.push(tex.slice(k + 1, e)); k = e + 1;
+    }
+    if (!args) continue;
+    out += tex.slice(i, m.index) + "\\" + m[1] + args.map(x => "{" + mathTidy(bare(x)) + "}").join("");
+    i = re.lastIndex = k;
+  }
+  return out + tex.slice(i);
+}
+function mathLabel(tpl) {
+  const span = document.createElement("span");
+  if (tpl.startsWith("\\text")) { span.textContent = "Text"; return span; }
+  const tex = tpl.replace(/#@|#\?/g, "\\square");
+  if (window.katex) { try { katex.render(tex, span, { throwOnError: true }); return span; } catch (e) {} }
+  span.textContent = tex.replace(/\\/g, "");
+  return span;
+}
+
 function makeMathBlock(data) {
+  if (!mathReady()) return makeMathBlockText(data);
+  const el = blockShell("math-block", "Mathe");
+  const edit = document.createElement("div");
+  edit.className = "math-edit ml";
+  const tabs = document.createElement("div"), pal = document.createElement("div"), list = document.createElement("div");
+  tabs.className = "math-tabs"; pal.className = "math-pal"; list.className = "math-lines";
+  let lastMf = null;
+  const fields = () => [...list.querySelectorAll("math-field")];
+  const src = () => fields().map(f => f.value.trim()).filter(Boolean).join("\n");
+  function changed() { renderMath(src(), view); scheduleSave(); }
+  function showTab(i) {
+    mathPalTab = i;
+    [...tabs.children].forEach((b, k) => b.classList.toggle("on", k === i));
+    pal.innerHTML = "";
+    MATH_PALETTE[i][1].forEach(([tpl, title]) => {
+      const b = document.createElement("button");
+      b.title = title; b.appendChild(mathLabel(tpl));
+      b.addEventListener("mousedown", e => e.preventDefault());
+      b.onclick = () => {
+        const mf = lastMf && list.contains(lastMf) ? lastMf : fields().pop();
+        mf.focus();
+        mf.executeCommand(["insert", tpl, { selectionMode: "placeholder", focus: true }]);
+        changed();
+      };
+      pal.appendChild(b);
+    });
+  }
+  MATH_PALETTE.forEach(([name], i) => {
+    const b = document.createElement("button");
+    b.textContent = name;
+    b.addEventListener("mousedown", e => e.preventDefault());
+    b.onclick = () => showTab(i);
+    tabs.appendChild(b);
+  });
+  const kb = document.createElement("button");
+  kb.className = "math-kb"; kb.textContent = "⌨ Tastatur"; kb.title = "Bildschirmtastatur mit noch mehr Zeichen ein- oder ausblenden";
+  kb.addEventListener("mousedown", e => e.preventDefault());
+  kb.onclick = () => { const k = window.mathVirtualKeyboard; if (!k) return; (lastMf || fields()[0]).focus(); k.visible ? k.hide() : k.show(); };
+  tabs.appendChild(kb);
+
+  function addLine(value, after) {
+    const mf = new MathfieldElement();
+    mf.mathVirtualKeyboardPolicy = "manual";
+    mf.smartFence = true;
+    mf.addEventListener("mount", () => { try { mf.inlineShortcuts = Object.assign({}, mf.inlineShortcuts, MATH_SHORTCUTS); } catch (e) {} }, { once: true });
+    mf.setAttribute("aria-label", "Formel");
+    after ? after.after(mf) : list.appendChild(mf);
+    mf.value = value || "";
+    mf.addEventListener("input", changed);
+    mf.addEventListener("focusin", () => { lastMf = mf; });
+    mf.addEventListener("keydown", e => {
+      if (e.key === "Enter" && !e.shiftKey) {          // Enter: neue Formel-Zeile
+        e.preventDefault(); e.stopPropagation();
+        addLine("", mf).focus(); changed();
+      } else if (e.key === "Backspace" && !mf.value && fields().length > 1) {   // leere Zeile löschen
+        e.preventDefault(); e.stopPropagation();
+        const prev = fields()[fields().indexOf(mf) - 1] || fields()[1];
+        mf.remove(); prev.focus(); prev.position = prev.lastOffset; changed();
+      }
+    }, { capture: true });
+    return mf;
+  }
+  const lines = String(data.src || "").split("\n").map(s => s.trim()).filter(Boolean);
+  (lines.length ? lines : [""]).forEach(l => addLine(l));
+
+  const hint = document.createElement("div");
+  hint.className = "math-hint";
+  hint.textContent = "Einfach tippen: / macht einen Bruch, ^ hochstellen, _ tiefstellen, sqrt eine Wurzel, pi, alpha, <=, -> … Enter beginnt eine neue Zeile.";
+  edit.append(tabs, pal, list, hint);
+  showTab(Math.min(mathPalTab, MATH_PALETTE.length - 1));
+  const view = document.createElement("div");
+  view.className = "math-view";
+  view.addEventListener("click", () => el._focus());
+  onBlur(el, () => {
+    fields().forEach(f => { const v = mathTidy(f.value); if (v !== f.value) f.value = v; });
+    changed();
+    el.classList.remove("editing"); if (window.mathVirtualKeyboard && window.mathVirtualKeyboard.visible) mathVirtualKeyboard.hide(); });
+  el.append(edit, view);
+  renderMath(src(), view);
+  el._rerender = () => renderMath(src(), view);
+  el._getData = () => ({ type: "math", src: src() });
+  el._focus = () => { el.classList.add("editing"); const f = fields(); requestAnimationFrame(() => f[f.length - 1].focus()); };
+  return el;
+}
+
+/* Ersatz, falls der Formel-Editor nicht geladen werden konnte: LaTeX von Hand */
+function makeMathBlockText(data) {
   const el = blockShell("math-block", "Mathe");
   const edit = document.createElement("div");
   edit.className = "math-edit";
