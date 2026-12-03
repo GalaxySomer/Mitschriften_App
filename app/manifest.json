@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "app": "Skriva",
- "version": "2.6.1",
+ "version": "2.6.2",
  "date": "2026-12-03",
  "repo": "GalaxySomer/Skriva",
  "branch": "main",
  "hub": {
-  "latest": "2.5.0",
-  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.5.0"
+  "latest": "2.6.0",
+  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.6.0"
  },
  "requires": {
   "hub": "2.4.8"
@@ -20,9 +20,9 @@
    "icon": "✦",
    "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln zum Anklicken und Tippen (ohne LaTeX), Tabellen mit Formeln, Bilder, Erklärungsboxen, Randnotizen und PDF-Export.",
    "deps": [],
-   "version": "1.0.13",
-   "size": 1162618,
-   "hash": "16661774324b880a508dbed64bfe6945e36fbabc70a758baaadde36239097d5f"
+   "version": "1.0.14",
+   "size": 1161958,
+   "hash": "5c07e9ba29d66a312266437fe5de8ac9c4de0708467784c1975b3543683d9305"
   },
   {
    "id": "diagramme",
@@ -88,12 +88,12 @@
    "id": "avr",
    "name": "AVR-Assembler & Arduino",
    "icon": "⚙",
-   "desc": "AVR-Assembler wie Microchip Studio, Simulator mit Debugger, Arduino-Schaltung mit Bauteilen und Flashen auf den echten Arduino (avrdude).",
+   "desc": "AVR-Assembler wie Microchip Studio mit Farben, Vorschlägen und Erklärungen. ▶ Ausführen zeigt Register und Ausgabe, ◉ Simulation lässt das Programm in einem kleinen Fenster auf dem virtuellen Arduino mit seinen Bauteilen laufen (fehlen sie, werden sie aus dem Code abgeleitet). Schaltung bearbeiten, Debugger und der echte Arduino: mit Assemblix (◈ Assemblix, ⚡ Auf Arduino).",
    "deps": [],
    "required": false,
-   "version": "1.0.1",
-   "size": 10911884,
-   "hash": "19835a790f6987ac1e38b99103f624013898160190c08bb42012d23801ad635a"
+   "version": "1.0.2",
+   "size": 210319,
+   "hash": "e765c53acb3f6c5e00808b971b152ed6c9a096c1a427832e36e09d6dd0f53bef"
   },
   {
    "id": "pdf",
@@ -192,8 +192,8 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 24342,
-   "sha256": "765d1c8af2ad6cb63bc5e4bd5bf64a7d1dcbed71a53df91f389b3643788e6e1f"
+   "size": 23761,
+   "sha256": "14480a0df59218c1061525168ac09d4bbcb1eac6ab2ca45f3637c7d8881b15a1"
   },
   {
    "path": "core/css/100-basis.css",
@@ -262,8 +262,8 @@
    "path": "features/avr/css/190-avr.css",
    "feature": "avr",
    "type": "css",
-   "size": 16428,
-   "sha256": "965a422447c5d2eac35bfa1e692e391637a2481ef949fbae0f62705d2098fefb"
+   "size": 5989,
+   "sha256": "0777ef633fed15fe130a4b2b943d191dfd2e3b0dbf3a442b35d33aa7733d50be"
   },
   {
    "path": "features/pdf/css/200-pdf-bearbeiten.css",
@@ -619,22 +619,15 @@
    "path": "features/avr/js/380-beispiele.js",
    "feature": "avr",
    "type": "js",
-   "size": 4163,
-   "sha256": "a0dcebef2b95616f4ff189fd56492992b21d433b77121e30bd0e45d1881ec2c7"
-  },
-  {
-   "path": "features/avr/js/390-flashen.js",
-   "feature": "avr",
-   "type": "js",
-   "size": 8948,
-   "sha256": "a426440504c34086eb0f7ac8bf445f7cafb429983f0bbff2c18b548c8076d8bc"
+   "size": 6829,
+   "sha256": "8675e0c80b79428fc1fb917a0d9bc9f2638c42dd10504ceb6dc9bd4238facd44"
   },
   {
    "path": "features/avr/js/400-assembler-block.js",
    "feature": "avr",
    "type": "js",
-   "size": 25593,
-   "sha256": "84cb59a92b3f8e8d72e2cd03ce54aa87ae5e35b5c2d20e8576714653c2b74c09"
+   "size": 26727,
+   "sha256": "57b2e2020139b007767616058f225412a6923da1eb998bd6e1c3aab97bf8a14c"
   },
   {
    "path": "features/avr/js/410-schaltung.js",
@@ -642,6 +635,20 @@
    "type": "js",
    "size": 34327,
    "sha256": "0c6a459a63030f33d81f7f288bb83722fb32e9080c3213170e708993613856d0"
+  },
+  {
+   "path": "features/avr/js/415-bauteile.js",
+   "feature": "avr",
+   "type": "js",
+   "size": 12933,
+   "sha256": "a25c7ccf589bf0386d1f4cc5c6723aae1ab2fce2c381022622d11c32eb8201d6"
+  },
+  {
+   "path": "features/avr/js/420-assemblix-link.js",
+   "feature": "avr",
+   "type": "js",
+   "size": 4024,
+   "sha256": "2bae10f6a657739ec9a2a4d2d8e8c418501c257f0b480bea5d749170dfc8af89"
   },
   {
    "path": "features/pdf/js/420-pdf-editor.js",
@@ -703,22 +710,8 @@
    "path": "core/js/500-fenster.js",
    "feature": "core",
    "type": "js",
-   "size": 7399,
-   "sha256": "f5fdc19d0289c2cdf5474268c22fd46c007c4df5cfe5aab5495ba7619448ffed"
-  },
-  {
-   "path": "features/avr/js/510-simulator-fenster.js",
-   "feature": "avr",
-   "type": "js",
-   "size": 35478,
-   "sha256": "a15a8aa195aea4e46b8a1113b38be266a23f7f9e1e8dee8c30244ed9ba3e23ff"
-  },
-  {
-   "path": "features/avr/js/520-schaltungs-fenster.js",
-   "feature": "avr",
-   "type": "js",
-   "size": 31705,
-   "sha256": "16f6b7d478e8f4b8ee188b31cef5512c404d6e955656ae6cb856dbd34667f3fa"
+   "size": 7320,
+   "sha256": "eb26a7933e4a64df1810043fe01b86fb0e6d11cf6ebf828eda1045fa24320ddb"
   },
   {
    "path": "core/js/530-menues.js",
@@ -726,6 +719,13 @@
    "type": "js",
    "size": 7951,
    "sha256": "f81bb1911f7279fdf098fc265e02e0b2b74592f1e1aedb39d512351c84ac6215"
+  },
+  {
+   "path": "features/avr/js/530-simulation-popup.js",
+   "feature": "avr",
+   "type": "js",
+   "size": 11074,
+   "sha256": "293937e0e6cf139271bab3177454649df4a51cc30891a4253ecfedc83b2bb9b4"
   },
   {
    "path": "features/lernapps/js/540-lernapps.js",
@@ -768,20 +768,6 @@
    "type": "js",
    "size": 2638,
    "sha256": "c3fc4b40791fcf36d2c506772489feb2d14e8474651c7c5036e471196f9e26fd"
-  },
-  {
-   "path": "features/avr/tools/avrdude.conf",
-   "feature": "avr",
-   "type": "tool",
-   "size": 931626,
-   "sha256": "e75250cffc416f0b6be6bb8491a0f075f45ec7c6673a56a60a15d63586f164ec"
-  },
-  {
-   "path": "features/avr/tools/avrdude.exe",
-   "feature": "avr",
-   "type": "tool",
-   "size": 9715200,
-   "sha256": "525533521be9bb77ee92dfd86fb49fe4ffdce05196ddcb4e8506fe49754f35c8"
   },
   {
    "path": "core/assets/skriva.svg",

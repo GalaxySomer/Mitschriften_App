@@ -38,8 +38,6 @@
         <button class="ab-btn ab-tool" id="btnToolCalc" data-feature="rechner" role="menuitem" data-tool="tabCalc" title="Taschenrechner als schwebendes Fenster öffnen"><span class="ab-ic">🧮</span><span class="ab-l">Rechner</span></button>
         <button class="ab-btn ab-tool" id="btnToolConv" data-feature="zahlensysteme" role="menuitem" data-tool="tabConv" title="Zahlensysteme und Zahlentabellen als schwebendes Fenster öffnen"><span class="ab-ic">🔢</span><span class="ab-l">Zahlensysteme</span></button>
         <button class="ab-btn ab-tool" id="btnToolEq" data-feature="rechner" role="menuitem" data-tool="tabEq" title="Gleichungslöser als schwebendes Fenster öffnen"><span class="ab-ic ab-mono">x=</span><span class="ab-l">Gleichungen</span></button>
-        <button class="ab-btn" id="btnAvrSim" data-feature="avr" role="menuitem" title="AVR-Simulator wie in Microchip Studio: Schritt für Schritt, Register, I/O, Speicher"><span class="ab-ic">🐞</span><span class="ab-l">AVR-Simulator</span></button>
-        <button class="ab-btn" id="btnCirc" data-feature="avr" role="menuitem" title="Arduino mit Steckbrett, Bauteilen und Kabeln aufbauen und mit einem Assembler-Block laufen lassen"><span class="ab-ic">🔌</span><span class="ab-l">Arduino-Schaltung</span></button>
         <button class="ab-btn" id="btnQuick" data-feature="rechner" role="menuitem" title="Markierte Rechnungen, Gleichungen und Festkomma-Aufgaben sofort ausrechnen"><span class="ab-ic">⚡</span><span class="ab-l">Ergebnis beim Markieren</span><span class="ab-hint" id="btnQuickState">an</span></button>
         <div class="ab-dsep"></div>
         <button class="ab-btn" id="btnSplit" data-feature="pdf" role="menuitem" title="PDF neben der Mitschrift oder Lern-App öffnen (Split-Screen)"><span class="ab-ic">◫</span><span class="ab-l">PDF daneben</span></button>
@@ -164,8 +162,7 @@
     <div id="calcHistory" class="small">Noch nichts gerechnet.</div>
   </div>
 
-  <div class="tab" id="tabAvr" data-feature="avr"></div>
-  <div class="tab" id="tabCirc" data-feature="avr"></div>
+  <div class="tab" id="tabSim" data-feature="avr"></div>
   <div class="tab" id="tabEq" data-feature="rechner">
     <h3>Gleichung lösen</h3>
     <div class="conv-row">

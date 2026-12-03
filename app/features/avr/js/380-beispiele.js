@@ -153,6 +153,106 @@ aus:
     cbi PORTB, PORTB5
     rjmp loop
 `],
+  ["Lauflicht an D8 bis D11", `; Vier LEDs an D8–D11 (PB0–PB3), je mit 220-Ω-Vorwiderstand nach GND
+; Ein Licht läuft von links nach rechts, alle 150 ms einen Schritt weiter
+.include "m328pdef.inc"
+
+.org 0x0000
+    rjmp reset
+
+reset:
+    ldi r16, high(RAMEND)
+    out SPH, r16
+    ldi r16, low(RAMEND)
+    out SPL, r16
+    ldi r16, 0b00001111     ; PB0–PB3 als Ausgang
+    out DDRB, r16
+    ldi r17, 0b00000001     ; Startmuster: erste LED
+
+loop:
+    out PORTB, r17
+    rcall warte150
+    lsl r17                 ; eine Stelle weiter
+    cpi r17, 0b00010000     ; über die vierte hinaus?
+    brne loop
+    ldi r17, 0b00000001
+    rjmp loop
+
+; ungefähr 150 ms bei 16 MHz
+warte150:
+    ldi r18, 13
+w1: ldi r19, 240
+w2: ldi r20, 255
+w3: dec r20
+    brne w3
+    dec r19
+    brne w2
+    dec r18
+    brne w1
+    ret
+`],
+  ["Poti an A0 dimmt LED an D6", `; Potentiometer an A0 (Schleifer), Enden an GND und 5V
+; LED an D6 (OC0A) mit 220 Ω: Timer0 erzeugt PWM, die Helligkeit folgt dem Poti
+.include "m328pdef.inc"
+
+.org 0x0000
+    rjmp reset
+
+reset:
+    sbi DDRD, DDD6                          ; D6 als Ausgang
+    ldi r16, (1<<COM0A1)|(1<<WGM01)|(1<<WGM00)
+    out TCCR0A, r16                         ; Fast-PWM, nicht invertiert
+    ldi r16, (1<<CS01)|(1<<CS00)
+    out TCCR0B, r16                         ; Vorteiler 64 → ca. 980 Hz
+    ldi r16, (1<<REFS0)|(1<<ADLAR)          ; Referenz AVcc, Ergebnis linksbündig, Kanal 0
+    sts ADMUX, r16
+    ldi r16, (1<<ADEN)|(1<<ADPS2)|(1<<ADPS1)|(1<<ADPS0)
+    sts ADCSRA, r16                         ; ADC an, Takt 125 kHz
+
+loop:
+    lds r16, ADCSRA
+    ori r16, (1<<ADSC)                      ; Messung starten
+    sts ADCSRA, r16
+warten:
+    lds r16, ADCSRA
+    sbrc r16, ADSC                          ; fertig, wenn ADSC wieder 0 ist
+    rjmp warten
+    lds r17, ADCH                           ; obere 8 Bit des Messwerts
+    out OCR0A, r17                          ; als Helligkeit
+    rjmp loop
+`],
+  ["Summer an D8, Taster an D2", `; Taster an D2 gegen GND (interner Pull-up), Summer an D8 gegen GND
+; Solange der Taster gedrückt ist, piept der Summer mit etwa 1 kHz
+.include "m328pdef.inc"
+
+.org 0x0000
+    rjmp reset
+
+reset:
+    sbi DDRB, DDB0          ; D8 als Ausgang (Summer)
+    cbi DDRD, DDD2          ; D2 als Eingang
+    sbi PORTD, PORTD2       ; Pull-up an
+
+loop:
+    sbic PIND, PIND2        ; gedrückt = 0
+    rjmp still
+    sbi PINB, PINB0         ; Summer-Pin umschalten
+    rcall halbwelle
+    rjmp loop
+still:
+    cbi PORTB, PORTB0
+    rjmp loop
+
+; etwa 0,5 ms warten → Ton ca. 1 kHz
+halbwelle:
+    ldi r18, 11
+h1: ldi r19, 240
+h2: dec r19
+    brne h2
+    dec r18
+    brne h1
+    ret
+`],
   ["Rechnen: 16-Bit-Addition", `; 16-Bit-Addition: r25:r24 = r25:r24 + r23:r22
 .include "m328pdef.inc"
 
