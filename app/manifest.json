@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "app": "Skriva",
- "version": "2.4.0",
+ "version": "2.4.1",
  "date": "2026-12-03",
  "repo": "GalaxySomer/Skriva",
  "branch": "main",
  "hub": {
-  "latest": "2.4.4",
-  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.4.4"
+  "latest": "2.4.5",
+  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.4.5"
  },
  "features": [
   {
@@ -17,9 +17,9 @@
    "icon": "✦",
    "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln, Tabellen mit Formeln, Bilder, Erklärungsboxen, Inhaltsverzeichnis, Verlinken, Randnotizen und PDF-Export.",
    "deps": [],
-   "version": "1.0.4",
-   "size": 306719,
-   "hash": "ec4327f13daef6027eca5320d457e32d4ad7235cdd6ca856a37813dba3b8495e"
+   "version": "1.0.5",
+   "size": 306834,
+   "hash": "374d2dadf0687ce1e22fae3703f385d8ed16b0c1d2d817edfeb41679146ce680"
   },
   {
    "id": "diagramme",
@@ -189,8 +189,8 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 24913,
-   "sha256": "daf4f97b5f1f9c218d82dacf5de8b77c39bfa980a4888777169995f28533e5dd"
+   "size": 24947,
+   "sha256": "25ca83e8d5748912138f6cba6700c57d9493b0766736fdb6ce7b380b7c11be1a"
   },
   {
    "path": "core/css/100-basis.css",
@@ -210,8 +210,8 @@
    "path": "core/css/120-layout.css",
    "feature": "core",
    "type": "css",
-   "size": 37903,
-   "sha256": "f0d603b1d72d3c9b808c6ab26ae997f8d7ab23c2dc12c4bbbe7edfcbe11cc518"
+   "size": 37984,
+   "sha256": "b6c55d18d9f17c74584d175f805b4a7a4e40be995084c074b22d8f61dbe3bc81"
   },
   {
    "path": "features/kalender/css/130-kalender.css",

@@ -485,3 +485,4 @@ img.fx-img[data-size=l] { max-width: 100%; }
 .ai-ic { width: 28px; text-align: center; font-size: 18px; flex: none; }
 .ai-t { display: flex; flex-direction: column; line-height: 1.25; }
 .ai-t b { font-weight: 600; font-size: 14px; } .ai-t small { color: var(--muted); font-size: 12px; }
+#hub-switcher:not(.on) { display: none; }   /* App-Umschalter, füllt der HUB */
