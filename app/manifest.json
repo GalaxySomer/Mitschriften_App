@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "app": "Skriva",
- "version": "2.5.0",
+ "version": "2.6.0",
  "date": "2026-12-03",
  "repo": "GalaxySomer/Skriva",
  "branch": "main",
@@ -18,11 +18,11 @@
    "name": "Grundprogramm",
    "required": true,
    "icon": "✦",
-   "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln, Tabellen mit Formeln, Bilder, Erklärungsboxen, Inhaltsverzeichnis, Verlinken, Randnotizen und PDF-Export.",
+   "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln zum Anklicken und Tippen (ohne LaTeX), Tabellen mit Formeln, Bilder, Erklärungsboxen, Randnotizen und PDF-Export.",
    "deps": [],
-   "version": "1.0.8",
-   "size": 311876,
-   "hash": "e6b86f07d98702130a70a72f3b69d3ac003743a6c8cb2eadfff0b1c9ffa93909"
+   "version": "1.0.12",
+   "size": 1162542,
+   "hash": "3e63b013c1c1214fc50d31daddee184efabdd0b7cd1195c672f94391bfa7fbc4"
   },
   {
    "id": "diagramme",
@@ -113,9 +113,9 @@
    "desc": "Eigene Begriffe und Definitionen, Formelsammlung und Begriffe im Text erkennen.",
    "deps": [],
    "required": false,
-   "version": "1.0.0",
-   "size": 111575,
-   "hash": "8c05b74547f584e17bf9b988de2b8d0c14e86adb97ebf67cba333bcfa6420824"
+   "version": "1.0.1",
+   "size": 111565,
+   "hash": "cc744506d9fe5dcfd33127ffbddc2324d6d9a8fe22504bea8caea4c21d574b1c"
   },
   {
    "id": "gesetze",
@@ -171,9 +171,9 @@
    "desc": "Zweites Aussehen mit weniger Text, mehr Rundungen und frischeren Farben. In Skriva mit 🎨 oder im HUB unter App-Einstellungen umschaltbar, das klassische Design bleibt erhalten.",
    "deps": [],
    "required": false,
-   "version": "1.0.2",
-   "size": 9667,
-   "hash": "5044eedac7959d4f6fd11eb988e352398684aa1b38f3ea915586c6f26e637981"
+   "version": "1.0.3",
+   "size": 9577,
+   "hash": "8540e4ca650ed55af2c1ceadc2dc1c4778058c37c5d332deea568e891e1876a5"
   },
   {
    "id": "terminal",
@@ -192,8 +192,8 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 24633,
-   "sha256": "1e39e763128ba5228b6bd789c36c4c383309d6bdf3b1023f247ac54d5914af6b"
+   "size": 24342,
+   "sha256": "765d1c8af2ad6cb63bc5e4bd5bf64a7d1dcbed71a53df91f389b3643788e6e1f"
   },
   {
    "path": "core/css/100-basis.css",
@@ -213,8 +213,8 @@
    "path": "core/css/120-layout.css",
    "feature": "core",
    "type": "css",
-   "size": 38704,
-   "sha256": "97c48381346914414789ae1225824b2d08a97979c3fe2b079189e48f97bb7a2b"
+   "size": 38780,
+   "sha256": "8149511eb7bfae8becc1fb9d173208c4d4292f408a026174fe0783f2add84a82"
   },
   {
    "path": "features/kalender/css/130-kalender.css",
@@ -283,8 +283,8 @@
    "path": "core/css/220-dialoge.css",
    "feature": "core",
    "type": "css",
-   "size": 6329,
-   "sha256": "f247fd8d4bd28aa4a60051d4afdf5ff87114c7b29201a5cf54d23575b028fad9"
+   "size": 6266,
+   "sha256": "cca57e4f1d1d31cbfe5547702afedae349cd6868e6e120f7870d68638632c750"
   },
   {
    "path": "features/terminal/css/230-terminal.css",
@@ -318,8 +318,8 @@
    "path": "features/modern/css/900-modern.css",
    "feature": "modern",
    "type": "css",
-   "size": 8448,
-   "sha256": "b8a86cd33a82bfff80e3660b640358531401a140fc45f5ef07a556c831264a24"
+   "size": 8358,
+   "sha256": "498f860761384c319c0c6e0b3963c0a222df125b06a51edfab21989fa713e1bf"
   },
   {
    "path": "features/catchup/data/curriculum.json",
@@ -392,6 +392,13 @@
    "sha256": "4ca761c1c13bef9833fe94d7e53d0e07bf765fb660315c96d51320d7e2baf680"
   },
   {
+   "path": "core/js/105-mathlive.js",
+   "feature": "core",
+   "type": "js",
+   "size": 848211,
+   "sha256": "6d9be8e86af5bad46989d6f09a24810470b9b8d92631ecbe145263dd896e83bc"
+  },
+  {
    "path": "features/modern/js/105-design.js",
    "feature": "modern",
    "type": "js",
@@ -416,8 +423,8 @@
    "path": "core/js/120-speichern.js",
    "feature": "core",
    "type": "js",
-   "size": 2291,
-   "sha256": "7b053d1ad98d99c6aef22e6615c1b22b3636cfd68dbc9c848edcd9e7aef0f0dc"
+   "size": 2276,
+   "sha256": "1e9199339c41ff2b00aaff5b7201f38444bcd538f4fbf434926c88a650cb9ebd"
   },
   {
    "path": "core/js/130-explorer.js",
@@ -444,8 +451,8 @@
    "path": "core/js/160-dokument.js",
    "feature": "core",
    "type": "js",
-   "size": 19055,
-   "sha256": "8a3659095a14355e10757bf349b0b2109994b95dac00e8b8f5dcd33f8e2a7e96"
+   "size": 29083,
+   "sha256": "d7140a0937a46c7b3e805dfa9bc51a1d7616c776e86b3c22dac27a0d214d6778"
   },
   {
    "path": "features/diagramme/js/170-zeichnung.js",
@@ -490,18 +497,18 @@
    "sha256": "857ec26870b0ed75096408b070d967ef2ed1bcb1c63aa4a32952f2f97b616868"
   },
   {
-   "path": "core/js/230-inhaltsverzeichnis-links.js",
+   "path": "core/js/230-sprungziele-tipps.js",
    "feature": "core",
    "type": "js",
-   "size": 21025,
-   "sha256": "94f14ea21ce718785e7942e02f33b46ec3d023916c4c9717ec8658df9d84a3df"
+   "size": 14011,
+   "sha256": "a542124059812377ca4a06e7d166f5345db0e1264d313d72cc286ebb269fe212"
   },
   {
    "path": "core/js/235-diaplot.js",
    "feature": "core",
    "type": "js",
-   "size": 8036,
-   "sha256": "43cf8b36ae43957c79d8f152de04084bdd440ea663c73a3146a6228eaafc97f6"
+   "size": 7978,
+   "sha256": "0a527c1bd7875bf2dc9c293c3153a109948517f9b68a13ac638a8558b47a9354"
   },
   {
    "path": "features/rechner/js/240-taschenrechner.js",
@@ -675,8 +682,8 @@
    "path": "features/lexikon/js/480-begriffe-im-text.js",
    "feature": "lexikon",
    "type": "js",
-   "size": 5375,
-   "sha256": "5426ff1dfbffeac288525c004d95f3820e061019d877fbdd355ff6edb0e36e16"
+   "size": 5365,
+   "sha256": "66a5cab05ded422c14eeda67b64445dd9dadbe9ab062861d640966f5faf604c8"
   },
   {
    "path": "features/kalender/js/490-kalender.js",
@@ -710,8 +717,8 @@
    "path": "core/js/530-menues.js",
    "feature": "core",
    "type": "js",
-   "size": 8159,
-   "sha256": "0f96c02870380521140773590ba897bbd23722adf2f8c52b9cad671377c0025c"
+   "size": 7951,
+   "sha256": "f81bb1911f7279fdf098fc265e02e0b2b74592f1e1aedb39d512351c84ac6215"
   },
   {
    "path": "features/lernapps/js/540-lernapps.js",

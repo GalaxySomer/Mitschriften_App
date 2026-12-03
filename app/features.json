@@ -3,7 +3,7 @@
   "requires": { "hub": "2.4.8" },
   "features": [
     { "id": "core", "name": "Grundprogramm", "required": true, "icon": "✦",
-      "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln, Tabellen mit Formeln, Bilder, Erklärungsboxen, Inhaltsverzeichnis, Verlinken, Randnotizen und PDF-Export." },
+      "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln zum Anklicken und Tippen (ohne LaTeX), Tabellen mit Formeln, Bilder, Erklärungsboxen, Randnotizen und PDF-Export." },
     { "id": "diagramme", "name": "Grafiken mit Diaplot", "icon": "📈", "desc": "Diagramme, Koordinatensysteme, Funktionsgrafiken, Zeichnungen und beschriftete Bilder in der Mitschrift. Erstellt und bearbeitet werden sie in Diaplot, das dafür installiert sein muss.",
       "requires": { "apps": { "diaplot": "1.1.1" } } },
     { "id": "rechner", "name": "Rechner & Gleichungen", "icon": "🧮", "desc": "Taschenrechner mit schriftlichem Rechenweg, Gleichungslöser und Ergebnis beim Markieren." },

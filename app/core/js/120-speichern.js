@@ -24,7 +24,7 @@ function scheduleSave() {
   dirty = true;
   setSaveState("Ungespeichert …");
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => { saveNow(); refreshTocs(); updatePageMarks(); }, 600);
+  saveTimer = setTimeout(() => { saveNow(); updatePageMarks(); }, 600);
 }
 async function flushSave() {
   if (typeof Learn !== "undefined") await Learn.flush();

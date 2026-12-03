@@ -74,7 +74,6 @@ html.modern .cm-item { border-radius: 8px; }
 html.modern .def-box { border-left-width: 3px; border-radius: 4px 14px 14px 4px; }
 html.modern .note-table th { background: #f3f4fb; }
 html.modern .note-table td, html.modern .note-table th { border-color: #d9dcea; }
-html.modern .toc { border-radius: 14px; border-color: var(--line); background: #fafbff; }
 html.modern .text-content pre, html.modern .math-edit textarea { border-radius: 10px; }
 html.modern .draw-canvas { border-radius: 12px; }
 html.modern .img-empty { border-radius: 16px; }

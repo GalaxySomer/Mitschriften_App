@@ -329,6 +329,19 @@ button.crumb:hover { background: var(--accent-soft); }
 .math-snips { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
 .math-snips button { padding: 1px 7px; font-size: 13px; }
 .math-hint { font-size: 12px; color: var(--muted); margin: 2px 0 6px; }
+/* Formel-Editor (MathLive) */
+.math-block.editing:has(.math-edit.ml) .math-view { display: none; }
+.math-tabs { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+.math-tabs button { border: 0; background: none; border-radius: 6px 6px 0 0; padding: 4px 10px; font-size: 13px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.math-tabs button.on { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+.math-tabs .math-kb { margin-left: auto; color: var(--text, inherit); }
+.math-pal { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.math-pal button { min-width: 34px; height: 34px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; border-radius: 6px; }
+.math-pal .katex { font-size: 1em; }
+.math-lines { display: flex; flex-direction: column; gap: 6px; }
+.math-lines math-field { display: block; width: 100%; font-size: 22px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.math-lines math-field:focus-within { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.math-lines math-field::part(menu-toggle), .math-lines math-field::part(virtual-keyboard-toggle) { display: none; }
 .math-view { cursor: text; min-height: 30px; padding: 4px 0; overflow-x: auto; }
 .math-view .line { margin: 4px 0; text-align: center; }
 .math-view .raw { font-family: ui-monospace, Consolas, monospace; text-align: left; }
@@ -386,10 +399,10 @@ button.crumb:hover { background: var(--accent-soft); }
 .block.has-margin .block-ctrl button[data-a=margin] { display: none; }
 
 /* Links */
-.text-content a, .toc a { color: var(--accent); text-decoration: none; cursor: pointer; }
+.text-content a { color: var(--accent); text-decoration: none; cursor: pointer; }
 .text-content a.lnk-term { color: inherit; border-bottom: 2px dotted var(--accent); }
 .text-content a.lnk-note::before { content: "↗ "; font-size: .85em; }
-.text-content a:hover, .toc a:hover { text-decoration: underline; }
+.text-content a:hover { text-decoration: underline; }
 .flash { animation: flash 1.6s ease-out; }
 @keyframes flash { 0%, 30% { background: #fff4b3; } 100% { background: transparent; } }
 #tip {
@@ -447,23 +460,8 @@ img.fx-img[data-size=l] { max-width: 100%; }
 #fxPop .fx-btns [hidden] { display: none; }
 #fxPop code { background: #f0f2f5; padding: 0 3px; border-radius: 3px; }
 
-/* Inhaltsverzeichnis */
-.toc { border: 1px solid var(--line); border-radius: 6px; padding: 10px 16px; }
-.toc-title { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
-.toc-sub { font-weight: 600; font-size: 13px; color: var(--muted); margin-top: 8px; text-transform: uppercase; letter-spacing: .04em; }
-.toc ol, .toc ul { margin: 4px 0; padding-left: 22px; }
-.toc .empty { color: var(--muted); font-size: 13px; }
-.toc-bar { display: none; gap: 8px; margin-bottom: 6px; font-size: 13px; align-items: center; }
-.block.focused .toc-bar { display: flex; }
 
 /* Link-Auswahl */
-#linkDlg { position: fixed; inset: 0; background: rgba(20,30,40,.35); z-index: 60; display: none; align-items: center; justify-content: center; padding: 16px; }
-#linkDlg.open { display: flex; }
-#linkDlg .box { background: #fff; border-radius: 10px; width: 420px; max-width: 100%; max-height: 80vh; overflow-y: auto; padding: 16px 18px; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
-#linkDlg h3 { margin: 0 0 4px; font-size: 16px; }
-#linkDlg .grp { font-size: 12px; text-transform: uppercase; color: var(--muted); margin: 12px 0 4px; letter-spacing: .04em; }
-#linkDlg .opt { display: block; width: 100%; text-align: left; margin: 3px 0; padding: 6px 10px; }
-#linkDlg .none { font-size: 13px; color: var(--muted); }
 
 #addBar { position: relative; display: flex; justify-content: center; margin-top: 28px; padding-top: 16px; border-top: 1px dashed var(--line); }
 #addPlus { width: 40px; height: 40px; border-radius: 50%; font-size: 24px; line-height: 1; padding: 0; color: var(--accent); border-color: var(--accent); background: #fff; transition: transform .15s; }

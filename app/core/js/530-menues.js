@@ -57,12 +57,6 @@ document.getElementById("addNumTable").onclick = () => {
   b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash");
 };
 document.getElementById("addDefine").onclick = () => addBlock({ type: "define" });
-document.getElementById("addToc").onclick = () => {
-  const el = makeBlock({ type: "toc" });
-  blocksEl.prepend(el);
-  el.scrollIntoView({ behavior: "smooth", block: "center" });
-  scheduleSave();
-};
 document.getElementById("addTable").onclick = () => addBlock({ type: "table" });
 document.getElementById("addImage").onclick = () => addBlock({ type: "image" });
 /* + Menü zum Einfügen mit Suche (für Mitschriften und Karteikarten) */
@@ -70,7 +64,7 @@ const AddMenu = (() => {
   const plus = document.getElementById("addPlus"), menu = document.getElementById("addMenu"), search = document.getElementById("addSearch");
   const home = document.getElementById("addBar");
   const items = [...menu.querySelectorAll(".add-item")], none = menu.querySelector(".add-none");
-  const NOCARD = ["addToc"];
+  const NOCARD = [];
   const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ß/g, "ss");
   let sel = 0, anchor = plus, closes = 0;
   const visible = () => items.filter(b => !b.hidden);
