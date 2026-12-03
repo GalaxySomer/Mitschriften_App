@@ -156,6 +156,46 @@
   .ov-file { color: var(--muted); font-size: 12px; margin-top: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .spin { display: inline-block; width: 13px; height: 13px; border: 2px solid #d9ddff; border-top-color: var(--accent); border-radius: 50%; animation: sp 1s linear infinite; vertical-align: -2px; }
   @keyframes sp { to { transform: rotate(360deg); } }
+  /* Einstellungen */
+  .set-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 14px; box-shadow: var(--shadow); }
+  .set-card h3 { margin: 0 0 3px; font-size: 15px; }
+  .set-card > p { margin: 0 0 14px; color: var(--muted); font-size: 12.5px; }
+  .designs { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)); gap: 12px; }
+  .dsg { border: 2px solid var(--line); border-radius: 14px; padding: 10px; background: #fff; text-align: left; display: flex; flex-direction: column; gap: 8px; }
+  .dsg:hover { border-color: #b9c0ff; }
+  .dsg.on { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(79,93,255,.1); }
+  .dsg b { display: flex; align-items: center; gap: 8px; }
+  .dsg small { color: var(--muted); font-weight: 400; }
+  .pv { width: 100%; height: 92px; border-radius: 8px; display: grid; grid-template-columns: 30% 1fr; grid-template-rows: 14px 1fr; overflow: hidden; border: 1px solid #dde1ea; }
+  .pv i { display: block; }
+  .pv .pv-top { grid-column: 1 / 3; }
+  .pv.classic { background: #eef1f5; border-radius: 4px; }
+  .pv.classic .pv-top { background: #fff; border-bottom: 1px solid #d5dbe3; }
+  .pv.classic .pv-side { background: #fff; border-right: 1px solid #d5dbe3; padding: 6px; }
+  .pv.classic .pv-side i { height: 6px; background: #2f6fde; border-radius: 2px; }
+  .pv.classic .pv-page { margin: 8px 12px 0; background: #fff; border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,.1); }
+  .pv.modern { background: linear-gradient(135deg, #f3f4fa, #f1eefd); border-radius: 12px; }
+  .pv.modern .pv-top { background: rgba(255,255,255,.9); }
+  .pv.modern .pv-side { padding: 6px; background: rgba(255,255,255,.6); }
+  .pv.modern .pv-side i { height: 7px; background: linear-gradient(90deg, #5b6cff, #7b5cff); border-radius: 99px; }
+  .pv.modern .pv-page { margin: 8px 12px 0; background: #fff; border-radius: 10px 10px 0 0; box-shadow: 0 4px 12px rgba(23,26,44,.08); }
+  .pw-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  .pw-row input, .lock input { border: 1px solid var(--line-2); border-radius: 10px; padding: 8px 12px; font: inherit; min-width: 200px; }
+  .pw-row input:focus, .lock input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79,93,255,.15); }
+  .msg { font-size: 12.5px; margin-top: 8px; }
+  .msg.err { color: var(--err); } .msg.ok { color: var(--ok); }
+  .switch { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; }
+  /* Passwortabfrage */
+  #lock { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center;
+          background: radial-gradient(90% 90% at 0% 0%, rgba(74,91,255,.55), transparent 60%), radial-gradient(80% 80% at 100% 100%, rgba(139,77,255,.5), transparent 60%), rgba(17,19,30,.88); backdrop-filter: blur(6px); }
+  .lock { background: #fff; border-radius: 22px; padding: 30px 32px 26px; width: 380px; max-width: calc(100% - 32px); text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,.4); }
+  .lock img { width: 68px; height: 68px; }
+  .lock h2 { margin: 10px 0 2px; font-size: 21px; }
+  .lock p { margin: 0 0 18px; color: var(--muted); }
+  .lock input { width: 100%; text-align: center; font-size: 16px; letter-spacing: 2px; }
+  .lock .acts { display: flex; gap: 8px; justify-content: center; margin-top: 16px; }
+  .lock.shake { animation: shake .35s; }
+  @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -204,7 +244,7 @@
       <div class="info"><h1 id="dName"></h1><div class="tag" id="dTag"></div><div class="meta" id="dMeta"></div></div>
       <div class="acts" id="dActs"></div>
     </div>
-    <div class="tabs"><button class="tab on" data-tab="features">Features</button><button class="tab" data-tab="info">Info</button></div>
+    <div class="tabs"><button class="tab on" data-tab="features">Features</button><button class="tab" data-tab="settings">Einstellungen</button><button class="tab" data-tab="info">Info</button></div>
     <div id="t-features">
       <div class="fhead"><b id="fTitle">Features</b><span class="muted" id="fInfo"></span><span class="sp"></span>
         <button class="btn ghost" id="selAll">Alle auswählen</button><button class="btn ghost" id="selNone">Nur Grundprogramm</button></div>
@@ -212,10 +252,31 @@
       <div class="apply"><span class="txt" id="applyTxt"></span><button class="btn" id="btnReset" hidden>Zurücksetzen</button><button class="btn primary big" id="btnApply" disabled>Installieren</button></div>
     </div>
     <div id="t-info" hidden><div class="kv" id="infoKv"></div></div>
+    <div id="t-settings" hidden>
+      <div class="set-card">
+        <h3>Design</h3><p>So sieht die App aus. Du kannst es auch in der App selbst mit 🎨 umschalten.</p>
+        <div class="designs">
+          <button class="dsg" data-design="classic"><span class="pv classic"><i class="pv-top"></i><span class="pv-side"><i></i></span><i class="pv-page"></i></span><b>Klassisch</b><small>Das bekannte Aussehen mit Beschriftungen.</small></button>
+          <button class="dsg" data-design="modern"><span class="pv modern"><i class="pv-top"></i><span class="pv-side"><i></i></span><i class="pv-page"></i></span><b>Modern <span class="chip new" id="modernChip" hidden>wird installiert</span></b><small>Weniger Text, mehr Rundungen, frischere Farben.</small></button>
+        </div>
+        <div class="msg" id="dsgMsg"></div>
+      </div>
+      <div class="set-card">
+        <h3>Passwortschutz</h3><p>Die App öffnet sich erst, wenn das Passwort eingegeben wurde.</p>
+        <div id="pwState" class="switch"></div>
+        <div class="pw-row" id="pwOld" hidden><input type="password" id="pwCur" placeholder="Aktuelles Passwort" autocomplete="current-password"></div>
+        <div class="pw-row" id="pwNewRow" hidden><input type="password" id="pwNew" placeholder="Neues Passwort" autocomplete="new-password"><input type="password" id="pwNew2" placeholder="Wiederholen" autocomplete="new-password"></div>
+        <div class="pw-row" id="pwActs"></div>
+        <div class="msg" id="pwMsg"></div>
+      </div>
+    </div>
   </section>
 </main>
 <div id="overlay" hidden><div class="ov"><div class="top"><img id="ovIcon" alt=""><div><b id="ovTitle">Wird installiert …</b><div class="ov-file" id="ovSub" style="margin:0"></div></div></div><div class="bar"><div id="ovBar"></div></div><div class="ov-file" id="ovFile"></div></div></div>
 <div class="menu" id="menu" hidden></div>
+<div id="lock" hidden><form class="lock" id="lockBox"><img id="lockIcon" alt=""><h2 id="lockName"></h2><p>🔒 Passwort eingeben, um die App zu öffnen.</p>
+  <input type="password" id="lockPw" autocomplete="current-password" aria-label="Passwort"><div class="msg err" id="lockMsg"></div>
+  <div class="acts"><button type="button" class="btn" id="lockCancel">Abbrechen</button><button type="submit" class="btn primary">Öffnen</button></div></form></div>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -225,7 +286,7 @@ const deDate = iso => { try { return new Date(iso).toLocaleDateString("de-DE", {
 const icon = a => "assets/" + a.id + ".svg";
 
 let HUBV = "", APPS = [];                 // Apps mit lokalem Stand
-const R = {}, checking = {}, sel = {};    // GitHub-Stand, Prüfung läuft, Feature-Auswahl je App
+const R = {}, checking = {}, sel = {}, S = {};   // S: App-Einstellungen    // GitHub-Stand, Prüfung läuft, Feature-Auswahl je App
 let view = "apps", cur = null, tab = "features";
 
 /* ---------- Daten ---------- */
@@ -254,7 +315,7 @@ function stateChip(a) {
   if (!a.installed.check.ok) return '<span class="chip err">Reparatur nötig</span>';
   if (hasUpdate(a)) return '<span class="chip upd">Update ' + esc(R[a.id].update.version) + "</span>";
   if (checking[a.id]) return '<span class="chip gray"><span class="spin"></span> prüft …</span>';
-  return '<span class="chip inst">Aktuell</span>';
+  return '<span class="chip inst">Aktuell</span>' + (S[a.id] && S[a.id].password ? ' <span class="chip gray" title="Passwortgeschützt">🔒</span>' : "");
 }
 function rowHtml(a) {
   const i = a.installed;
@@ -324,7 +385,8 @@ function renderApp() {
   if (!i && R[a.id] && !R[a.id].ok) b.push('<div class="banner err"><span class="txt"><b>GitHub ist nicht erreichbar.</b> ' + esc(R[a.id].error) + '</span><button class="btn" data-act="check" data-id="' + a.id + '">Nochmal versuchen</button></div>');
   $("dBanners").innerHTML = b.join("");
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.tab === tab));
-  $("t-features").hidden = tab !== "features"; $("t-info").hidden = tab !== "info";
+  $("t-features").hidden = tab !== "features"; $("t-info").hidden = tab !== "info"; $("t-settings").hidden = tab !== "settings";
+  if (tab === "settings") renderSettings(a);
   // Features
   const upd = new Set(hasUpdate(a) ? R[a.id].update.changed.map(f => f.id) : []);
   const by = id => cat.find(f => f.id === id) || { name: id };
@@ -358,10 +420,10 @@ function renderApp() {
 }
 
 /* ---------- Aktionen ---------- */
-function go(v, id) { view = v; if (id) cur = id; if (v === "app") tab = "features"; closeMenu(); render(); document.querySelector("main").scrollTop = 0; }
+function go(v, id) { view = v; if (id) cur = id; if (v === "app") tab = "features"; pwMode = null; delete $("dsgMsg").dataset.keep; $("pwMsg").textContent = ""; closeMenu(); render(); document.querySelector("main").scrollTop = 0; }
 function openMenu(btn, id) {
   const a = A(id), i = a.installed, m = $("menu");
-  const items = [["detail", "Details & Features"], ...(i ? [["check", "Nach Updates suchen"], ["dir", "Installationsordner öffnen"], ["repair", "Reparieren"]] : []), ["repo", "Auf GitHub ansehen"], ...(i ? [["-"], ["uninstall", "Deinstallieren", "danger"]] : [])];
+  const items = [["detail", "Details & Features"], ...(i ? [["settings", "App-Einstellungen"], ["check", "Nach Updates suchen"], ["dir", "Installationsordner öffnen"], ["repair", "Reparieren"]] : []), ["repo", "Auf GitHub ansehen"], ...(i ? [["-"], ["uninstall", "Deinstallieren", "danger"]] : [])];
   m.innerHTML = items.map(([k, t, c]) => k === "-" ? "<hr>" : '<button class="' + (c || "") + '" data-act="' + k + '" data-id="' + id + '">' + esc(t) + "</button>").join("");
   m.hidden = false;
   const r = btn.getBoundingClientRect();
@@ -376,7 +438,15 @@ async function act(k, id, el) {
   if (k !== "more") closeMenu();
   if (k === "more") return $("menu").hidden ? openMenu(el, id) : closeMenu();
   if (k === "detail" || k === "install") { if (!sel[id] || !sel[id].size) sel[id] = closeDeps(a, new Set(a.installed ? a.installed.features : catalog(a).map(f => f.id))); return go("app", id); }
-  if (k === "open") { el && (el.disabled = true); const r = await hub.launch(id); if (!r.ok) { alert(r.error); if (el) el.disabled = false; } return; }
+  if (k === "open") {
+    el && (el.disabled = true);
+    const r = await hub.launch(id);
+    if (el) el.disabled = false;
+    if (r.locked) return showLock(a);
+    if (!r.ok) alert(r.error);
+    return;
+  }
+  if (k === "settings") { if (!sel[id] || !sel[id].size) sel[id] = closeDeps(a, new Set(a.installed ? a.installed.features : catalog(a).map(f => f.id))); go("app", id); tab = "settings"; return render(); }
   if (k === "update") return run(id, "update", null, a.name + " wird aktualisiert");
   if (k === "repair") return run(id, R[id] && R[id].ok ? "update" : "features", a.installed.features, a.name + " wird repariert");
   if (k === "check") return check(id);
@@ -416,6 +486,69 @@ $("selNone").onclick = () => { sel[cur] = closeDeps(A(cur), new Set()); render()
 $("btnReset").onclick = () => { const a = A(cur); sel[cur] = closeDeps(a, new Set(instSet(a))); render(); };
 $("btnApply").onclick = () => { const a = A(cur); return run(cur, a.installed ? "features" : "install", [...sel[cur]], a.installed ? "Features werden geändert" : a.name + " wird installiert"); };
 
+/* ---------- App-Einstellungen ---------- */
+let pwMode = null;   // null | "set" | "change" | "remove"
+function renderSettings(a) {
+  const s = S[a.id] || { design: "classic", password: false }, i = a.installed;
+  const hasModern = !!(i && i.features.includes("modern"));
+  document.querySelectorAll(".dsg").forEach(b => { b.classList.toggle("on", b.dataset.design === s.design); b.disabled = !i; });
+  $("modernChip").hidden = !i || hasModern;
+  if (!i) $("dsgMsg").textContent = "Erst installieren, dann lässt sich das Design wählen.";
+  else if (!$("dsgMsg").dataset.keep) $("dsgMsg").textContent = "";
+  $("pwState").innerHTML = s.password ? "🔒 Passwortschutz ist an" : "🔓 Kein Passwort";
+  $("pwOld").hidden = !(s.password && (pwMode === "change" || pwMode === "remove"));
+  $("pwNewRow").hidden = !(pwMode === "set" || pwMode === "change");
+  $("pwActs").innerHTML = !i ? "" : pwMode ? '<button class="btn" data-pw="cancel">Abbrechen</button><button class="btn primary" data-pw="save">' + (pwMode === "remove" ? "Passwortschutz ausschalten" : "Speichern") + "</button>"
+    : s.password ? '<button class="btn" data-pw="change">Passwort ändern</button><button class="btn" data-pw="remove">Ausschalten</button>' : '<button class="btn primary" data-pw="set">Passwort festlegen</button>';
+}
+document.querySelector(".designs").addEventListener("click", async e => {
+  const b = e.target.closest(".dsg"); if (!b || b.disabled) return;
+  const a = A(cur), d = b.dataset.design;
+  if (d === "modern" && !a.installed.features.includes("modern")) {
+    const ok = await run(a.id, "features", [...new Set([...a.installed.features, "modern"])], "Modernes Design wird installiert");
+    if (!ok) return;
+  }
+  await hub.setDesign(a.id, d); S[a.id].design = d;
+  $("dsgMsg").className = "msg ok"; $("dsgMsg").textContent = "Gespeichert. Gilt beim nächsten Öffnen von " + a.name + ".";
+  $("dsgMsg").dataset.keep = 1; render();
+});
+$("pwActs").addEventListener("click", async e => {
+  const b = e.target.closest("[data-pw]"); if (!b) return;
+  const a = A(cur), k = b.dataset.pw, m = $("pwMsg");
+  m.className = "msg"; m.textContent = "";
+  if (k !== "save") { pwMode = k === "cancel" ? null : k; ["pwCur", "pwNew", "pwNew2"].forEach(x => $(x).value = ""); render(); const f = !$("pwOld").hidden ? $("pwCur") : $("pwNew"); if (pwMode) f.focus(); return; }
+  let neu = "";
+  if (pwMode !== "remove") {
+    neu = $("pwNew").value;
+    if (neu.length < 4) { m.className = "msg err"; m.textContent = "Das Passwort muss mindestens 4 Zeichen lang sein."; return; }
+    if (neu !== $("pwNew2").value) { m.className = "msg err"; m.textContent = "Die beiden Passwörter stimmen nicht überein."; return; }
+  }
+  const r = await hub.setPassword(a.id, $("pwCur").value, neu);
+  if (!r.ok) { m.className = "msg err"; m.textContent = r.error; return; }
+  S[a.id].password = !!neu; pwMode = null; ["pwCur", "pwNew", "pwNew2"].forEach(x => $(x).value = "");
+  m.className = "msg ok"; m.textContent = neu ? "Passwort gespeichert. " + a.name + " fragt ab jetzt beim Öffnen danach." : "Passwortschutz ist aus.";
+  render();
+});
+["pwCur", "pwNew", "pwNew2"].forEach(x => $(x).addEventListener("keydown", e => { if (e.key === "Enter") { const s = document.querySelector('[data-pw="save"]'); if (s) s.click(); } }));
+
+// Passwortabfrage vor dem Öffnen
+let lockId = null;
+function showLock(a) {
+  lockId = a.id; $("lockIcon").src = icon(a); $("lockName").textContent = a.name; $("lockMsg").textContent = ""; $("lockPw").value = "";
+  $("lock").hidden = false; setTimeout(() => $("lockPw").focus(), 30);
+}
+$("lockCancel").onclick = () => { $("lock").hidden = true; lockId = null; };
+$("lock").addEventListener("keydown", e => { if (e.key === "Escape") $("lockCancel").click(); });
+$("lockBox").addEventListener("submit", async e => {
+  e.preventDefault();
+  const r = await hub.launch(lockId, $("lockPw").value);
+  if (r.ok) return;
+  if (!r.locked) { $("lock").hidden = true; return alert(r.error); }
+  $("lockMsg").textContent = r.wait ? "Zu viele Fehlversuche. Bitte " + r.wait + " Sekunden warten." : "Falsches Passwort.";
+  $("lockPw").select();
+  const box = $("lockBox"); box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
+});
+
 /* ---------- Installation mit Fortschritt ---------- */
 hub.onProgress(p => {
   if (p.phase === "download") { $("ovBar").style.width = (p.total ? Math.round(p.done / p.total * 100) : 100) + "%"; $("ovFile").textContent = p.file || (p.files ? p.files + " Dateien · " + mb(p.total) : "Alles schon vorhanden"); }
@@ -448,6 +581,7 @@ const checkAll = () => Promise.all(APPS.map(a => check(a.id)));
   const r = await hub.apps();
   HUBV = r.hubVersion; APPS = r.apps;
   APPS.forEach(a => { sel[a.id] = a.installed ? new Set(a.installed.features) : new Set(); });
+  await Promise.all(APPS.map(async a => { S[a.id] = await hub.settings(a.id); }));
   // noch nichts installiert: gleich die erste App zum Installieren zeigen
   if (!APPS.some(a => a.installed)) { view = "app"; cur = APPS[0].id; }
   render();

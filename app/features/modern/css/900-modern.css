@@ -1,0 +1,115 @@
+/* ================= Modernes Design =================
+   Gilt nur, wenn <html class="modern"> gesetzt ist (Umschalter 🎨 in der Kopfzeile oder im HUB).
+   Nur Bildschirm: Druck und PDF-Export bleiben unverändert. */
+@media screen {
+html.modern {
+  --bg: #f3f4fa; --panel: #ffffff; --page: #ffffff; --text: #171a2c; --muted: #6c7189; --line: #e4e6f0;
+  --accent: #5b6cff; --accent-2: #7b5cff; --accent-soft: #eef0ff; --danger: #e0475b;
+  --r: 12px; --r-lg: 18px; --sh: 0 1px 2px rgba(23,26,44,.04), 0 6px 22px rgba(23,26,44,.06);
+  --sh-pop: 0 14px 40px rgba(23,26,44,.16), 0 2px 6px rgba(23,26,44,.06);
+  color-scheme: light;
+}
+html.modern body { font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; background: var(--bg);
+  background-image: radial-gradient(1200px 500px at 100% -10%, rgba(123,92,255,.07), transparent 60%), radial-gradient(900px 400px at -10% 110%, rgba(91,108,255,.06), transparent 60%); }
+html.modern ::selection { background: rgba(91,108,255,.22); }
+html.modern * { scrollbar-width: thin; scrollbar-color: #c9cddc transparent; }
+
+/* Knöpfe, Eingaben */
+html.modern button { border-radius: 10px; transition: background .12s, border-color .12s, box-shadow .12s; }
+html.modern button.primary, html.modern button.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent; box-shadow: 0 3px 10px rgba(91,108,255,.25); }
+html.modern button.primary:hover { filter: brightness(1.06); }
+html.modern input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]), html.modern select, html.modern textarea { border-radius: 10px; }
+html.modern :focus-visible { outline-color: var(--accent); }
+
+/* Kopfzeile: weniger Text, Symbole mit Tooltip */
+html.modern #appbar { position: relative; z-index: 60; background: rgba(255,255,255,.82); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid rgba(228,230,240,.8); padding: 7px 12px; gap: 4px; }
+html.modern .ab-group { border-left: none; padding: 0 4px; gap: 4px; }
+html.modern .ab-btn { border-radius: 10px; padding: 6px 10px; border-color: transparent; }
+html.modern .ab-btn:hover { background: #f0f1f8; }
+html.modern .ab-btn.on { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+html.modern .ab-btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 3px 10px rgba(91,108,255,.28); }
+html.modern .ab-split > .ab-btn.primary { border-radius: 12px 0 0 12px; padding-left: 13px; }
+html.modern .ab-split .ab-caret { border-radius: 0 12px 12px 0; border-left-color: rgba(255,255,255,.3); }
+html.modern .ab-trig .ab-l { display: none; }
+html.modern .ab-trig { gap: 3px; padding: 6px 9px; }
+html.modern .ab-trig.open { background: var(--accent-soft); }
+html.modern #btnNew .ab-l { font-size: 0; }
+html.modern #btnNew .ab-l::after { content: attr(data-short); font-size: 13.5px; font-weight: 600; }
+html.modern .ab-logo { font-weight: 750; letter-spacing: .1px; }
+html.modern .ab-drop { border-radius: 16px; border-color: var(--line); box-shadow: var(--sh-pop); padding: 6px; top: calc(100% + 8px); }
+html.modern .ab-drop .ab-btn { border-radius: 10px; padding: 7px 10px; }
+html.modern .ab-drop .ab-hint:not(#btnQuickState) { display: none; }
+html.modern .ab-dsep { background: var(--line); margin: 5px 8px; }
+
+/* Seitenleiste */
+html.modern #sidebar { background: rgba(255,255,255,.7); border-right: 1px solid var(--line); }
+html.modern .side-head { padding: 10px 10px 2px; }
+html.modern #sideSearch { border-radius: 12px; background: #f3f4f9; border-color: transparent; }
+html.modern #sideSearch:focus { background: #fff; border-color: #c9cfff; box-shadow: 0 0 0 3px rgba(91,108,255,.12); outline: none; }
+html.modern #sideClose, html.modern #sideOpen { border-radius: 10px; border-color: transparent; background: transparent; }
+html.modern #tree { padding: 10px 8px 12px; }
+html.modern .tree-row { border-radius: 10px; padding: 5px 8px; margin: 1px 0; }
+html.modern .tree-row:hover { background: #f0f1f8; }
+html.modern .tree-row.sel { background: var(--accent-soft); border-color: transparent; }
+html.modern .tree-row.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 3px 10px rgba(91,108,255,.25); }
+html.modern .tree-row .acts button { border-radius: 7px; }
+html.modern .sb-foot { border-top-color: var(--line); }
+
+/* Dokument */
+html.modern #main { padding: 28px; }
+html.modern #page { border-radius: var(--r-lg); box-shadow: var(--sh); border: 1px solid rgba(228,230,240,.7); }
+html.modern #head { border-bottom: 2px solid #e8eaf3; }
+html.modern #head label { letter-spacing: .06em; font-size: 11px; }
+html.modern #fach, html.modern #datum, html.modern #titel { border-bottom-color: transparent; border-radius: 0; }
+html.modern #head input:hover { border-bottom-color: var(--line); }
+html.modern #titel { letter-spacing: -.3px; }
+html.modern .block { border-radius: 14px; padding: 8px 10px; }
+html.modern .block:hover { border-color: #eceef6; background: #fcfcfe; }
+html.modern .block.focused { border-color: #d6dbff; background: #fff; box-shadow: 0 0 0 4px rgba(91,108,255,.06); }
+html.modern .block-ctrl { background: transparent; top: -15px; gap: 3px; }
+html.modern .block-ctrl button { border-radius: 99px; background: #fff; box-shadow: 0 1px 4px rgba(23,26,44,.08); }
+html.modern .block-tag { display: none; }
+html.modern .text-bar { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 5px; box-shadow: 0 4px 16px rgba(23,26,44,.06); gap: 3px; margin-bottom: 8px; }
+html.modern .text-bar button { border-color: transparent; background: transparent; border-radius: 8px; }
+html.modern .text-bar button:hover { background: #f0f1f8; }
+html.modern .text-bar button.on, html.modern .text-bar button.active { background: var(--accent-soft); color: var(--accent); box-shadow: none; }
+html.modern .ts-pop, html.modern #txtAcPop, html.modern .tb-pal, html.modern #ctxMenu, html.modern #lawMen, html.modern #fxPop, html.modern #glHlBar { border-radius: 14px; box-shadow: var(--sh-pop); border-color: var(--line); }
+html.modern .cm-item { border-radius: 8px; }
+html.modern .def-box { border-left-width: 3px; border-radius: 4px 14px 14px 4px; }
+html.modern .note-table th { background: #f3f4fb; }
+html.modern .note-table td, html.modern .note-table th { border-color: #d9dcea; }
+html.modern .toc { border-radius: 14px; border-color: var(--line); background: #fafbff; }
+html.modern .text-content pre, html.modern .math-edit textarea { border-radius: 10px; }
+html.modern .draw-canvas { border-radius: 12px; }
+html.modern .img-empty { border-radius: 16px; }
+html.modern #addPlus { border: none; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 6px 18px rgba(91,108,255,.35); }
+html.modern #addPlus:hover { filter: brightness(1.07); }
+html.modern #addMenu { border-radius: 18px; box-shadow: var(--sh-pop); border-color: var(--line); }
+html.modern #addSearch { border-radius: 12px; background: #f3f4f9; border-color: transparent; }
+html.modern .add-item { border-radius: 10px; }
+html.modern .page-mark { border-top-color: #d6daea; }
+html.modern .page-mark span { background: #c7cce0; }
+html.modern .crumb { border-radius: 8px; }
+
+/* Willkommen: kurz */
+html.modern #welcome { border-radius: 22px; box-shadow: var(--sh); padding: 36px 40px; border: 1px solid rgba(228,230,240,.7); }
+html.modern #welcome h1 { letter-spacing: -.4px; }
+html.modern #welcome > p:not(.small):not(.w-short), html.modern #wNote { display: none; }
+html.modern #welcome .w-short { display: block; color: var(--muted); font-size: 16px; margin: 6px 0 20px; }
+html.modern .w-acts button { border-radius: 12px; padding: 9px 18px; }
+
+/* Fenster, Dialoge, Karten */
+html.modern .fwin { border-radius: 18px; border-color: var(--line); box-shadow: var(--sh-pop); overflow: hidden; }
+html.modern .fwin.front { border-color: #d6dbff; }
+html.modern .fwin.front .fw-head { background: linear-gradient(135deg, #f1f2ff, #f6f1ff); }
+html.modern .lm-box, html.modern .cd-box { border-radius: 20px; }
+html.modern .fs-sec { border-radius: 14px; }
+html.modern .fv-banner { border-radius: 14px; }
+html.modern .cu-session, html.modern .cu-logbox, html.modern .cu-day, html.modern .cu-mod, html.modern .cu-timer { border-radius: 16px; border-color: var(--line); }
+html.modern .cu-toast { border-radius: 12px; background: #1d2033; }
+html.modern .lex-item, html.modern .gl-item { border-radius: 10px; }
+html.modern #lexQ, html.modern #glexQ { border-radius: 12px; }
+html.modern .qc-pop { border-radius: 14px; border-color: #d6dbff; box-shadow: var(--sh-pop); }
+html.modern #folderView .fv-card { border-radius: 16px; }
+}
+html:not(.modern) .w-short { display: none; }

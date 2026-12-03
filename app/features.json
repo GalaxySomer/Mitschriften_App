@@ -16,6 +16,7 @@
     { "id": "kalender", "name": "Kalender", "icon": "📅", "desc": "Stundenplan, Hausaufgaben und Termine mit Erinnerungen." },
     { "id": "lernapps", "name": "Lern-Apps", "icon": "🃏", "desc": "Karteikarten, Quiz, Zuordnen und Lückentexte mit Wiederholungen." },
     { "id": "catchup", "name": "Catch-up", "icon": "🧭", "desc": "Lernplan nach Modulhandbuch und Lern-Timer.", "deps": ["kalender", "lernapps"] },
+    { "id": "modern", "name": "Modernes Design", "icon": "🎨", "desc": "Zweites Aussehen mit weniger Text, mehr Rundungen und frischeren Farben. In Skriva mit 🎨 oder im HUB unter App-Einstellungen umschaltbar, das klassische Design bleibt erhalten." },
     { "id": "terminal", "name": "Terminal", "icon": ">_", "desc": "Terminal wie in VS Code für Dateien und Python." }
   ]
 }
