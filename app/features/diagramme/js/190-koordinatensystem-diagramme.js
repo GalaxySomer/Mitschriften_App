@@ -136,10 +136,9 @@ function makePlotBlock(data) {
   const st = Object.assign({ fns: ["x^2 - 2"], pts: "", x0: -5, x1: 5, y0: -4, y1: 6, grid: true, special: false, h: 360, title: "" }, JSON.parse(JSON.stringify(data.plot || {})));
   if (!Array.isArray(st.fns)) st.fns = [];
   const W = 720;
-  const edit = document.createElement("div"); edit.className = "plot-edit no-print";
   const host = document.createElement("div"); host.className = "viz-host";
   const info = document.createElement("div"); info.className = "plot-info small";
-  el.append(edit, host, info);
+  el.append(host, info);
   const NAMES = ["f", "g", "h", "k", "p", "q", "r", "s"];
   let fnsCompiled = [];
 
@@ -183,10 +182,10 @@ function makePlotBlock(data) {
   const S = Viz.svg("svg", { class: "viz-svg plot-svg", role: "img" });
   host.appendChild(S); host.tabIndex = -1;
   const tp = Viz.tip(host);
-  let hov = null, drag = null;
+  let hov = null;
   const toLocal = e => { const r = S.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H(), r]; };
   S.addEventListener("pointermove", e => {
-    if (drag || !hov) return;
+    if (!hov) return;
     const [px, , r] = toLocal(e), h = hov.h;
     const tEl = e.target.getAttribute && e.target.getAttribute("data-tip");
     const x = IX(px);
@@ -203,30 +202,6 @@ function makePlotBlock(data) {
     tp.show(html, e.clientX - r.left, e.clientY - r.top);
   });
   S.addEventListener("pointerleave", () => { if (hov) hov.hover.style.display = "none"; tp.hide(); });
-  // Verschieben mit der Maus, Zoomen mit dem Mausrad (beim Bearbeiten) oder Strg+Rad
-  S.addEventListener("pointerdown", e => {
-    if (e.button !== 0) return;
-    el.classList.add("editing"); syncEdit();
-    const r = S.getBoundingClientRect();
-    drag = { x: e.clientX, y: e.clientY, v: [st.x0, st.x1, st.y0, st.y1], sx: (st.x1 - st.x0) / r.width, sy: (st.y1 - st.y0) / r.height, moved: false };
-    S.setPointerCapture(e.pointerId);
-  });
-  S.addEventListener("pointermove", e => {
-    if (!drag) return;
-    if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 3) drag.moved = true;
-    if (!drag.moved) return;
-    tp.hide(); if (hov) hov.hover.style.display = "none";
-    const dx = (e.clientX - drag.x) * drag.sx, dy = (e.clientY - drag.y) * drag.sy;
-    st.x0 = drag.v[0] - dx; st.x1 = drag.v[1] - dx; st.y0 = drag.v[2] + dy; st.y1 = drag.v[3] + dy;
-    schedule();
-  });
-  S.addEventListener("pointerup", () => { if (drag && drag.moved) { roundView(); syncEdit(); scheduleSave(); } drag = null; });
-  S.addEventListener("wheel", e => {
-    if (!(el.classList.contains("editing") || e.ctrlKey)) return;
-    e.preventDefault();
-    const [px, py] = toLocal(e);
-    zoomAt(IX(px), IY(py), e.deltaY > 0 ? 1.15 : 1 / 1.15);
-  }, { passive: false });
   function draw() {
     compileAll();
     const h = H(), s = S;
@@ -310,102 +285,23 @@ function makePlotBlock(data) {
     hover.style.display = "none";
     info.innerHTML = infoParts.join("<br>") + fnsCompiled.filter(f => !f.ok && f.body).map(f => "<span class='plot-err'>⚠ " + esc(f.name) + ": " + esc(f.err) + "</span>").join("<br>");
   }
-  let raf = 0;
-  function schedule() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); }
-  function roundView() { const r = v => +v.toPrecision(6); st.x0 = r(st.x0); st.x1 = r(st.x1); st.y0 = r(st.y0); st.y1 = r(st.y1); }
-  function zoomAt(cx, cy, k) {
-    st.x0 = cx - (cx - st.x0) * k; st.x1 = cx + (st.x1 - cx) * k; st.y0 = cy - (cy - st.y0) * k; st.y1 = cy + (st.y1 - cy) * k;
-    roundView(); schedule(); syncEdit(); scheduleSave();
-  }
-  function fitY() {
-    compileAll();
-    let lo = Infinity, hi = -Infinity;
-    fnsCompiled.forEach(fc => { if (!fc.ok) return; const ys = []; for (let k = 0; k <= 400; k++) { let y; try { y = fc.f(st.x0 + (st.x1 - st.x0) * k / 400); } catch (e) {} if (isFinite(y)) ys.push(y); } ys.sort((a, b) => a - b); if (ys.length) { lo = Math.min(lo, ys[Math.floor(ys.length * .02)]); hi = Math.max(hi, ys[Math.ceil(ys.length * .98) - 1]); } });
-    parsePoints(st.pts).forEach(p => { lo = Math.min(lo, p.y); hi = Math.max(hi, p.y); });
-    if (!isFinite(lo)) { lo = -5; hi = 5; }
-    if (hi - lo < 1e-9) { lo -= 1; hi += 1; }
-    const pad = (hi - lo) * .1;
-    st.y0 = +(Math.min(lo - pad, 0 < lo ? -pad : lo - pad)).toPrecision(4); st.y1 = +(hi + pad).toPrecision(4);
-    if (lo > 0 && lo < (hi - lo)) st.y0 = -+(pad).toPrecision(3);
-    roundView();
-  }
-  function equalScale() {
-    const cy = (st.y0 + st.y1) / 2, half = (st.x1 - st.x0) * H() / W / 2;
-    st.y0 = cy - half; st.y1 = cy + half; roundView();
-  }
-
-  /* Eingabe */
-  function buildEdit() {
-    edit.innerHTML = "";
-    const fl = document.createElement("div"); fl.className = "plot-fns";
-    st.fns.forEach((src, k) => {
-      const row = document.createElement("div"); row.className = "plot-fn";
-      const sp = FnTerm.split(src);
-      const name = sp.name || NAMES[k] || "f" + (k + 1);
-      row.innerHTML = "<span class='plot-sw'></span><span class='plot-fname'></span><input spellcheck='false' autocomplete='off'><button title='Funktion entfernen'>✕</button>";
-      row.querySelector(".plot-sw").style.background = (Array.isArray(st.colors) && st.colors[k]) || Viz.SERIES[k % 8];
-      row.querySelector(".plot-fname").textContent = name + "(x) =";
-      const inp = row.querySelector("input");
-      inp.value = sp.name ? sp.body.trim() : src;
-      inp.placeholder = "z. B. 0,5x^2 - 2x + 1 oder sin(x)";
-      inp.oninput = () => { st.fns[k] = sp.name ? sp.name + "(x) = " + inp.value : inp.value; schedule(); scheduleSave(); };
-      inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); add(); } };
-      row.querySelector("button").onclick = () => { st.fns.splice(k, 1); buildEdit(); draw(); scheduleSave(); };
-      fl.appendChild(row);
-    });
-    const add = () => { if (st.fns.length >= 8) return; st.fns.push(""); buildEdit(); edit.querySelectorAll(".plot-fn input")[st.fns.length - 1].focus(); };
-    const addB = document.createElement("button"); addB.textContent = "＋ Funktion"; addB.onclick = add; addB.disabled = st.fns.length >= 8;
-    fl.appendChild(addB);
-    const opts = document.createElement("div"); opts.className = "plot-opts";
-    opts.innerHTML = `<label>Punkte <input class="pl-pts" placeholder="z. B. A(1|2); B(-3|0,5)" spellcheck="false"></label>
-      <label>x von <input class="pl-n" data-k="x0"> bis <input class="pl-n" data-k="x1"></label>
-      <label>y von <input class="pl-n" data-k="y0"> bis <input class="pl-n" data-k="y1"></label>
-      <span class="plot-btns"><button data-a="fit" title="y-Bereich an die Funktionen anpassen">↕ Einpassen</button><button data-a="eq" title="Gleiche Einheit auf x- und y-Achse">1:1</button><button data-a="std" title="Zurück auf −10 bis 10">Standard</button><button data-a="in" title="Vergrößern">＋</button><button data-a="out" title="Verkleinern">−</button></span>
-      <label><input type="checkbox" class="pl-grid"> Gitter</label>
-      <label title="Nullstellen, Hoch-/Tiefpunkte und Schnittpunkt mit der y-Achse markieren"><input type="checkbox" class="pl-sp"> Besondere Punkte</label>
-      <label>Höhe <select class="pl-h"><option value="260">klein</option><option value="360">mittel</option><option value="480">groß</option></select></label>
-      <label>Titel <input class="pl-title-in" placeholder="optional"></label>`;
-    edit.append(fl, opts);
-    const q = c => opts.querySelector(c);
-    q(".pl-pts").value = st.pts; q(".pl-pts").oninput = () => { st.pts = q(".pl-pts").value; schedule(); scheduleSave(); };
-    q(".pl-title-in").value = st.title || ""; q(".pl-title-in").oninput = () => { st.title = q(".pl-title-in").value; schedule(); scheduleSave(); };
-    opts.querySelectorAll(".pl-n").forEach(i => { i.onchange = () => { const v = parseFloat(i.value.replace(",", ".")); if (isFinite(v)) { st[i.dataset.k] = v; if (st.x1 <= st.x0 || st.y1 <= st.y0) { st[i.dataset.k] = NaN; } } if (!isFinite(st[i.dataset.k])) syncEdit(); else { draw(); scheduleSave(); } }; });
-    q(".pl-grid").checked = st.grid; q(".pl-grid").onchange = () => { st.grid = q(".pl-grid").checked; draw(); scheduleSave(); };
-    q(".pl-sp").checked = st.special; q(".pl-sp").onchange = () => { st.special = q(".pl-sp").checked; draw(); scheduleSave(); };
-    q(".pl-h").value = String(st.h); q(".pl-h").onchange = () => { st.h = +q(".pl-h").value; draw(); scheduleSave(); };
-    opts.querySelectorAll("[data-a]").forEach(b => b.onclick = () => {
-      const a = b.dataset.a, cx = (st.x0 + st.x1) / 2, cy = (st.y0 + st.y1) / 2;
-      if (a === "fit") fitY(); else if (a === "eq") equalScale(); else if (a === "std") { st.x0 = -10; st.x1 = 10; st.y0 = -10 * H() / W * 1.3; st.y1 = -st.y0; roundView(); }
-      else if (a === "in") return zoomAt(cx, cy, 1 / 1.4); else if (a === "out") return zoomAt(cx, cy, 1.4);
-      syncEdit(); draw(); scheduleSave();
-    });
-    syncEdit();
-  }
-  function syncEdit() { edit.querySelectorAll(".pl-n").forEach(i => { if (document.activeElement !== i) i.value = Viz.num(+st[i.dataset.k], 4).replace(/\./g, ""); }); }
-  el.addEventListener("focusin", () => el.classList.add("editing"));
-  host.addEventListener("click", () => { el.classList.add("editing"); });
-  onBlur(el, () => el.classList.remove("editing"));
-  // Restore (alte Werte bei ungültiger Eingabe)
   ["x0", "x1", "y0", "y1"].forEach(k => { if (!isFinite(st[k])) st[k] = { x0: -5, x1: 5, y0: -4, y1: 6 }[k]; });
-  buildEdit();
   requestAnimationFrame(draw);
   draw();
   // weitere Angaben (z. B. Farben aus Diaplot) bleiben erhalten
   el._getData = () => ({ type: "plot", plot: Object.assign(JSON.parse(JSON.stringify(st)), { fns: st.fns.slice(), pts: st.pts, x0: st.x0, x1: st.x1, y0: st.y0, y1: st.y1, grid: st.grid, special: st.special, h: st.h, title: st.title }) });
-  el._focus = () => { el.classList.add("editing"); const i = edit.querySelector(".plot-fn input"); if (i) i.focus(); };
+  el._focus = () => {};
   return el;
 }
 
 /* ---------- Diagramm ---------- */
-const CHART_KINDS = [["col", "Säulen"], ["bar", "Balken"], ["line", "Linie"], ["pie", "Kreis"], ["scatter", "Punkte (Streudiagramm)"]];
 function makeChartBlock(data) {
   const el = blockShell("chart-block", "Diagramm");
   const st = Object.assign({ kind: "col", src: "own", rows: [["", "Reihe 1"], ["A", "3"], ["B", "5"], ["C", "2"]], title: "", xlabel: "", ylabel: "", stacked: false, h: 320 }, JSON.parse(JSON.stringify(data.chart || {})));
   const W = 720;
-  const edit = document.createElement("div"); edit.className = "chart-edit no-print";
   const host = document.createElement("div"); host.className = "viz-host";
   const note = document.createElement("div"); note.className = "plot-info small";
-  el.append(edit, host, note);
+  el.append(host, note);
   const P = v => typeof v === "number" ? v : (typeof Sheet !== "undefined" ? Sheet.parseNum(v) : parseFloat(String(v).replace(",", ".")));
   const colorOf = k => (Array.isArray(st.colors) && st.colors[k]) || Viz.SERIES[k % 8];   // eigene Farben aus Diaplot
   const strip = h => { const d = document.createElement("div"); d.innerHTML = h || ""; return d.textContent.trim(); };
@@ -571,46 +467,13 @@ function makeChartBlock(data) {
     if (m.series.length > 1) Viz.text(s, W / 2, h - 6, "Kreisdiagramm zeigt nur die erste Reihe: " + se.name, { class: "ch-note", "text-anchor": "middle" });
   }
 
-  /* Eingabe */
-  function buildEdit() {
-    edit.innerHTML = `<div class="chart-row">
-        <label>Art <select class="ch-kind">${CHART_KINDS.map(([k, l]) => `<option value="${k}">${l}</option>`).join("")}</select></label>
-        <label>Daten <select class="ch-src"></select></label>
-        <label class="ch-stackl"><input type="checkbox" class="ch-stack"> gestapelt</label>
-        <label>Höhe <select class="ch-h"><option value="240">klein</option><option value="320">mittel</option><option value="440">groß</option></select></label></div>
-      <div class="chart-row"><label>Titel <input class="ch-t" placeholder="optional"></label><label class="ch-axl">x-Achse <input class="ch-x" placeholder="optional"></label><label class="ch-axl">y-Achse <input class="ch-y" placeholder="optional"></label></div>
-      <div class="ch-own"><div class="small">Eine Zeile pro Kategorie, Werte mit <b>;</b> trennen. Die erste Zeile enthält die Namen der Reihen. Daten aus Excel kannst du direkt einfügen.</div><textarea class="ch-data" rows="5" spellcheck="false"></textarea></div>`;
-    const q = c => edit.querySelector(c);
-    q(".ch-kind").value = st.kind;
-    const srcSel = q(".ch-src");
-    const fillSrc = () => {
-      srcSel.innerHTML = '<option value="own">Eigene Werte</option>' + tables().map((t, k) => { const r = t._getData().rows[0] || []; return `<option value="table:${t.dataset.tid}">Tabelle ${k + 1}: ${esc(r.map(strip).filter(Boolean).slice(0, 3).join(", ").slice(0, 40))}</option>`; }).join("");
-      if (st.src !== "own" && !srcSel.querySelector(`option[value="${CSS.escape(st.src)}"]`)) srcSel.insertAdjacentHTML("beforeend", `<option value="${esc(st.src)}">(Tabelle nicht gefunden)</option>`);
-      srcSel.value = st.src;
-    };
-    fillSrc(); srcSel.addEventListener("focus", fillSrc); srcSel.addEventListener("mousedown", fillSrc);
-    const syncVis = () => { q(".ch-own").hidden = st.src !== "own"; q(".ch-stackl").hidden = !(st.kind === "col" || st.kind === "bar"); edit.querySelectorAll(".ch-axl").forEach(x => x.hidden = st.kind === "pie"); };
-    q(".ch-kind").onchange = () => { st.kind = q(".ch-kind").value; syncVis(); draw(); scheduleSave(); };
-    srcSel.onchange = () => { st.src = srcSel.value; syncVis(); draw(); scheduleSave(); };
-    q(".ch-stack").checked = !!st.stacked; q(".ch-stack").onchange = () => { st.stacked = q(".ch-stack").checked; draw(); scheduleSave(); };
-    q(".ch-h").value = String(st.h); q(".ch-h").onchange = () => { st.h = +q(".ch-h").value; draw(); scheduleSave(); };
-    [["ch-t", "title"], ["ch-x", "xlabel"], ["ch-y", "ylabel"]].forEach(([c, k]) => { q("." + c).value = st[k] || ""; q("." + c).oninput = () => { st[k] = q("." + c).value; draw(); scheduleSave(); }; });
-    const ta = q(".ch-data");
-    ta.value = st.rows.map(r => r.join("; ")).join("\n");
-    ta.oninput = () => { st.rows = ta.value.split("\n").filter(l => l.trim()).map(l => l.split(/\t|;/).map(x => x.trim())); draw(); scheduleSave(); };
-    syncVis();
-  }
-  el.addEventListener("focusin", () => el.classList.add("editing"));
-  host.addEventListener("click", () => el.classList.add("editing"));
-  onBlur(el, () => el.classList.remove("editing"));
   const onTable = e => { if (!el.isConnected) return; if (st.src === "table:" + e.detail) draw(); };
   document.addEventListener("mitschriften-table", onTable);
-  buildEdit();
   draw();
   requestAnimationFrame(() => { draw(); });
   // weitere Angaben (z. B. Farben und Wertebeschriftung aus Diaplot) bleiben erhalten
   el._getData = () => ({ type: "chart", chart: Object.assign(JSON.parse(JSON.stringify(st)), { kind: st.kind, src: st.src, rows: st.rows.map(r => r.slice()), title: st.title, xlabel: st.xlabel, ylabel: st.ylabel, stacked: st.stacked, h: st.h }) });
   el._rows = rowsNow;   // aktuelle Werte (auch aus einer verknüpften Tabelle), z. B. für Diaplot
-  el._focus = () => { el.classList.add("editing"); const t = edit.querySelector(".ch-data"); if (t) t.focus(); };
+  el._focus = () => {};
   return el;
 }

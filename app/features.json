@@ -3,8 +3,8 @@
   "features": [
     { "id": "core", "name": "Grundprogramm", "required": true, "icon": "✦",
       "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln, Tabellen mit Formeln, Bilder, Erklärungsboxen, Inhaltsverzeichnis, Verlinken, Randnotizen und PDF-Export." },
-    { "id": "zeichnen", "name": "Zeichnen", "icon": "✏️", "desc": "Zeichnung-Block: Freihand, Linien, Pfeile, Formen, Koordinatenachsen und Text." },
-    { "id": "diagramme", "name": "Diagramme & Grafik-Werkzeug", "icon": "📈", "desc": "Koordinatensystem mit Funktionen, Säulen-, Linien- und Kreisdiagramme und das Grafik-Werkzeug für Wirtschaft und Mathe." },
+    { "id": "diagramme", "name": "Grafiken mit Diaplot", "icon": "📈", "desc": "Diagramme, Koordinatensysteme, Funktionsgrafiken, Zeichnungen und beschriftete Bilder in der Mitschrift. Erstellt und bearbeitet werden sie in Diaplot, das dafür installiert sein muss.",
+      "requires": { "apps": { "diaplot": "1.1.1" } } },
     { "id": "rechner", "name": "Rechner & Gleichungen", "icon": "🧮", "desc": "Taschenrechner mit schriftlichem Rechenweg, Gleichungslöser und Ergebnis beim Markieren." },
     { "id": "zahlensysteme", "name": "Zahlensysteme", "icon": "🔢", "desc": "Umrechnen zwischen Basen, Rechnen in Zahlensystemen mit Zweierkomplement und Zahlentabellen." },
     { "id": "logik", "name": "Logik", "icon": "⊻", "desc": "Logiktabellen, DNF/KNF, Vereinfachung und KV-Diagramme." },

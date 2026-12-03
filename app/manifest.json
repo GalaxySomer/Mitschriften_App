@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "app": "Skriva",
- "version": "2.3.0",
+ "version": "2.4.0",
  "date": "2026-12-03",
  "repo": "GalaxySomer/Skriva",
  "branch": "main",
  "hub": {
-  "latest": "2.4.0",
-  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.4.0"
+  "latest": "2.4.4",
+  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.4.4"
  },
  "features": [
   {
@@ -17,31 +17,25 @@
    "icon": "✦",
    "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln, Tabellen mit Formeln, Bilder, Erklärungsboxen, Inhaltsverzeichnis, Verlinken, Randnotizen und PDF-Export.",
    "deps": [],
-   "version": "1.0.3",
-   "size": 305682,
-   "hash": "e66dffa869cef7deb115433de42df21eda7349a3b5223c5cad8bce9304a06a5b"
-  },
-  {
-   "id": "zeichnen",
-   "name": "Zeichnen",
-   "icon": "✏️",
-   "desc": "Zeichnung-Block: Freihand, Linien, Pfeile, Formen, Koordinatenachsen und Text.",
-   "deps": [],
-   "required": false,
-   "version": "1.0.1",
-   "size": 14690,
-   "hash": "10b502c84984ec71a9cd3663fd5c491dd9c9c8226272a2a36208e858b5aedc2e"
+   "version": "1.0.4",
+   "size": 306719,
+   "hash": "ec4327f13daef6027eca5320d457e32d4ad7235cdd6ca856a37813dba3b8495e"
   },
   {
    "id": "diagramme",
-   "name": "Diagramme & Grafik-Werkzeug",
+   "name": "Grafiken mit Diaplot",
    "icon": "📈",
-   "desc": "Koordinatensystem mit Funktionen, Säulen-, Linien- und Kreisdiagramme und das Grafik-Werkzeug für Wirtschaft und Mathe.",
+   "desc": "Diagramme, Koordinatensysteme, Funktionsgrafiken, Zeichnungen und beschriftete Bilder in der Mitschrift. Erstellt und bearbeitet werden sie in Diaplot, das dafür installiert sein muss.",
+   "requires": {
+    "apps": {
+     "diaplot": "1.1.1"
+    }
+   },
    "deps": [],
    "required": false,
-   "version": "1.0.1",
-   "size": 103955,
-   "hash": "2e55526c9741ea0530790160cc3b39b0e50fcc4e7af2b38453956731c4adbda9"
+   "version": "1.0.2",
+   "size": 69169,
+   "hash": "d59e8227842ba87be51740c02951184e11ef35187e27372bbbf8fc6ccc7cd176"
   },
   {
    "id": "rechner",
@@ -195,8 +189,8 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 24765,
-   "sha256": "23d4f04585f67564bd096665be8feb3e05690b288ead86e97eef34fe58788b71"
+   "size": 24913,
+   "sha256": "daf4f97b5f1f9c218d82dacf5de8b77c39bfa980a4888777169995f28533e5dd"
   },
   {
    "path": "core/css/100-basis.css",
@@ -209,15 +203,15 @@
    "path": "features/diagramme/css/110-diagramme.css",
    "feature": "diagramme",
    "type": "css",
-   "size": 8713,
-   "sha256": "7c216bc9489a592db85ea4e15446f3bcbc3169b9ff03b460a7cc6186195cc3f0"
+   "size": 3380,
+   "sha256": "f47107d992f038aef82f1bbe995f5ba1bdbc5678ba298533270a04cbc779c263"
   },
   {
    "path": "core/css/120-layout.css",
    "feature": "core",
    "type": "css",
-   "size": 38370,
-   "sha256": "6d36430e7b8efd9e16532bd32db788138580bcb1c0a4198545243df177082f06"
+   "size": 37903,
+   "sha256": "f0d603b1d72d3c9b808c6ab26ae997f8d7ab23c2dc12c4bbbe7edfcbe11cc518"
   },
   {
    "path": "features/kalender/css/130-kalender.css",
@@ -307,8 +301,8 @@
    "path": "core/css/250-bloecke.css",
    "feature": "core",
    "type": "css",
-   "size": 3432,
-   "sha256": "8df3c640b69edd16a8c5433efaf6af614e22a0e0772da16f66573ade1717c25e"
+   "size": 3620,
+   "sha256": "06217cccf1e5689c65136d6ab2b75d0bef9a90ae05cb178ab94ee1b490b09474"
   },
   {
    "path": "features/python/css/260-datei-block.css",
@@ -391,8 +385,8 @@
    "path": "core/js/100-features.js",
    "feature": "core",
    "type": "js",
-   "size": 1892,
-   "sha256": "29f47f596f236f06c3f836daa001dd5d6a854acb19d4a7c028aeba2c186a3589"
+   "size": 1863,
+   "sha256": "4ca761c1c13bef9833fe94d7e53d0e07bf765fb660315c96d51320d7e2baf680"
   },
   {
    "path": "features/modern/js/105-design.js",
@@ -440,15 +434,15 @@
    "path": "core/js/160-dokument.js",
    "feature": "core",
    "type": "js",
-   "size": 19049,
-   "sha256": "7ac05c20f415e9cd666fc379cae0f5f41b1b63e098d800be177ff0dc2cf92415"
+   "size": 19055,
+   "sha256": "8a3659095a14355e10757bf349b0b2109994b95dac00e8b8f5dcd33f8e2a7e96"
   },
   {
-   "path": "features/zeichnen/js/170-zeichnung.js",
-   "feature": "zeichnen",
+   "path": "features/diagramme/js/170-zeichnung.js",
+   "feature": "diagramme",
    "type": "js",
-   "size": 14690,
-   "sha256": "c26053b0e43f73fcc43fa66173bc14aa1c2266b17b6e34f33c0234060fa4c0e0"
+   "size": 6999,
+   "sha256": "129ce76fa3085e92c5ed46ff7cf650d7128cc3c2a3086da834448244022e68c8"
   },
   {
    "path": "core/js/180-tabellenkalkulation.js",
@@ -461,15 +455,15 @@
    "path": "features/diagramme/js/190-koordinatensystem-diagramme.js",
    "feature": "diagramme",
    "type": "js",
-   "size": 42953,
-   "sha256": "681cc0dec7d3297291bfc051e23fbd1dfb67d9a43aa84bbbac25fb9f6b5200b7"
+   "size": 31732,
+   "sha256": "cc42e7c67c259236fd1b241d31f156f8fb263a71ebca3df73d35ea8d38026bff"
   },
   {
    "path": "features/diagramme/js/200-grafik-werkzeug.js",
    "feature": "diagramme",
    "type": "js",
-   "size": 52289,
-   "sha256": "c4a286ec2dcc28dd13c4561d3be91503089f6539bdaaa831d0812ceba2657281"
+   "size": 27058,
+   "sha256": "56d962ef1b281c0c698b452a24e5548eefc3c186aae7004a1e4e6a92c2e36ec3"
   },
   {
    "path": "core/js/210-tabelle.js",
@@ -496,8 +490,8 @@
    "path": "core/js/235-diaplot.js",
    "feature": "core",
    "type": "js",
-   "size": 6129,
-   "sha256": "cd45209420ec1c81b746f90e3c82e64ce0b6a45917cc4cdd38d42e6c4eb03253"
+   "size": 8036,
+   "sha256": "43cf8b36ae43957c79d8f152de04084bdd440ea663c73a3146a6228eaafc97f6"
   },
   {
    "path": "features/rechner/js/240-taschenrechner.js",
@@ -706,8 +700,8 @@
    "path": "core/js/530-menues.js",
    "feature": "core",
    "type": "js",
-   "size": 8875,
-   "sha256": "ef1f8814e21e291ef35ae1ef7101ac2dc453563bd902b77ef7dadbff9f7aa8c1"
+   "size": 8159,
+   "sha256": "0f96c02870380521140773590ba897bbd23722adf2f8c52b9cad671377c0025c"
   },
   {
    "path": "features/lernapps/js/540-lernapps.js",

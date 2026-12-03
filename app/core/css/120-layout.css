@@ -338,11 +338,6 @@ button.crumb:hover { background: var(--accent-soft); }
 .math-view .err { color: var(--danger); font-size: 13px; font-family: ui-monospace, monospace; }
 .math-view:empty::before { content: "Klicken, um eine Formel einzugeben"; color: var(--muted); }
 
-.draw-bar { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; align-items: center; }
-.draw-bar button { padding: 1px 8px; font-size: 13px; }
-.draw-bar input[type=color] { width: 32px; height: 26px; padding: 0; border: 1px solid var(--line); border-radius: 4px; }
-.draw-bar select { font-size: 13px; padding: 1px 4px; border: 1px solid var(--line); border-radius: 4px; }
-.draw-bar .sep { width: 1px; height: 20px; background: var(--line); margin: 0 3px; }
 .draw-canvas { width: 100%; display: block; border: 1px solid var(--line); border-radius: 4px; touch-action: none; background: #fff; }
 .draw-print { display: none; width: 100%; }
 

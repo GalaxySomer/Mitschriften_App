@@ -39,8 +39,7 @@ Browser/                  ältere Einzeldatei-Versionen
 | ID | Feature | braucht |
 |---|---|---|
 | core | Grundprogramm (Mitschriften, Explorer, Text, Formeln, Tabellen, Bilder, PDF-Export) | – |
-| zeichnen | Zeichnen | |
-| diagramme | Diagramme & Grafik-Werkzeug | |
+| diagramme | Grafiken mit Diaplot | braucht Diaplot 1.1.1 |
 | rechner | Rechner & Gleichungen | |
 | zahlensysteme | Zahlensysteme | |
 | logik | Logik | |
@@ -87,6 +86,6 @@ Oben in der Datei gilt es für die ganze App, an einem Feature nur für dieses F
 
 ## Diaplot
 
-[Diaplot](https://github.com/GalaxySomer/Diaplot) ist die Grafik-App im HUB. In der Desktop-Version haben Diagramme, Koordinatensysteme, Grafiken, Zeichnungen und Bilder den Knopf **◆ Diaplot**: Die Grafik öffnet sich dort zur genauen Bearbeitung (Farben, Daten, Formen, Beschriftungen) und Änderungen erscheinen sofort wieder in der Mitschrift. Umgekehrt zieht man Grafiken aus Diaplot einfach in die Mitschrift; sie landen als bearbeitbarer Block an der Stelle, wo man sie loslässt.
+[Diaplot](https://github.com/GalaxySomer/Diaplot) ist die Grafik-App im HUB. Grafiken entstehen nur dort: Im „+“-Menü stehen Diagramm, Koordinatensystem, Funktionsgrafik, Zeichnung und Bild beschriften. Jedes Element legt einen Block an und öffnet ihn sofort in Diaplot; Änderungen erscheinen live in der Mitschrift. Skriva zeigt diese Blöcke nur an und hat keine eigenen Editoren mehr dafür. Bearbeiten geht über **◆ In Diaplot bearbeiten** oder per Doppelklick. Das Feature `diagramme` verlangt deshalb Diaplot (`requires.apps`); ist Diaplot nicht installiert, öffnet sich der HUB zum Installieren. Umgekehrt zieht man Grafiken aus Diaplot einfach in die Mitschrift; sie landen als bearbeitbarer Block an der Stelle, wo man sie loslässt.
 
 Die Verbindung steckt in `core/js/235-diaplot.js`. Diaplot benutzt dieselben Datenformate wie die Blöcke hier und kennt ein paar Zusätze, die Skriva ebenfalls anzeigt: `colors` und `values` bei Diagrammen, `colors` bei Koordinatensystemen, bei Zeichnungen `fc`/`fo` (Füllfarbe und -deckkraft), `dash`, `op`, `r`, `b`/`i` und Formen vom Typ `img`, bei Bildern `edit` (Ebenen zum Weiterbearbeiten).
