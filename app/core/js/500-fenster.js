@@ -7,8 +7,7 @@ const Tools = (() => {
     tabCalc: { icon: "🧮", title: "Taschenrechner", w: 320, h: 560 },
     tabConv: { icon: "🔢", title: "Zahlensysteme", w: 390, h: 580 },
     tabEq: { icon: "x=", title: "Gleichungen", w: 390, h: 500 },
-    tabAvr: { icon: "🐞", title: "AVR-Simulator (ATmega328P)", w: 1000, h: 640 },
-    tabCirc: { icon: "🔌", title: "Arduino-Schaltung", w: 1120, h: 700 }
+    tabSim: { icon: "◉", title: "Simulation · Arduino Uno", w: 640, h: 560 }
   };
   const wins = {};
   let z = 700;

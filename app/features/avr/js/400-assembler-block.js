@@ -14,9 +14,9 @@ function makeAsmBlock(data) {
   tpl.innerHTML = '<option value="">Beispiel …</option>' + AVR_EXAMPLES.map((x, i) => '<option value="' + i + '">' + esc(x[0]) + "</option>").join("");
   head.appendChild(tpl);
   const runBtn = btn("▶ Ausführen", "Übersetzen und im Simulator laufen lassen (Strg+Enter)", "code-run");
-  const dbgBtn = btn("🐞 Simulator", "Im Simulator Schritt für Schritt ausführen, wie in Microchip Studio");
-  const circBtn = btn("🔌 Schaltung", "Arduino-Schaltung mit Steckbrett, Bauteilen und Kabeln bauen und live ausprobieren");
-  const flashBtn = btn("⚡ Flashen", "Programm auf einen echten Arduino laden (avrdude, wie „flashen“ in Microchip Studio)");
+  const simBtn = btn("◉ Simulation", "Programm auf dem virtuellen Arduino mit seinen Bauteilen laufen lassen (kleines Fenster). Fehlt eine Schaltung, baut Skriva sie aus dem Code.");
+  const asxBtn = btn("◈ Assemblix", "In Assemblix öffnen: Debugger, Schaltung bearbeiten, echter Arduino. Änderungen erscheinen sofort hier.", "asm-asx");
+  const ardBtn = btn("⚡ Auf Arduino", "Auf den echten Arduino laden – das macht Assemblix (öffnet sich dafür)", "asm-asx");
   const hexBtn = btn("⤓ HEX", "Als Intel-HEX-Datei speichern (z. B. zum Hochladen mit avrdude)");
   const copy = btn("Kopieren", "Quelltext kopieren");
   copy.onclick = async () => { try { await navigator.clipboard.writeText(ta.value); copy.textContent = "Kopiert ✓"; setTimeout(() => { copy.textContent = "Kopieren"; }, 1200); } catch (e) { ta.select(); } };
@@ -47,18 +47,20 @@ function makeAsmBlock(data) {
   let circ = data.circuit ? Circuit.normalize(JSON.parse(JSON.stringify(data.circuit))) : null;
   const circBox = document.createElement("div");
   circBox.className = "asm-circ";
-  circBox.title = "Schaltung bearbeiten und live ausprobieren";
+  circBox.title = "Simulation mit dieser Schaltung öffnen";
   el.append(circBox);
   function renderCirc() {
     const has = circ && !Circuit.isEmpty(circ);
     circBox.hidden = !has;
-    if (has) circBox.innerHTML = '<div class="asm-circ-h small"><span>🔌 Schaltung</span><span class="no-print">Klicken zum Bearbeiten und Ausprobieren</span></div>' + Circuit.previewSvg(circ);
+    if (has) circBox.innerHTML = '<div class="asm-circ-h small"><span>🔌 Schaltung</span><span class="no-print">Klicken für die Simulation · bearbeiten in ◈ Assemblix</span></div>' + Circuit.previewSvg(circ);
   }
   let circT = 0;
   el._circ = () => circ || (circ = Circuit.blank());
   // Bedienung (Taster/Poti) ändert nur den Zustand: Vorschau etwas verzögert neu zeichnen
-  el._circChanged = light => { clearTimeout(circT); circT = setTimeout(renderCirc, light ? 400 : 0); scheduleSave(); };
-  circBox.addEventListener("click", () => CircuitEd.open(el));
+  el._circChanged = light => { clearTimeout(circT); circT = setTimeout(renderCirc, light ? 400 : 0); scheduleSave(); AsmLink.changed(el, "circuit"); };
+  // Schaltung von außen setzen (Assemblix, Übernahme aus der Simulation)
+  el._setCirc = c => { circ = c ? Circuit.normalize(JSON.parse(JSON.stringify(c))) : null; renderCirc(); scheduleSave(); AvrPop.blockChanged(el); };
+  circBox.addEventListener("click", () => AvrPop.open(el));
   renderCirc();
   el._bps = new Set(Array.isArray(data.bps) ? data.bps : []);
   let runMs = data.runMs != null ? data.runMs : 1000;
@@ -84,7 +86,7 @@ function makeAsmBlock(data) {
     e.preventDefault();
     const lh = parseFloat(getComputedStyle(gutter).lineHeight) || 21, pt = parseFloat(getComputedStyle(gutter).paddingTop) || 10;
     const line = Math.floor((e.clientY - gutter.getBoundingClientRect().top - pt) / lh) + 1;
-    if (line >= 1 && line <= ta.value.split("\n").length) { el._toggleBp(line); AvrDebug.bpsChanged(el); }
+    if (line >= 1 && line <= ta.value.split("\n").length) { el._toggleBp(line); AsmLink.changed(el, "bps"); }
   });
   let chW = 0;
   function caretXY() {
@@ -118,7 +120,7 @@ function makeAsmBlock(data) {
     }
     if (e.key === " " && e.ctrlKey) { e.preventDefault(); suggestNow(true); return; }
     if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); e.stopImmediatePropagation(); run(); return; }
-    if (e.key === "F9") { e.preventDefault(); el._toggleBp(v.slice(0, s).split("\n").length); AvrDebug.bpsChanged(el); return; }
+    if (e.key === "F9") { e.preventDefault(); el._toggleBp(v.slice(0, s).split("\n").length); AsmLink.changed(el, "bps"); return; }
     if (e.key === "Tab") {
       e.preventDefault();
       if (s === en && !e.shiftKey) { ins("    ".slice((s - lineStart(s)) % 4)); return; }
@@ -145,7 +147,7 @@ function makeAsmBlock(data) {
     if (t && /\t|\r/.test(t)) { e.preventDefault(); ins(expandTabs(t.replace(/\r\n?/g, "\n"))); }
   });
   ta.addEventListener("input", e => {
-    paint(); scheduleSave(); AvrDebug.srcChanged(el); showDoc();
+    paint(); scheduleSave(); AvrPop.srcChanged(el); AsmLink.changed(el, "src"); showDoc();
     if (ta._skipAc) return;
     if (e.inputType === "insertText" && /[\w.]/.test(e.data || "")) suggestNow(false);
     else if (e.inputType === "deleteContentBackward" && AcPop.open) suggestNow(false);
@@ -264,10 +266,11 @@ function makeAsmBlock(data) {
     })();
   }
   runBtn.onclick = run;
-  dbgBtn.onclick = () => AvrDebug.open(el);
-  flashBtn.onclick = () => AvrFlash.open(el);
+  simBtn.onclick = () => AvrPop.open(el);
+  asxBtn.onclick = () => AsmLink.open(el);
+  ardBtn.onclick = () => AsmLink.open(el, "upload");
+  if (!AsmLink.available) { asxBtn.hidden = true; ardBtn.title = "Auf den echten Arduino laden geht mit Assemblix – das gibt es im HUB."; }
   el._asmRun = run;
-  circBtn.onclick = () => CircuitEd.open(el);
   hexBtn.onclick = () => {
     const r = AvrAsm.assemble(ta.value);
     if (!r.ok) { run(); return; }
@@ -279,6 +282,16 @@ function makeAsmBlock(data) {
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   };
   el._asmSrc = () => ta.value;
+  // Code und Haltepunkte von außen setzen (Live-Verbindung zu Assemblix)
+  el._setSrc = src => {
+    if (src === ta.value) return;
+    const s0 = ta.selectionStart, e0 = ta.selectionEnd;
+    ta.value = expandTabs(String(src));
+    if (document.activeElement === ta) ta.setSelectionRange(Math.min(s0, ta.value.length), Math.min(e0, ta.value.length));
+    paint(); syncIn(); scheduleSave(); AvrPop.srcChanged(el);
+  };
+  el._setBps = list => { el._bps = new Set((list || []).filter(n => Number.isInteger(n) && n > 0)); paintGutter(); scheduleSave(); };
+  el._stdin = () => inTa.value;
   el._asmTitle = () => ((ta.value.match(/^\s*;\s*(.+)$/m) || [])[1] || "AVR-Assembler").slice(0, 60);
   ta.addEventListener("input", syncIn);
   el.querySelector(".block-body") ? el.querySelector(".block-body").append(inBox, outBox) : el.append(inBox, outBox);

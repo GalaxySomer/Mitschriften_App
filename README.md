@@ -44,7 +44,7 @@ Browser/                  ältere Einzeldatei-Versionen
 | zahlensysteme | Zahlensysteme | |
 | logik | Logik | |
 | python | Python | |
-| avr | AVR-Assembler & Arduino (mit avrdude) | |
+| avr | AVR-Assembler & Arduino: Ausführen, Simulation im kleinen Fenster mit Bauteilen; Schaltung, Debugger und echter Arduino über Assemblix | |
 | pdf | PDF-Werkzeuge | |
 | lexikon | Lexikon & Formelsammlung | |
 | gesetze | Gesetze | |
