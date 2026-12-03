@@ -54,6 +54,10 @@ Browser/                  ältere Einzeldatei-Versionen
 | terminal | Terminal | |
 | modern | Modernes Design (zweites Aussehen, umschaltbar) | |
 
+### Codia
+
+Mit [Codia](https://github.com/GalaxySomer/Codia) (HUB ab 2.5.0) hat jeder Python-Block den Knopf **⌘ Codia** (`features/python/js/355-codia.js`): Der Block öffnet sich in der IDE, Änderungen gehen live in beide Richtungen, das Skript sieht die Datei-Blöcke der Mitschrift und schreibt geänderte oder neue Dateien zurück. Bibliotheken, die Codia in die Umgebung `.venv` im Mitschriften-Ordner installiert, nutzen die Python-Blöcke mit: reine Python-Pakete direkt (`PyLocal` in `340-ausfuehren.js`), andere über Pyodide.
+
 ### Ladereihenfolge
 
 Alle Skripte teilen sich einen globalen Gültigkeitsbereich und werden in der Reihenfolge der Nummer vor dem Dateinamen geladen, über alle Features hinweg (z. B. `core/js/160-dokument.js` vor `features/zeichnen/js/170-zeichnung.js`). Neue Dateien bekommen eine passende Nummer.

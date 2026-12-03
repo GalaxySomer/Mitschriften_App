@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "app": "Skriva",
- "version": "2.6.0",
+ "version": "2.6.1",
  "date": "2026-12-03",
  "repo": "GalaxySomer/Skriva",
  "branch": "main",
  "hub": {
-  "latest": "2.4.8",
-  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.4.8"
+  "latest": "2.5.0",
+  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.5.0"
  },
  "requires": {
   "hub": "2.4.8"
@@ -77,12 +77,12 @@
    "id": "python",
    "name": "Python",
    "icon": "🐍",
-   "desc": "Python-Code-Blöcke mit Farben und Vorschlägen, Ausführen im Hintergrund (Pyodide, braucht Internet) und Datei-Blöcke für open().",
+   "desc": "Python-Code-Blöcke mit Farben und Vorschlägen, Ausführen im Hintergrund (Pyodide, braucht Internet) und Datei-Blöcke für open(). Mit Codia: Block per ⌘ Codia live in der IDE bearbeiten, lokal ausführen und simulieren; Bibliotheken aus der Codia-Umgebung im Mitschriften-Ordner werden mitbenutzt.",
    "deps": [],
    "required": false,
-   "version": "1.0.0",
-   "size": 40560,
-   "hash": "47f2158ce0a8150e627110049db66d352df3f371c6440ce72e1f8788e60b02c3"
+   "version": "1.0.1",
+   "size": 47941,
+   "hash": "3de08c5d0809a0b74eee4681427c28eca0d74fc972f6172b1fa2259b3feaab1e"
   },
   {
    "id": "avr",
@@ -255,8 +255,8 @@
    "path": "features/python/css/180-python.css",
    "feature": "python",
    "type": "css",
-   "size": 4144,
-   "sha256": "d7dd3a1d4804c2fb06f2ce264122f9482e3971410bc0e9131a02364a20a20177"
+   "size": 4498,
+   "sha256": "57922d4df0d989589ab4ac8678a96d42d3ad4d26db63ca07bdc66fe1981e1c40"
   },
   {
    "path": "features/avr/css/190-avr.css",
@@ -584,15 +584,22 @@
    "path": "features/python/js/340-ausfuehren.js",
    "feature": "python",
    "type": "js",
-   "size": 6208,
-   "sha256": "415f1471f6b1bd9ebed77302ceb0af08c64e6db2313d31ca0ee45487688097fe"
+   "size": 7937,
+   "sha256": "194379738312b891eb99dbd8f4abf966eb57e176928d0fa79cab6bb4908df08a"
   },
   {
    "path": "features/python/js/350-datei-block.js",
    "feature": "python",
    "type": "js",
-   "size": 17142,
-   "sha256": "a6286a62264a3e25e334e5d36644298eea66ba4ceeb8d0bcd4a268745e56ef72"
+   "size": 18314,
+   "sha256": "6d32a8c98485beea2430e584bb2fe3b2cb9f55e185cc315c5ffc33bb7697b5fc"
+  },
+  {
+   "path": "features/python/js/355-codia.js",
+   "feature": "python",
+   "type": "js",
+   "size": 4126,
+   "sha256": "a6fbf2b0b1514d9f90d7af25093fb8eb0d0b2aa56dd0d611b30704bc6218fd81"
   },
   {
    "path": "features/avr/js/360-assembler.js",

@@ -31,10 +31,10 @@ function makeFileBlock(data) {
   const pr = document.createElement("pre");
   pr.className = "file-print";
   const size = () => { ta.style.height = "auto"; ta.style.height = Math.min(480, Math.max(60, ta.scrollHeight + 2)) + "px"; pr.textContent = ta.value; };
-  ta.addEventListener("input", () => { size(); scheduleSave(); });
+  ta.addEventListener("input", () => { size(); scheduleSave(); if (typeof CodiaLink !== "undefined") CodiaLink.filesChanged(el); });
   ta.addEventListener("keydown", e => { if (e.key === "Tab") { e.preventDefault(); document.execCommand("insertText", false, "\t"); } });
   name.addEventListener("input", () => { upd(); scheduleSave(); });
-  name.addEventListener("change", () => { name.value = cleanFileName(name.value); upd(); scheduleSave(); });
+  name.addEventListener("change", () => { name.value = cleanFileName(name.value); upd(); scheduleSave(); if (typeof CodiaLink !== "undefined") CodiaLink.filesChanged(el); });
   load.addEventListener("mousedown", e => e.preventDefault());
   load.onclick = () => pick.click();
   pick.onchange = async () => {
@@ -54,7 +54,7 @@ function makeFileBlock(data) {
   requestAnimationFrame(size);
   el._getData = () => Object.assign({ type: "file", name: cleanFileName(name.value), text: ta.value }, el.classList.contains("file-zu") ? { zu: true } : {});
   el._focus = () => { setZu(false); ta.focus(); };
-  el._setText = t => { ta.value = t; size(); el.classList.remove("ai-flash"); void el.offsetWidth; el.classList.add("ai-flash"); };
+  el._setText = t => { ta.value = t; size(); if (typeof CodiaLink !== "undefined") CodiaLink.filesChanged(el); el.classList.remove("ai-flash"); void el.offsetWidth; el.classList.add("ai-flash"); };
   return el;
 }
 const FileBlocks = {
@@ -248,7 +248,7 @@ function makeCodeBlock(data) {
     let total = 0;
     showOut("startet …");
     const docFiles = FileBlocks.collect(el);
-    (feat("Term") ? Term.pyOptions() : Promise.resolve({ pkgs: [] })).then(opts => PyRun.run(ta.value, inTa.value, m => {
+    Promise.all([feat("Term") ? Term.pyOptions() : Promise.resolve({ pkgs: [] }), PyLocal.venv()]).then(([opts, venv]) => PyRun.run(ta.value, inTa.value, m => {
       if (m.kind === "status") { showOut(m.text); return; }
       if (m.kind === "files") { const notes = FileBlocks.apply(el, docFiles.sent, m.files); if (notes) out.push({ k: "note", t: notes }); return; }
       if (m.kind === "out" || m.kind === "err" || m.kind === "in") {
@@ -267,13 +267,15 @@ function makeCodeBlock(data) {
           const have = Object.keys(docFiles.sent);
           out.push({ k: "note", t: "Tipp: Python sieht nur die Datei-Blöcke dieser Mitschrift" + (have.length ? " (" + have.join(", ") + ")" : " (bisher keine)") + ". Neue legst du mit + → „Datei“ an.\n" });
         }
+        const miss = out.find(o => o.k === "err" && /ModuleNotFoundError/.test(o.t));
+        if (miss && typeof CodiaLink !== "undefined" && CodiaLink.available) out.push({ k: "note", t: "Tipp: Bibliotheken installierst du in Codia unter 📦 Pakete. Reine Python-Pakete nutzt Skriva dann direkt, andere (wie numpy) lädt es selbst. Mit ⌘ Codia läuft der Code auf deinem PC mit allen Bibliotheken.\n" });
         const now = new Date();
         outInfo = (m.text ? "fertig in " + (m.text >= 1000 ? (m.text / 1000).toFixed(1).replace(".", ",") + " s" : m.text + " ms") + " · " : "") +
           now.toLocaleDateString("de-DE") + " " + now.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
         showOut();
         scheduleSave();
       }
-    }, Object.assign(opts, { files: docFiles.sent })));
+    }, Object.assign(opts, { files: docFiles.sent, venv })));
     if (docFiles.dupes.length) out.push({ k: "note", t: "Hinweis: Mehrere Datei-Blöcke heißen „" + docFiles.dupes.join("“, „") + "“. Benutzt wird jeweils der erste.\n" });
   }
   runBtn.onclick = run;
@@ -282,6 +284,16 @@ function makeCodeBlock(data) {
   el.querySelector(".block-body") ? el.querySelector(".block-body").append(inBox, outBox) : el.append(inBox, outBox);
   syncIn(); showOut();
   paint();
+  // Code von außen setzen (Live aus Codia), Cursor möglichst behalten
+  el._setSrc = src => {
+    if (ta.value === src) return;
+    const a = ta.selectionStart, b = ta.selectionEnd, keep = document.activeElement === ta;
+    ta.value = src;
+    if (keep) ta.setSelectionRange(Math.min(a, src.length), Math.min(b, src.length));
+    paint(); syncIn(); scheduleSave();
+  };
+  ta.addEventListener("input", () => { if (el._codia) el._codia(); });
+  if (typeof CodiaLink !== "undefined") CodiaLink.decorate(el, head, copy);
   el._getData = () => Object.assign({ type: "code", lang: "python", src: ta.value },
     inTa.value ? { stdin: inTa.value } : {}, out.length ? { out, outInfo } : {});
   el._focus = () => ta.focus();
