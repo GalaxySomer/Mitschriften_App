@@ -10,6 +10,18 @@ const { assemble, withDeps } = require("./assemble");
 const ROOT = path.join(__dirname, ".."), APP = path.join(ROOT, "app");
 const arg = n => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
 const meta = JSON.parse(fs.readFileSync(path.join(APP, "features.json"), "utf8"));
+// Abhängigkeiten: "requires": { "hub": "2.4.0", "apps": { "skriva": "2.3.0" } } für die ganze App oder je Feature.
+// Der HUB (ab 2.4.0) installiert sonst nichts, was ein zu alter HUB oder eine zu alte andere App nicht kann.
+function checkReq(r, where) {
+  if (r == null) return;
+  const bad = m => { throw new Error("features.json, " + where + ": " + m); };
+  if (typeof r !== "object") bad("requires muss ein Objekt sein");
+  for (const k of Object.keys(r)) if (k !== "hub" && k !== "apps") bad("unbekannter Schlüssel „" + k + "“ in requires");
+  if (r.hub != null && !/^\d+\.\d+\.\d+$/.test(r.hub)) bad("requires.hub muss eine Version wie 2.4.0 sein");
+  for (const [id, v] of Object.entries(r.apps || {})) if (!/^[a-z0-9][a-z0-9-]*$/.test(id) || !/^\d+\.\d+\.\d+$/.test(v)) bad("requires.apps." + id + " muss eine Version wie 1.2.0 sein");
+}
+checkReq(meta.requires, "App");
+for (const f of meta.features) checkReq(f.requires, "Feature " + f.id);
 const oldMan = (() => { try { return JSON.parse(fs.readFileSync(path.join(APP, "manifest.json"), "utf8")); } catch (e) { return null; } })();
 
 const sha = buf => crypto.createHash("sha256").update(buf).digest("hex");
@@ -57,6 +69,7 @@ const version = arg("--version") || (!oldMan ? "2.0.0" : anyChanged ? bump(oldMa
 const manifest = {
   schema: 1, app: meta.app, version, date: anyChanged || !oldMan ? new Date().toISOString().slice(0, 10) : oldMan.date,
   repo: "GalaxySomer/Skriva", branch: "main", hub: HUB_INFO,
+  ...(meta.requires ? { requires: meta.requires } : {}),
   features, files
 };
 fs.writeFileSync(path.join(APP, "manifest.json"), JSON.stringify(manifest, null, 1) + "\n");

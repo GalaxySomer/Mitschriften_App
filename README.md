@@ -74,6 +74,17 @@ Der HUB vergleicht die Prüfsummen und bietet das Update an. `node tools/build.j
 
 Der HUB liegt im Repository [GalaxySomer/Mitschriften_HUB](https://github.com/GalaxySomer/Mitschriften_HUB) (Bauen, Releases, Selbst-Update). Hier steht in `tools/hub.json` nur die neueste HUB-Version, damit ältere HUBs ohne Selbst-Update einen Hinweis zeigen. `tools/assemble.js` ist dieselbe Datei wie `lib/assemble.js` im HUB.
 
+### Abhängigkeiten (requires)
+
+In `app/features.json` lässt sich festlegen, was die App-Version oder ein einzelnes Feature voraussetzt. Der HUB (ab 2.4.0) prüft das vor dem Installieren und Aktualisieren:
+
+```json
+"requires": { "hub": "2.4.0", "apps": { "skriva": "2.3.0" } }
+```
+
+Oben in der Datei gilt es für die ganze App, an einem Feature nur für dieses Feature. Ist der HUB zu alt, bietet er zuerst ein HUB-Update an; fehlt eine andere App oder ist sie zu alt, installiert oder aktualisiert er sie vorher. `node tools/build.js` prüft die Angaben und schreibt sie ins Manifest. Neue Features brauchen keine neue HUB-Version.
+
+
 ## Diaplot
 
 [Diaplot](https://github.com/GalaxySomer/Diaplot) ist die Grafik-App im HUB. In der Desktop-Version haben Diagramme, Koordinatensysteme, Grafiken, Zeichnungen und Bilder den Knopf **◆ Diaplot**: Die Grafik öffnet sich dort zur genauen Bearbeitung (Farben, Daten, Formen, Beschriftungen) und Änderungen erscheinen sofort wieder in der Mitschrift. Umgekehrt zieht man Grafiken aus Diaplot einfach in die Mitschrift; sie landen als bearbeitbarer Block an der Stelle, wo man sie loslässt.
