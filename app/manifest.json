@@ -1,13 +1,16 @@
 {
  "schema": 1,
  "app": "Skriva",
- "version": "2.4.2",
+ "version": "2.5.0",
  "date": "2026-12-03",
  "repo": "GalaxySomer/Skriva",
  "branch": "main",
  "hub": {
-  "latest": "2.4.6",
-  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.4.6"
+  "latest": "2.4.8",
+  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.4.8"
+ },
+ "requires": {
+  "hub": "2.4.8"
  },
  "features": [
   {
@@ -17,9 +20,9 @@
    "icon": "✦",
    "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln, Tabellen mit Formeln, Bilder, Erklärungsboxen, Inhaltsverzeichnis, Verlinken, Randnotizen und PDF-Export.",
    "deps": [],
-   "version": "1.0.7",
-   "size": 305893,
-   "hash": "0266ba32e2ee5f98004dc2fe5b2c8d418e15ea608a4d4398346f83184efc7cce"
+   "version": "1.0.8",
+   "size": 311876,
+   "hash": "e6b86f07d98702130a70a72f3b69d3ac003743a6c8cb2eadfff0b1c9ffa93909"
   },
   {
    "id": "diagramme",
@@ -189,8 +192,8 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 23973,
-   "sha256": "3647e17b8ea78dfde3a5daa15b8cd23fea462aba2475b4d0572440ee8ba2ab48"
+   "size": 24633,
+   "sha256": "1e39e763128ba5228b6bd789c36c4c383309d6bdf3b1023f247ac54d5914af6b"
   },
   {
    "path": "core/css/100-basis.css",
@@ -210,8 +213,8 @@
    "path": "core/css/120-layout.css",
    "feature": "core",
    "type": "css",
-   "size": 37772,
-   "sha256": "cef83a25695e1394283f39c0c8f98f03a76a09651ff613e2e40ce1497bb18642"
+   "size": 38704,
+   "sha256": "97c48381346914414789ae1225824b2d08a97979c3fe2b079189e48f97bb7a2b"
   },
   {
    "path": "features/kalender/css/130-kalender.css",
@@ -401,6 +404,13 @@
    "type": "js",
    "size": 14232,
    "sha256": "b09c546fada7ed4f06da12b0002e4a1648685e6588417a2d227c9a820fd4953d"
+  },
+  {
+   "path": "core/js/112-hub-ordner.js",
+   "feature": "core",
+   "type": "js",
+   "size": 3092,
+   "sha256": "8d73f09077fde3846190a1dcbe4dd33f945144eef740e8379b1bbaef86cd0c72"
   },
   {
    "path": "core/js/120-speichern.js",
@@ -728,8 +738,8 @@
    "path": "core/js/570-ordner-oeffnen.js",
    "feature": "core",
    "type": "js",
-   "size": 4358,
-   "sha256": "2c802f181a5c1980d8882a7cae6e41ff62c755b66cfe92cae54f5df440419cd4"
+   "size": 4470,
+   "sha256": "d6ebe37292a3f191b92683103b127e377778cab2a68ccd750bad1b0f70889da6"
   },
   {
    "path": "features/terminal/js/580-terminal.js",
@@ -742,8 +752,8 @@
    "path": "core/js/590-start.js",
    "feature": "core",
    "type": "js",
-   "size": 1451,
-   "sha256": "5e35d77299b23a8bec9988cb13e1245a9727ea234c9b3d1b6ff110af010837f8"
+   "size": 2638,
+   "sha256": "c3fc4b40791fcf36d2c506772489feb2d14e8474651c7c5036e471196f9e26fd"
   },
   {
    "path": "features/avr/tools/avrdude.conf",
