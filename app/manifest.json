@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "app": "Skriva",
- "version": "2.4.1",
+ "version": "2.4.2",
  "date": "2026-12-03",
  "repo": "GalaxySomer/Skriva",
  "branch": "main",
  "hub": {
-  "latest": "2.4.5",
-  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.4.5"
+  "latest": "2.4.6",
+  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.4.6"
  },
  "features": [
   {
@@ -17,9 +17,9 @@
    "icon": "✦",
    "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln, Tabellen mit Formeln, Bilder, Erklärungsboxen, Inhaltsverzeichnis, Verlinken, Randnotizen und PDF-Export.",
    "deps": [],
-   "version": "1.0.5",
-   "size": 306834,
-   "hash": "374d2dadf0687ce1e22fae3703f385d8ed16b0c1d2d817edfeb41679146ce680"
+   "version": "1.0.7",
+   "size": 305893,
+   "hash": "0266ba32e2ee5f98004dc2fe5b2c8d418e15ea608a4d4398346f83184efc7cce"
   },
   {
    "id": "diagramme",
@@ -168,9 +168,9 @@
    "desc": "Zweites Aussehen mit weniger Text, mehr Rundungen und frischeren Farben. In Skriva mit 🎨 oder im HUB unter App-Einstellungen umschaltbar, das klassische Design bleibt erhalten.",
    "deps": [],
    "required": false,
-   "version": "1.0.1",
-   "size": 10013,
-   "hash": "f32a837a6e17fbf62a5d6b1554f0a4878d54a65f44c47a02d069cdbaef4f2c38"
+   "version": "1.0.2",
+   "size": 9667,
+   "hash": "5044eedac7959d4f6fd11eb988e352398684aa1b38f3ea915586c6f26e637981"
   },
   {
    "id": "terminal",
@@ -189,8 +189,8 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 24947,
-   "sha256": "25ca83e8d5748912138f6cba6700c57d9493b0766736fdb6ce7b380b7c11be1a"
+   "size": 23973,
+   "sha256": "3647e17b8ea78dfde3a5daa15b8cd23fea462aba2475b4d0572440ee8ba2ab48"
   },
   {
    "path": "core/css/100-basis.css",
@@ -210,8 +210,8 @@
    "path": "core/css/120-layout.css",
    "feature": "core",
    "type": "css",
-   "size": 37984,
-   "sha256": "b6c55d18d9f17c74584d175f805b4a7a4e40be995084c074b22d8f61dbe3bc81"
+   "size": 37772,
+   "sha256": "cef83a25695e1394283f39c0c8f98f03a76a09651ff613e2e40ce1497bb18642"
   },
   {
    "path": "features/kalender/css/130-kalender.css",
@@ -315,8 +315,8 @@
    "path": "features/modern/css/900-modern.css",
    "feature": "modern",
    "type": "css",
-   "size": 8794,
-   "sha256": "935937e196127536789e9645f08c549a67273f71eab9936c3f9f7d38e0a5c11f"
+   "size": 8448,
+   "sha256": "b8a86cd33a82bfff80e3660b640358531401a140fc45f5ef07a556c831264a24"
   },
   {
    "path": "features/catchup/data/curriculum.json",
@@ -413,8 +413,8 @@
    "path": "core/js/130-explorer.js",
    "feature": "core",
    "type": "js",
-   "size": 25047,
-   "sha256": "24d1ec2fd0b95c63cd53e0f1c3ed6cd05c4a91baec51745052d44c524149da5f"
+   "size": 25842,
+   "sha256": "4a6b9aa300f33dde631620d88d0452c8c29b19620124f65758d8a5a37d7b2314"
   },
   {
    "path": "core/js/140-speicher-optimieren.js",
@@ -721,8 +721,8 @@
    "path": "core/js/560-knoepfe-druck.js",
    "feature": "core",
    "type": "js",
-   "size": 1799,
-   "sha256": "b736901d0026306f40ba08e94e0e124d26f3da8b385ccbfc659c3885244b3409"
+   "size": 1249,
+   "sha256": "d2c4e8b10b561980c3dfd19761f8a485551fb450ec51baa393039b4620b025a2"
   },
   {
    "path": "core/js/570-ordner-oeffnen.js",

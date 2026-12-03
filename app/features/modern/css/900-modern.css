@@ -28,13 +28,9 @@ html.modern .ab-btn { border-radius: 10px; padding: 6px 10px; border-color: tran
 html.modern .ab-btn:hover { background: #f0f1f8; }
 html.modern .ab-btn.on { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
 html.modern .ab-btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 3px 10px rgba(91,108,255,.28); }
-html.modern .ab-split > .ab-btn.primary { border-radius: 12px 0 0 12px; padding-left: 13px; }
-html.modern .ab-split .ab-caret { border-radius: 0 12px 12px 0; border-left-color: rgba(255,255,255,.3); }
 html.modern .ab-trig .ab-l { display: none; }
 html.modern .ab-trig { gap: 3px; padding: 6px 9px; }
 html.modern .ab-trig.open { background: var(--accent-soft); }
-html.modern #btnNew .ab-l { font-size: 0; }
-html.modern #btnNew .ab-l::after { content: attr(data-short); font-size: 13.5px; font-weight: 600; }
 html.modern .ab-logo { font-weight: 750; letter-spacing: .1px; }
 html.modern .ab-drop { border-radius: 16px; border-color: var(--line); box-shadow: var(--sh-pop); padding: 6px; top: calc(100% + 8px); }
 html.modern .ab-drop .ab-btn { border-radius: 10px; padding: 7px 10px; }

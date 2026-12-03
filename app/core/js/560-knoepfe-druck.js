@@ -1,11 +1,7 @@
 "use strict";
 
-if (feat("Learn")) document.getElementById("btnNewApp").onclick = () => Learn.newIn(document.body.dataset.mode === "doc" && current ? parentOf(current.path)
-  : document.body.dataset.mode === "app" && currentApp ? parentOf(currentApp.path) : viewDir);
 if (feat("Learn")) document.getElementById("btnDue").onclick = () => Learn.showDue(true);
 if (feat("Learn")) setInterval(() => { if (Drive.kind && document.body.dataset.mode !== "welcome") Learn.showDue(false); }, 10 * 60000);
-document.getElementById("btnNew").onclick = () => newNoteIn(document.body.dataset.mode === "doc" && current ? parentOf(current.path) : viewDir);
-document.getElementById("btnNewFolder").onclick = () => newFolderIn(document.body.dataset.mode === "doc" && current ? parentOf(current.path) : viewDir);
 document.getElementById("btnRescan").onclick = () => refreshAll();
 document.getElementById("titel").addEventListener("change", renameCurrentToTitle);
 
