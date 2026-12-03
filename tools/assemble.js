@@ -1,4 +1,4 @@
-// Setzt die Mitschriften-App aus Kern und Feature-Modulen zusammen.
+// Setzt die App aus Kern und Feature-Modulen zusammen (gleiche Datei wie lib/assemble.js im HUB-Repository GalaxySomer/Mitschriften_HUB).
 // Wird vom Build-Skript (Browser-Version in einer Datei) und vom HUB (index.html der Installation) benutzt.
 "use strict";
 

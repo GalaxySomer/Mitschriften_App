@@ -5,7 +5,7 @@ Skriva ist das Programm für Mitschriften (früher „Mitschriften“). Deine Mi
 **Starten (Windows):** `HUB.exe` starten und bei **Skriva** auf **Öffnen** klicken. Skriva läuft unter Windows nur über den HUB.
 
 ## Der HUB (Installieren, Updates, Features)
-Der **HUB** ist ein Starter für mehrere Apps, ähnlich wie die Creative Cloud. Skriva ist die erste App darin, weitere können später dazukommen. Der HUB installiert, aktualisiert und startet die Apps. Die Programmdateien kommen direkt aus dem GitHub-Repository der jeweiligen App, bei Skriva aus **GalaxySomer/Mitschriften_App**.
+Der **HUB** ist ein Starter für mehrere Apps, ähnlich wie die Creative Cloud. Skriva ist die erste App darin, weitere können später dazukommen. Der HUB installiert, aktualisiert und startet die Apps. Die Programmdateien kommen direkt aus dem GitHub-Repository der jeweiligen App, bei Skriva aus **GalaxySomer/Skriva**.
 - **Aufbau:** Links die Seitenleiste mit **Alle Apps**, **Updates** (mit Zahl, wenn es welche gibt), **Über den HUB** und deinen installierten Apps. Rechts die App-Liste: oben die hervorgehobene App, darunter **Installiert**, **Verfügbar** und **Demnächst**.
 - **Erster Start:** Ist noch nichts installiert, öffnet der HUB gleich die Seite von Skriva mit allen Features zum Ankreuzen. Das Grundprogramm ist immer dabei, alles andere ist frei wählbar. **Installieren** lädt nur die gewählten Teile.
 - **Starten:** **Öffnen** (bzw. **▶ Öffnen**). Zuerst erscheint kurz ein Startbildschirm mit dem Skriva-Logo, der Version und dem GitHub-Repository, aus dem das Programm kommt. Danach öffnet sich Skriva und der HUB schließt sich.

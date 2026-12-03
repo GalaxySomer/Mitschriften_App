@@ -3,11 +3,11 @@
  "app": "Skriva",
  "version": "2.2.0",
  "date": "2026-12-03",
- "repo": "GalaxySomer/Mitschriften_App",
+ "repo": "GalaxySomer/Skriva",
  "branch": "main",
  "hub": {
   "latest": "2.2.0",
-  "release": "https://github.com/GalaxySomer/Mitschriften_App/releases/tag/hub-v2.2.0"
+  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.2.0"
  },
  "features": [
   {

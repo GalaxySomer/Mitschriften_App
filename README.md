@@ -2,11 +2,11 @@
 
 Skriva (früher „Mitschriften“) ist ein Programm für Vorlesungs-Mitschriften mit Formeln, Tabellen, Zeichnungen, Lern-Apps, Gesetzen, Kalender, Python und AVR-Assembler mit Arduino-Simulation.
 
-Unter Windows wird es über den **HUB** installiert, aktualisiert und gestartet. Der HUB ist ein Starter für mehrere Apps (Skriva ist die erste) und lädt die Programmdateien direkt aus diesem Repository.
+Unter Windows wird es über den **HUB** installiert, aktualisiert und gestartet. Der HUB ist ein Starter für mehrere Apps (Skriva ist die erste), liegt im eigenen Repository [GalaxySomer/Mitschriften_HUB](https://github.com/GalaxySomer/Mitschriften_HUB) und lädt die Programmdateien von Skriva direkt aus diesem Repository.
 
 ## Für Benutzer
 
-1. `HUB.exe` starten (aus der ZIP-Datei).
+1. `HUB.exe` aus den [HUB-Releases](https://github.com/GalaxySomer/Mitschriften_HUB/releases) laden und starten.
 2. Beim ersten Start die gewünschten Features von Skriva ankreuzen und **Installieren** klicken.
 3. **Öffnen**. Ein kurzer Startbildschirm zeigt Version und Quelle, dann startet Skriva.
 
@@ -29,11 +29,6 @@ app/
     css/  js/
   features/<id>/          ein Ordner je Feature
     css/  js/  data/  tools/
-hub/                      HUB (Electron): Installer, Updater und Starter für mehrere Apps
-  apps.json               Liste der Apps (Name, Repository, Zweig, Farbe); neue Apps hier eintragen
-  splash.html             Startbildschirm vor dem Start einer App
-  lib/assemble.js         setzt Kern + installierte Features zur index.html zusammen
-  lib/installer.js        lädt Dateien von GitHub, prüft Prüfsummen, installiert/entfernt Features
 tools/build.js            erzeugt app/manifest.json und dist/mitschriften.html (alles in einer Datei)
 docs/ANLEITUNG.md         Bedienungsanleitung
 Browser/                  ältere Einzeldatei-Versionen
@@ -75,20 +70,6 @@ git add -A && git commit && git push
 
 Der HUB vergleicht die Prüfsummen und bietet das Update an. `node tools/build.js --version 2.1.0` setzt die App-Version von Hand. `--features core,avr --out dist/test.html` baut eine Testversion mit ausgewählten Features.
 
-### HUB bauen (Windows)
+### HUB
 
-```
-cd hub
-npm install
-npx electron-builder --win portable --x64
-```
-
-Ergebnis: `hub/dist/HUB.exe`.
-
-### Neue HUB-Version veröffentlichen
-
-1. In `hub/package.json` die `version` erhöhen (z. B. 2.3.0) und `node tools/build.js` laufen lassen (trägt die Version als `hub.latest` ins Manifest ein, damit auch ältere HUBs einen Hinweis zeigen).
-2. HUB.exe bauen (siehe oben).
-3. Auf GitHub ein Release mit dem Tag `hub-v2.3.0` anlegen und `HUB.exe` als Datei anhängen.
-
-Installierte HUBs finden das Release beim nächsten Start und bieten **HUB aktualisieren** an. `build-seticon.cjs` setzt danach Symbol und Versionsinfo (siehe Kommentar in der Datei).
+Der HUB liegt im Repository [GalaxySomer/Mitschriften_HUB](https://github.com/GalaxySomer/Mitschriften_HUB) (Bauen, Releases, Selbst-Update). Hier steht in `tools/hub.json` nur die neueste HUB-Version, damit ältere HUBs ohne Selbst-Update einen Hinweis zeigen. `tools/assemble.js` ist dieselbe Datei wie `lib/assemble.js` im HUB.
