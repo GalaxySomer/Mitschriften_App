@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "app": "Skriva",
- "version": "2.1.0",
- "date": "2026-12-02",
+ "version": "2.2.0",
+ "date": "2026-12-03",
  "repo": "GalaxySomer/Mitschriften_App",
  "branch": "main",
  "hub": {
@@ -16,9 +16,9 @@
    "icon": "✦",
    "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln, Tabellen mit Formeln, Bilder, Erklärungsboxen, Inhaltsverzeichnis, Verlinken, Randnotizen und PDF-Export.",
    "deps": [],
-   "version": "1.0.1",
-   "size": 298025,
-   "hash": "2b8a3ad10b7eaa74f000ccca5c35e54d1716923f7df913a6978aa27fa3146f4b"
+   "version": "1.0.2",
+   "size": 298265,
+   "hash": "e434ef0f7acee06410c810904ecb2e41089d2e57a47f807a56be363261df9e71"
   },
   {
    "id": "zeichnen",
@@ -167,6 +167,17 @@
    "hash": "1d379acafa7ba8956869491b88502b37c55db3884e1c77ce77b12cbb67a2e278"
   },
   {
+   "id": "modern",
+   "name": "Modernes Design",
+   "icon": "🎨",
+   "desc": "Zweites Aussehen mit weniger Text, mehr Rundungen und frischeren Farben. In Skriva mit 🎨 oder im HUB unter App-Einstellungen umschaltbar, das klassische Design bleibt erhalten.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.1",
+   "size": 10013,
+   "hash": "f32a837a6e17fbf62a5d6b1554f0a4878d54a65f44c47a02d069cdbaef4f2c38"
+  },
+  {
    "id": "terminal",
    "name": "Terminal",
    "icon": ">_",
@@ -183,8 +194,8 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 24273,
-   "sha256": "c4d267a66ea959610b710207e87698a5305bca5aa8385f2209dc0df229b68092"
+   "size": 24486,
+   "sha256": "dfa2eb8bd6f6e5e02351f3b13955bd18f0175e86a0e74d88568c620431360747"
   },
   {
    "path": "core/css/100-basis.css",
@@ -306,6 +317,13 @@
    "sha256": "7510f752f0fc7dcdd4b4403c531b361ad90010813be53fd460b784adc66cbdbf"
   },
   {
+   "path": "features/modern/css/900-modern.css",
+   "feature": "modern",
+   "type": "css",
+   "size": 8794,
+   "sha256": "935937e196127536789e9645f08c549a67273f71eab9936c3f9f7d38e0a5c11f"
+  },
+  {
    "path": "features/catchup/data/curriculum.json",
    "feature": "catchup",
    "type": "data",
@@ -372,8 +390,15 @@
    "path": "core/js/100-features.js",
    "feature": "core",
    "type": "js",
-   "size": 1865,
-   "sha256": "410d788d48af5650019963773796e88aa9eaaac9dd2aeaf8a1678a4854424471"
+   "size": 1892,
+   "sha256": "29f47f596f236f06c3f836daa001dd5d6a854acb19d4a7c028aeba2c186a3589"
+  },
+  {
+   "path": "features/modern/js/105-design.js",
+   "feature": "modern",
+   "type": "js",
+   "size": 1219,
+   "sha256": "f1de833e7faafa5c10dd409e7929c439371d3bcb8a4d69fa2a3d6e72891b0cab"
   },
   {
    "path": "core/js/110-ablage.js",

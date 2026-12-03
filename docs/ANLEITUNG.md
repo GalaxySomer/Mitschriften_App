@@ -12,12 +12,20 @@ Der **HUB** ist ein Starter für mehrere Apps, ähnlich wie die Creative Cloud. 
 - **Updates:** Bei jedem Start fragt der HUB bei GitHub nach. Gibt es eine neue Version, zeigt die App ein gelbes **Update**-Schild, unter **Updates** steht sie mit den geänderten Features. **Aktualisieren** lädt nur die Dateien, die sich wirklich geändert haben. Jede Datei wird mit ihrer Prüfsumme kontrolliert. **⟳ Prüfen** unten links fragt sofort nach.
 - **Features installieren oder entfernen:** Beim Klick auf die App (oder **⋯ → Details & Features**) öffnet sich ihre Seite. Unter **Features** Haken setzen oder entfernen und **Änderungen übernehmen**. Braucht ein Feature ein anderes (Catch-up braucht Kalender und Lern-Apps), wird das automatisch mit ausgewählt bzw. nach Rückfrage mit entfernt. Deine Mitschriften bleiben immer erhalten. Fehlt ein Feature, zeigen Blöcke daraus (z. B. ein Assembler-Block) einen Hinweis, ihr Inhalt bleibt aber gespeichert und ist nach dem Installieren wieder da.
 - **Info:** Der Reiter **Info** zeigt installierte und neueste Version, Installationsdatum, Quelle (GitHub-Link), Commit und Installationsordner.
-- **⋯-Menü:** Nach Updates suchen, Installationsordner öffnen, Reparieren, Auf GitHub ansehen, Deinstallieren.
+- **App-Einstellungen** (Reiter **Einstellungen** auf der App-Seite oder **⋯ → App-Einstellungen**):
+  - **Design:** **Klassisch** oder **Modern**. Ist das Feature „Modernes Design“ noch nicht installiert, lädt der HUB es beim Auswählen automatisch. Gilt beim nächsten Öffnen.
+  - **Passwortschutz:** **Passwort festlegen** (zweimal eingeben, mindestens 4 Zeichen). Danach öffnet sich Skriva erst nach Eingabe des Passworts. Nach 5 falschen Versuchen muss man 30 Sekunden warten. **Passwort ändern** und **Ausschalten** fragen nach dem aktuellen Passwort. Das Passwort wird nicht im Klartext gespeichert, nur als Prüfwert. Es schützt den Start über den HUB, die Mitschriften-Dateien selbst werden dadurch nicht verschlüsselt.
+- **⋯-Menü:** App-Einstellungen, Nach Updates suchen, Installationsordner öffnen, Reparieren, Auf GitHub ansehen, Deinstallieren.
 - **Reparieren:** Fehlen Programmdateien, zeigt die App **Reparatur nötig** und den Knopf **Reparieren**.
 - **Ohne Internet** lässt sich eine vorhandene Installation trotzdem starten. Nur Installieren und Updates brauchen Internet.
 - **Ordner:** Skriva liegt in `%LOCALAPPDATA%\HUB\apps\skriva` (vor der ersten Installation unter **Info → ändern** wählbar). Eine Installation des alten Mitschriften HUB wird beim ersten Start automatisch dorthin übernommen. Einstellungen und „im Browser“ gespeicherte Mitschriften liegen weiter in `%APPDATA%\Mitschriften`.
 - **Deinstallieren** (**⋯ → Deinstallieren**) entfernt nur die Programmdateien, nicht deine Mitschriften.
 - **Beim ersten Start** zeigt Windows eventuell „Der Computer wurde durch Windows geschützt“, weil der HUB nicht signiert ist. Dann **Weitere Informationen → Trotzdem ausführen** klicken.
+
+### Modernes Design
+Das Feature **Modernes Design** gibt Skriva ein zweites Aussehen: weniger Text in der Kopfzeile (Planen, Nachschlagen und Werkzeuge als Symbole, Name beim Draufzeigen), mehr Rundungen, sanftere Farben, eine schwebende Format-Leiste und eine kurze Startseite. Alle Funktionen sind gleich geblieben, PDF-Export und Druck sehen aus wie immer.
+- **Umschalten:** in Skriva mit **🎨** oben rechts, oder im HUB unter **Einstellungen → Design**. Beide Stellen bleiben gleich eingestellt.
+- Wer beim klassischen Design bleiben will, lässt es einfach aus oder installiert das Feature gar nicht.
 
 ### Im Programm
 - **Ordner öffnen** funktioniert wie gewohnt. Wählst du denselben Ordner wie früher, siehst du alle Mitschriften, Lern-Apps, Kalender und Einstellungen wieder.

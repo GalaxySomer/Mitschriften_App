@@ -14,7 +14,7 @@
   <span class="ab-logo"><img src="core/assets/skriva.svg" alt="" class="ab-logo-img">Skriva</span>
   <div class="ab-group ab-acts">
     <div class="ab-split">
-      <button class="ab-btn primary" id="btnNew" title="Neue Mitschrift im aktuellen Ordner"><span class="ab-ic">📝</span><span class="ab-l">Neue Mitschrift</span></button>
+      <button class="ab-btn primary" id="btnNew" title="Neue Mitschrift im aktuellen Ordner"><span class="ab-ic">📝</span><span class="ab-l" data-short="Neu">Neue Mitschrift</span></button>
       <div class="ab-menu">
         <button class="ab-btn primary ab-caret" aria-haspopup="menu" aria-expanded="false" title="Weitere neue Einträge: Lern-App, Ordner">▾</button>
         <div class="ab-drop" role="menu">
@@ -58,6 +58,7 @@
     </div>
   </div>
   <div class="ab-group">
+    <button class="ab-btn" id="btnDesign" data-feature="modern" title="Design wechseln">🎨</button>
     <button class="ab-btn" id="btnSwitch" title="Anderen Ordner öffnen"><span class="ab-ic">🗂</span><span class="ab-l" id="abFolder">Ordner wechseln</span></button>
   </div>
 </header>
@@ -77,6 +78,7 @@
   <section id="welcome">
     <h1><img src="core/assets/skriva.svg" alt="" class="w-logo">Skriva</h1>
     <p>Wähle einen Ordner auf deinem Computer, zum Beispiel „Dokumente/Mitschriften“. Jede Mitschrift wird dort als eigene Datei (<b>.mitschrift</b>) gespeichert, Unterordner erscheinen links im Explorer. Andere Dateien im Ordner, etwa PDFs oder Bilder, kannst du von hier aus öffnen.</p>
+    <p class="w-short" data-feature="modern">Wähle einen Ordner für deine Mitschriften.</p>
     <div class="w-acts">
       <button class="primary" id="wReopen" hidden></button>
       <button class="primary" id="wPick">Ordner auswählen …</button>

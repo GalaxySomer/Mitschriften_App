@@ -14,6 +14,7 @@ Im HUB kannst du später:
 - **Updates** installieren: Beim Start sucht der HUB auf GitHub nach einer neuen Version und zeigt an, welche Features sich geändert haben.
 - **Features** installieren oder entfernen: Haken setzen oder entfernen und **Änderungen übernehmen**. Deine Mitschriften bleiben dabei immer erhalten.
 - Eine beschädigte Installation **reparieren**.
+- In den **App-Einstellungen** das Design (klassisch oder modern) wählen und einen **Passwortschutz** einrichten.
 
 Installiert wird nach `%LOCALAPPDATA%\HUB\apps\skriva`. Einstellungen und im Browser-Speicher abgelegte Mitschriften liegen wie beim bisherigen Programm in `%APPDATA%\Mitschriften`.
 
@@ -57,6 +58,7 @@ Browser/                  ältere Einzeldatei-Versionen
 | lernapps | Lern-Apps | |
 | catchup | Catch-up | kalender, lernapps |
 | terminal | Terminal | |
+| modern | Modernes Design (zweites Aussehen, umschaltbar) | |
 
 ### Ladereihenfolge
 

@@ -111,14 +111,55 @@ ipcMain.handle("hub:chooseDir", async (e, id) => {
 });
 ipcMain.handle("hub:openDir", (e, id) => { const d = installDir(id); fs.mkdirSync(d, { recursive: true }); shell.openPath(d); });
 ipcMain.handle("hub:openUrl", (e, url) => { if (/^https:\/\/github\.com\//.test(url)) shell.openExternal(url); });
-ipcMain.handle("hub:launch", (e, id) => {
+ipcMain.handle("hub:launch", (e, id, password) => {
   const a = appById(id), I = inst(id), st = I.state();
   if (!st) return { ok: false, error: a.name + " ist noch nicht installiert." };
   const chk = I.verify(st);
   if (!chk.ok) return { ok: false, error: "Die Installation ist unvollständig (" + chk.broken.length + " Dateien fehlen). Bitte „Reparieren“ wählen.", broken: true };
+  if (appCfg(id).pw) {
+    if (password == null) return { ok: false, locked: true };
+    const v = checkPw(id, password);
+    if (!v.ok) return Object.assign({ ok: false, locked: true }, v);
+  }
   launch(a, st);
   return { ok: true };
 });
+
+/* ---------- App-Einstellungen: Design und Passwortschutz ---------- */
+const crypto = require("crypto");
+const appCfg = id => (cfg().apps || {})[id] || {};
+function setAppCfg(id, patch) {
+  const apps = Object.assign({}, cfg().apps);
+  apps[id] = Object.assign({}, apps[id], patch);
+  for (const k of Object.keys(apps[id])) if (apps[id][k] == null) delete apps[id][k];
+  setCfg({ apps });
+}
+const hashPw = (pw, salt) => crypto.scryptSync(String(pw), Buffer.from(salt, "hex"), 32, { N: 16384, r: 8, p: 1 }).toString("hex");
+const tries = {};   // Fehlversuche je App: nach 5 falschen Eingaben kurz warten
+function checkPw(id, pw) {
+  const t = tries[id] || (tries[id] = { n: 0, until: 0 });
+  if (Date.now() < t.until) return { ok: false, wait: Math.ceil((t.until - Date.now()) / 1000) };
+  const p = appCfg(id).pw;
+  if (!p) return { ok: true };
+  const ok = crypto.timingSafeEqual(Buffer.from(hashPw(pw, p.salt), "hex"), Buffer.from(p.hash, "hex"));
+  if (ok) { t.n = 0; return { ok: true }; }
+  t.n++;
+  if (t.n >= 5) { t.until = Date.now() + 30000; t.n = 0; return { ok: false, wrong: true, wait: 30 }; }
+  return { ok: false, wrong: true };
+}
+ipcMain.handle("hub:settings", (e, id) => { const c = appCfg(id); return { design: c.design === "modern" ? "modern" : "classic", password: !!c.pw }; });
+ipcMain.handle("hub:setDesign", (e, id, design) => { setAppCfg(id, { design: design === "modern" ? "modern" : "classic" }); return { ok: true }; });
+ipcMain.handle("hub:setPassword", (e, id, oldPw, newPw) => {
+  if (appCfg(id).pw) { const v = checkPw(id, oldPw || ""); if (!v.ok) return { ok: false, error: v.wait ? "Zu viele Fehlversuche. Bitte " + v.wait + " Sekunden warten." : "Das aktuelle Passwort stimmt nicht." }; }
+  if (newPw == null || newPw === "") { setAppCfg(id, { pw: null }); return { ok: true }; }
+  if (String(newPw).length < 4) return { ok: false, error: "Das Passwort muss mindestens 4 Zeichen lang sein." };
+  const salt = crypto.randomBytes(16).toString("hex");
+  setAppCfg(id, { pw: { salt, hash: hashPw(newPw, salt) } });
+  return { ok: true };
+});
+// Design für die laufende App (Skriva fragt beim Start danach und meldet Änderungen über 🎨 zurück)
+ipcMain.on("design-get", e => { e.returnValue = runningApp ? (appCfg(runningApp.id).design || null) : null; });
+ipcMain.on("design-set", (e, d) => { if (runningApp && (d === "modern" || d === "classic")) setAppCfg(runningApp.id, { design: d }); });
 
 /* ================= Startbildschirm und App-Fenster ================= */
 function showSplash(a, st) {

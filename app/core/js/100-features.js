@@ -5,7 +5,7 @@
 // feat("Name") prüft, ob ein globaler Name eines Features vorhanden ist (fehlt das Feature, gibt es ihn nicht).
 const FEATURE_NAMES = { zeichnen: "Zeichnen", diagramme: "Diagramme & Grafik-Werkzeug", rechner: "Rechner & Gleichungen", zahlensysteme: "Zahlensysteme",
   logik: "Logik", python: "Python", avr: "AVR-Assembler & Arduino", pdf: "PDF-Werkzeuge", lexikon: "Lexikon & Formelsammlung", gesetze: "Gesetze",
-  kalender: "Kalender", lernapps: "Lern-Apps", catchup: "Catch-up", terminal: "Terminal" };
+  kalender: "Kalender", lernapps: "Lern-Apps", catchup: "Catch-up", terminal: "Terminal", modern: "Modernes Design" };
 const feat = name => { try { return (0, eval)("typeof " + name) !== "undefined"; } catch (e) { return false; } };
 function featureMissing(id) {
   alert("Dafür wird das Feature „" + (FEATURE_NAMES[id] || id) + "“ gebraucht, das nicht installiert ist.\n\nDu kannst es im HUB unter „Features“ installieren.");

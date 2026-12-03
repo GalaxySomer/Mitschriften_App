@@ -7,6 +7,8 @@ contextBridge.exposeInMainWorld("mitschriftenNative", {
   fullscreen: () => ipcRenderer.send("toggle-fullscreen"),
   avrPorts: () => ipcRenderer.invoke("avr-ports"),
   avrFlash: o => ipcRenderer.invoke("avr-flash", o),
+  getDesign: () => ipcRenderer.sendSync("design-get"),
+  setDesign: d => ipcRenderer.send("design-set", d),
   onAvrLog: fn => { const h = (e, t) => fn(String(t)); ipcRenderer.on("avr-log", h); return () => ipcRenderer.removeListener("avr-log", h); }
 });
 ipcRenderer.on("fkey", (e, k) => window.dispatchEvent(new CustomEvent("app-fkey", { detail: String(k) })));

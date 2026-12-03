@@ -9,6 +9,9 @@ contextBridge.exposeInMainWorld("hub", {
   chooseDir: id => ipcRenderer.invoke("hub:chooseDir", id),
   openDir: id => ipcRenderer.invoke("hub:openDir", id),
   openUrl: url => ipcRenderer.invoke("hub:openUrl", url),
-  launch: id => ipcRenderer.invoke("hub:launch", id),
+  launch: (id, password) => ipcRenderer.invoke("hub:launch", id, password),
+  settings: id => ipcRenderer.invoke("hub:settings", id),
+  setDesign: (id, design) => ipcRenderer.invoke("hub:setDesign", id, design),
+  setPassword: (id, oldPw, newPw) => ipcRenderer.invoke("hub:setPassword", id, oldPw, newPw),
   onProgress: fn => ipcRenderer.on("hub:progress", (e, p) => fn(p))
 });
