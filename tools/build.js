@@ -5,7 +5,7 @@
 //   node tools/build.js --features core,avr --out dist/test.html   Browser-Version nur mit bestimmten Features
 "use strict";
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
-const { assemble, withDeps } = require("../hub/lib/assemble");
+const { assemble, withDeps } = require("./assemble");
 
 const ROOT = path.join(__dirname, ".."), APP = path.join(ROOT, "app");
 const arg = n => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
@@ -50,13 +50,13 @@ const features = meta.features.map(f => {
   return Object.assign({}, f, { deps: f.deps || [], required: !!f.required, version: !old ? "1.0.0" : changed ? bump(old.version) : old.version,
     size: own.reduce((a, x) => a + x.size, 0), hash });
 });
-// neueste HUB-Version (aus hub/package.json): ältere HUBs zeigen damit einen Hinweis, neuere holen sich das Release selbst
-const HUB_VER = require("../hub/package.json").version;
-const HUB_INFO = { latest: HUB_VER, release: "https://github.com/GalaxySomer/Mitschriften_App/releases/tag/hub-v" + HUB_VER };
+// neueste HUB-Version (tools/hub.json, von Hand gepflegt): ältere HUBs ohne Selbst-Update zeigen damit einen Hinweis
+const HUB = require("./hub.json");
+const HUB_INFO = { latest: HUB.latest, release: "https://github.com/" + HUB.repo + "/releases/tag/hub-v" + HUB.latest };
 const version = arg("--version") || (!oldMan ? "2.0.0" : anyChanged ? bump(oldMan.version) : oldMan.version);
 const manifest = {
   schema: 1, app: meta.app, version, date: anyChanged || !oldMan ? new Date().toISOString().slice(0, 10) : oldMan.date,
-  repo: "GalaxySomer/Mitschriften_App", branch: "main", hub: HUB_INFO,
+  repo: "GalaxySomer/Skriva", branch: "main", hub: HUB_INFO,
   features, files
 };
 fs.writeFileSync(path.join(APP, "manifest.json"), JSON.stringify(manifest, null, 1) + "\n");
