@@ -2,7 +2,37 @@
 
 // Die KI-Funktion wurde entfernt: alte Einstellungen (auch einen gespeicherten API-Schlüssel) löschen
 try { localStorage.removeItem("mitschriften-ai"); localStorage.removeItem("mitschriften-ai-open"); } catch (e) {}
+// Im HUB: Ordner kommt vom HUB und bleibt gespeichert. Ohne Ordner fragt ein Fenster einmal nach einem.
+async function hubOpen(info) {
+  // frühere Ablage im Browser: beim ersten Ordner anbieten, sie dorthin zu kopieren
+  if (lsGet(MODE_KEY) === "local" && !Drive.kind) { localLoad(); Drive.kind = "local"; }
+  document.getElementById("folderDlg").hidden = true;
+  await openRoot(hubRoot(info));
+}
+async function hubPick() {
+  let info = null;
+  try { info = await HubFs.pick(); } catch (e) { alert("Der Ordner konnte nicht geöffnet werden: " + e.message); }
+  if (info) await hubOpen(info);
+  return info;
+}
+function hubAsk() {
+  const d = document.getElementById("folderDlg");
+  d.hidden = false;
+  document.getElementById("fdPick").onclick = () => hubPick();
+  setTimeout(() => document.getElementById("fdPick").focus(), 50);
+}
 (async function start() {
+  if (HubFs) {
+    document.body.classList.add("hub-fs");
+    setMode("welcome");
+    let info = null;
+    try { info = await HubFs.root(); } catch (e) {}
+    if (info) {
+      try { return await hubOpen(info); }
+      catch (e) { alert("Der Ordner „" + info.name + "“ konnte nicht geöffnet werden: " + e.message); }
+    }
+    return hubAsk();
+  }
   setMode("welcome");
   const canFs = typeof window.showDirectoryPicker === "function";
   if (!canFs) {

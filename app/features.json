@@ -1,5 +1,6 @@
 {
   "app": "Skriva",
+  "requires": { "hub": "2.4.8" },
   "features": [
     { "id": "core", "name": "Grundprogramm", "required": true, "icon": "✦",
       "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln, Tabellen mit Formeln, Bilder, Erklärungsboxen, Inhaltsverzeichnis, Verlinken, Randnotizen und PDF-Export." },

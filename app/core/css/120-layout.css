@@ -483,3 +483,15 @@ img.fx-img[data-size=l] { max-width: 100%; }
 .ai-t { display: flex; flex-direction: column; line-height: 1.25; }
 .ai-t b { font-weight: 600; font-size: 14px; } .ai-t small { color: var(--muted); font-size: 12px; }
 #hub-switcher:not(.on) { display: none; }   /* App-Umschalter, füllt der HUB */
+
+/* Im HUB: kein Startmenü, stattdessen einmal ein Fenster zur Ordnerwahl */
+body.hub-fs #welcome { display: none !important; }
+#folderDlg { position: fixed; inset: 0; z-index: 500; display: grid; place-items: center; background: rgba(20, 24, 40, .38); backdrop-filter: blur(6px); animation: fdIn .25s ease-out; }
+#folderDlg[hidden] { display: none; }
+#folderDlg .fd-card { width: min(460px, calc(100vw - 40px)); background: var(--panel, #fff); border-radius: 18px; padding: 30px 30px 22px; text-align: center; box-shadow: 0 24px 60px rgba(15, 23, 42, .28); }
+#folderDlg .fd-logo { width: 56px; height: 56px; }
+#folderDlg h2 { margin: 12px 0 8px; font-size: 20px; }
+#folderDlg p { color: var(--muted, #5f6b7a); margin: 0 0 18px; line-height: 1.5; }
+#folderDlg .primary { font-size: 15px; padding: 10px 26px; border-radius: 99px; }
+#folderDlg .small { margin: 16px 0 0; font-size: 12.5px; }
+@keyframes fdIn { from { opacity: 0; } }

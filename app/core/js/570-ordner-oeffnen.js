@@ -33,7 +33,7 @@ async function openRoot(handle) {
   const local = Drive.local;
   expanded.clear(); expanded.add("");
   Drive.kind = "fs"; Drive.root = handle; Drive.name = handle.name || "Ordner";
-  idbSet("root", handle);
+  if (!handle.native) idbSet("root", handle);
   lsSet(MODE_KEY, "fs");
   if (hadLocal && confirm("Sollen die Mitschriften aus dem Browser-Speicher in den Ordner „" + handle.name + "“ kopiert werden?")) {
     await copyLocalInto(local, []);
@@ -80,6 +80,7 @@ document.getElementById("wLocal").onclick = openLocal;
 document.getElementById("wBack").onclick = () => current ? setMode("doc") : showFolder(viewDir);
 document.getElementById("btnSwitch").onclick = async () => {
   await flushSave();
+  if (HubFs) { await hubPick(); return; }   // im HUB: gleich die Ordnerauswahl von Windows
   document.getElementById("wBack").hidden = !Drive.kind;
   setMode("welcome");
 };

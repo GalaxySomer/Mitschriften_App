@@ -77,6 +77,15 @@
     </div>
     <p class="small" id="wNote">Der Browser fragt einmal, ob das Programm den Ordner bearbeiten darf. Beim nächsten Start reicht ein Klick, um ihn wieder zu öffnen.</p>
   </section>
+  <div id="folderDlg" hidden role="dialog" aria-modal="true" aria-labelledby="fdTitle">
+    <div class="fd-card">
+      <img src="core/assets/skriva.svg" alt="" class="fd-logo">
+      <h2 id="fdTitle">Wo sollen deine Mitschriften liegen?</h2>
+      <p>Wähle einen Ordner auf deinem Computer, zum Beispiel „Dokumente/Mitschriften“. Jede Mitschrift wird dort als eigene Datei gespeichert, Unterordner erscheinen links im Explorer.</p>
+      <button class="primary" id="fdPick">Ordner auswählen …</button>
+      <p class="small">Skriva merkt sich den Ordner. Wechseln kannst du ihn jederzeit oben rechts mit „Ordner wechseln“.</p>
+    </div>
+  </div>
   <section id="folderView"></section>
   <section id="appView" data-feature="lernapps"></section>
   <section id="pdfView" data-feature="pdf"></section>
