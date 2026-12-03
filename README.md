@@ -73,3 +73,9 @@ Der HUB vergleicht die Prüfsummen und bietet das Update an. `node tools/build.j
 ### HUB
 
 Der HUB liegt im Repository [GalaxySomer/Mitschriften_HUB](https://github.com/GalaxySomer/Mitschriften_HUB) (Bauen, Releases, Selbst-Update). Hier steht in `tools/hub.json` nur die neueste HUB-Version, damit ältere HUBs ohne Selbst-Update einen Hinweis zeigen. `tools/assemble.js` ist dieselbe Datei wie `lib/assemble.js` im HUB.
+
+## Diaplot
+
+[Diaplot](https://github.com/GalaxySomer/Diaplot) ist die Grafik-App im HUB. In der Desktop-Version haben Diagramme, Koordinatensysteme, Grafiken, Zeichnungen und Bilder den Knopf **◆ Diaplot**: Die Grafik öffnet sich dort zur genauen Bearbeitung (Farben, Daten, Formen, Beschriftungen) und Änderungen erscheinen sofort wieder in der Mitschrift. Umgekehrt zieht man Grafiken aus Diaplot einfach in die Mitschrift; sie landen als bearbeitbarer Block an der Stelle, wo man sie loslässt.
+
+Die Verbindung steckt in `core/js/235-diaplot.js`. Diaplot benutzt dieselben Datenformate wie die Blöcke hier und kennt ein paar Zusätze, die Skriva ebenfalls anzeigt: `colors` und `values` bei Diagrammen, `colors` bei Koordinatensystemen, bei Zeichnungen `fc`/`fo` (Füllfarbe und -deckkraft), `dash`, `op`, `r`, `b`/`i` und Formen vom Typ `img`, bei Bildern `edit` (Ebenen zum Weiterbearbeiten).

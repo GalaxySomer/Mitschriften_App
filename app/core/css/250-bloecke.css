@@ -27,3 +27,11 @@ body.side-closed #sideOpen::after { content: "Explorer"; writing-mode: vertical-
 .sr-item mark { background: #ffe58a; color: inherit; padding: 0 1px; border-radius: 2px; }
 .sr-none { color: var(--muted); padding: 10px 6px; font-size: 13px; }
 @media (max-width: 1100px) { body.side-closed #sidebar > :not(#sideOpen) { display: none; } body.side-closed #sideOpen { flex-direction: row; justify-content: center; padding: 8px; } body.side-closed #sideOpen::after { writing-mode: horizontal-tb; } }
+/* ---------- Diaplot (Desktop-Version) ---------- */
+.block-ctrl .dp-btn { color: #0c7d75; font-weight: 600; }
+.block-ctrl .dp-btn:hover { background: #e4f6f4; }
+.block.dp-linked { box-shadow: inset 3px 0 0 #14a89e; }
+.dp-drop { height: 4px; margin: 6px 0; border-radius: 99px; background: linear-gradient(90deg, #14a89e, #3a6cf4); box-shadow: 0 0 0 4px rgba(20,168,158,.15); pointer-events: none; }
+.block.dp-new { animation: dpNew 1.6s ease-out; }
+@keyframes dpNew { from { box-shadow: 0 0 0 4px rgba(20,168,158,.45); } to { box-shadow: 0 0 0 4px rgba(20,168,158,0); } }
+@media print { .dp-drop { display: none !important; } .block.dp-linked { box-shadow: none; } }

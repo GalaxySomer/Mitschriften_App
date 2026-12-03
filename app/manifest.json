@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "app": "Skriva",
- "version": "2.2.0",
+ "version": "2.3.0",
  "date": "2026-12-03",
  "repo": "GalaxySomer/Skriva",
  "branch": "main",
@@ -17,9 +17,9 @@
    "icon": "✦",
    "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln, Tabellen mit Formeln, Bilder, Erklärungsboxen, Inhaltsverzeichnis, Verlinken, Randnotizen und PDF-Export.",
    "deps": [],
-   "version": "1.0.2",
-   "size": 298265,
-   "hash": "e434ef0f7acee06410c810904ecb2e41089d2e57a47f807a56be363261df9e71"
+   "version": "1.0.3",
+   "size": 305682,
+   "hash": "e66dffa869cef7deb115433de42df21eda7349a3b5223c5cad8bce9304a06a5b"
   },
   {
    "id": "zeichnen",
@@ -28,9 +28,9 @@
    "desc": "Zeichnung-Block: Freihand, Linien, Pfeile, Formen, Koordinatenachsen und Text.",
    "deps": [],
    "required": false,
-   "version": "1.0.0",
-   "size": 13345,
-   "hash": "deff6ab82ee385c47c1363ed5e6d7d00ca9c013405aeef322b845ac5442038fd"
+   "version": "1.0.1",
+   "size": 14690,
+   "hash": "10b502c84984ec71a9cd3663fd5c491dd9c9c8226272a2a36208e858b5aedc2e"
   },
   {
    "id": "diagramme",
@@ -39,9 +39,9 @@
    "desc": "Koordinatensystem mit Funktionen, Säulen-, Linien- und Kreisdiagramme und das Grafik-Werkzeug für Wirtschaft und Mathe.",
    "deps": [],
    "required": false,
-   "version": "1.0.0",
-   "size": 102282,
-   "hash": "374ffc15021f1c755e45f3839587524df5c45f5c54aa8c21977cc8685c174d8c"
+   "version": "1.0.1",
+   "size": 103955,
+   "hash": "2e55526c9741ea0530790160cc3b39b0e50fcc4e7af2b38453956731c4adbda9"
   },
   {
    "id": "rechner",
@@ -195,8 +195,8 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 24486,
-   "sha256": "dfa2eb8bd6f6e5e02351f3b13955bd18f0175e86a0e74d88568c620431360747"
+   "size": 24765,
+   "sha256": "23d4f04585f67564bd096665be8feb3e05690b288ead86e97eef34fe58788b71"
   },
   {
    "path": "core/css/100-basis.css",
@@ -209,8 +209,8 @@
    "path": "features/diagramme/css/110-diagramme.css",
    "feature": "diagramme",
    "type": "css",
-   "size": 8554,
-   "sha256": "c990d584e9a452609e1cbed842a54dadbe8b73cee09c23d410054d7a3739eb84"
+   "size": 8713,
+   "sha256": "7c216bc9489a592db85ea4e15446f3bcbc3169b9ff03b460a7cc6186195cc3f0"
   },
   {
    "path": "core/css/120-layout.css",
@@ -307,8 +307,8 @@
    "path": "core/css/250-bloecke.css",
    "feature": "core",
    "type": "css",
-   "size": 2763,
-   "sha256": "482d0e57219ff14f472811d321cc3935176912000139383c4e67409cc06333a0"
+   "size": 3432,
+   "sha256": "8df3c640b69edd16a8c5433efaf6af614e22a0e0772da16f66573ade1717c25e"
   },
   {
    "path": "features/python/css/260-datei-block.css",
@@ -440,15 +440,15 @@
    "path": "core/js/160-dokument.js",
    "feature": "core",
    "type": "js",
-   "size": 18914,
-   "sha256": "356c716721823ab1107749837167d1041fcec0bf80df5864869f60d1c2f2ed79"
+   "size": 19049,
+   "sha256": "7ac05c20f415e9cd666fc379cae0f5f41b1b63e098d800be177ff0dc2cf92415"
   },
   {
    "path": "features/zeichnen/js/170-zeichnung.js",
    "feature": "zeichnen",
    "type": "js",
-   "size": 13345,
-   "sha256": "5399ab165233d675e337771be2777ba0ec53d0fb0b9a00f4f086077f10302460"
+   "size": 14690,
+   "sha256": "c26053b0e43f73fcc43fa66173bc14aa1c2266b17b6e34f33c0234060fa4c0e0"
   },
   {
    "path": "core/js/180-tabellenkalkulation.js",
@@ -461,8 +461,8 @@
    "path": "features/diagramme/js/190-koordinatensystem-diagramme.js",
    "feature": "diagramme",
    "type": "js",
-   "size": 41439,
-   "sha256": "b18261166d05a777f3002f2f777f8e771939ead3220cedd57df4cd6cbb7e87db"
+   "size": 42953,
+   "sha256": "681cc0dec7d3297291bfc051e23fbd1dfb67d9a43aa84bbbac25fb9f6b5200b7"
   },
   {
    "path": "features/diagramme/js/200-grafik-werkzeug.js",
@@ -482,8 +482,8 @@
    "path": "core/js/220-bloecke.js",
    "feature": "core",
    "type": "js",
-   "size": 15867,
-   "sha256": "d239f84794f89ff34e9261c968f9c14996ea64dfaa66dd02ea223e1e66aad672"
+   "size": 16072,
+   "sha256": "857ec26870b0ed75096408b070d967ef2ed1bcb1c63aa4a32952f2f97b616868"
   },
   {
    "path": "core/js/230-inhaltsverzeichnis-links.js",
@@ -491,6 +491,13 @@
    "type": "js",
    "size": 21025,
    "sha256": "94f14ea21ce718785e7942e02f33b46ec3d023916c4c9717ec8658df9d84a3df"
+  },
+  {
+   "path": "core/js/235-diaplot.js",
+   "feature": "core",
+   "type": "js",
+   "size": 6129,
+   "sha256": "cd45209420ec1c81b746f90e3c82e64ce0b6a45917cc4cdd38d42e6c4eb03253"
   },
   {
    "path": "features/rechner/js/240-taschenrechner.js",

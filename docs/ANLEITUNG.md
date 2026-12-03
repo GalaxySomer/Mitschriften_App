@@ -8,7 +8,7 @@ Skriva ist das Programm für Mitschriften (früher „Mitschriften“). Deine Mi
 Der **HUB** ist ein Starter für mehrere Apps, ähnlich wie die Creative Cloud. Skriva ist die erste App darin, weitere können später dazukommen. Der HUB installiert, aktualisiert und startet die Apps. Die Programmdateien kommen direkt aus dem GitHub-Repository der jeweiligen App, bei Skriva aus **GalaxySomer/Skriva**.
 - **Aufbau:** Links die Seitenleiste mit **Alle Apps**, **Updates** (mit Zahl, wenn es welche gibt), **Über den HUB** und deinen installierten Apps. Rechts die App-Liste: oben die hervorgehobene App, darunter **Installiert**, **Verfügbar** und **Demnächst**.
 - **Erster Start:** Ist noch nichts installiert, öffnet der HUB gleich die Seite von Skriva mit allen Features zum Ankreuzen. Das Grundprogramm ist immer dabei, alles andere ist frei wählbar. **Installieren** lädt nur die gewählten Teile.
-- **Starten:** **Öffnen** (bzw. **▶ Öffnen**). Zuerst erscheint kurz ein Startbildschirm mit dem Skriva-Logo, der Version und dem GitHub-Repository, aus dem das Programm kommt. Danach öffnet sich Skriva und der HUB schließt sich.
+- **Starten:** **Öffnen** (bzw. **▶ Öffnen**). Zuerst erscheint kurz ein Startbildschirm mit dem Skriva-Logo, der Version und dem GitHub-Repository, aus dem das Programm kommt. Danach öffnet sich Skriva und der HUB tritt in den Hintergrund.
 - **Updates:** Bei jedem Start fragt der HUB bei GitHub nach. Gibt es eine neue Version, zeigt die App ein gelbes **Update**-Schild, unter **Updates** steht sie mit den geänderten Features. **Aktualisieren** lädt nur die Dateien, die sich wirklich geändert haben. Jede Datei wird mit ihrer Prüfsumme kontrolliert. **⟳ Prüfen** unten links fragt sofort nach.
 - **Features installieren oder entfernen:** Beim Klick auf die App (oder **⋯ → Details & Features**) öffnet sich ihre Seite. Unter **Features** Haken setzen oder entfernen und **Änderungen übernehmen**. Braucht ein Feature ein anderes (Catch-up braucht Kalender und Lern-Apps), wird das automatisch mit ausgewählt bzw. nach Rückfrage mit entfernt. Deine Mitschriften bleiben immer erhalten. Fehlt ein Feature, zeigen Blöcke daraus (z. B. ein Assembler-Block) einen Hinweis, ihr Inhalt bleibt aber gespeichert und ist nach dem Installieren wieder da.
 - **Info:** Der Reiter **Info** zeigt installierte und neueste Version, Installationsdatum, Quelle (GitHub-Link), Commit und Installationsordner.
@@ -21,6 +21,9 @@ Der **HUB** ist ein Starter für mehrere Apps, ähnlich wie die Creative Cloud. 
 - **Ohne Internet** lässt sich eine vorhandene Installation trotzdem starten. Nur Installieren und Updates brauchen Internet.
 - **Ordner:** Skriva liegt in `%LOCALAPPDATA%\HUB\apps\skriva` (vor der ersten Installation unter **Info → ändern** wählbar). Eine Installation des alten Mitschriften HUB wird beim ersten Start automatisch dorthin übernommen. Einstellungen und „im Browser“ gespeicherte Mitschriften liegen weiter in `%APPDATA%\Mitschriften`.
 - **Deinstallieren** (**⋯ → Deinstallieren**) entfernt nur die Programmdateien, nicht deine Mitschriften.
+- **Läuft gerade:** Geöffnete Apps erkennt der HUB und zeigt sie mit einem grünen **Läuft** (in der Liste, oben als Leiste und als grüner Punkt in der Seitenleiste). Statt **Öffnen** gibt es dann **Anzeigen** (holt das Fenster nach vorne) und **Beenden**. Ein zweites Fenster derselben App öffnet sich nicht. Updates und Feature-Änderungen fragen vorher, ob die App geschlossen werden darf.
+- **Im Hintergrund (wie Steam):** Schließt du den HUB, läuft er im Infobereich unten rechts neben der Uhr weiter. Ein Klick auf das Symbol öffnet ihn wieder, ein Rechtsklick zeigt ein Menü: **HUB öffnen**, jede installierte App **starten** bzw. **anzeigen** und **beenden**, **Im Hintergrund weiterlaufen**, **Mit Windows starten** und **HUB beenden**. Unter **Über den HUB → Hintergrund** lässt sich das ebenfalls einstellen, dazu **Beim Starten einer App ausblenden**. Startest du HUB.exe ein zweites Mal, erscheint einfach der laufende HUB.
+- **Diaplot:** Die zweite App im HUB, für Diagramme, Koordinatensysteme, Zeichnungen und beschriftete Bilder. Siehe [Diaplot](#diaplot-grafiken-gestalten-und-hineinziehen).
 - **Beim ersten Start** zeigt Windows eventuell „Der Computer wurde durch Windows geschützt“, weil der HUB nicht signiert ist. Dann **Weitere Informationen → Trotzdem ausführen** klicken.
 
 ### Modernes Design
@@ -36,6 +39,13 @@ Das Feature **Modernes Design** gibt Skriva ein zweites Aussehen: weniger Text i
 - **Menüleiste:** **Alt** blendet sie ein, mit Neu laden, Zoom (Strg+Plus/Minus), Vollbild (F11) und den Bearbeiten-Befehlen.
 - **Internet** wird nur für die schöne Formeldarstellung, Python und den Gesetze-Abruf gebraucht. Assembler und AVR-Simulator laufen ohne Internet.
 - **F10 und F11** gehören im AVR-Simulator zum Schrittbetrieb. Ist der Simulator zu, schaltet F11 wie gewohnt auf Vollbild.
+
+### Diaplot: Grafiken gestalten und hineinziehen
+**Diaplot** ist die Grafik-App im HUB (unter **Alle Apps** installieren). Sie arbeitet mit Skriva zusammen:
+- **◆ Diaplot an einer Grafik:** Diagramme, Koordinatensysteme, Grafiken (Grafik-Werkzeug), Zeichnungen und Bilder haben oben am Block den Knopf **◆ Diaplot**. Diaplot öffnet sich (der HUB startet es, falls nötig) mit genau dieser Grafik. Dort kannst du sie im Detail bearbeiten: Farben jeder Reihe, Werte an den Säulen, Datentabelle wie in Excel, Funktionsfarben, Formen mit Füllfarbe, Strichart, Deckkraft und abgerundeten Ecken, Text fett/kursiv, Bilder in Zeichnungen, Pfeile und Text auf Fotos. Bei **Live** erscheint jede Änderung sofort in der Mitschrift, sonst mit **↩ In Skriva übernehmen** (Strg+Enter). Ein türkiser Strich links am Block zeigt, dass er mit Diaplot verbunden ist.
+- **Hineinziehen:** In Diaplot auf **⠿ In Mitschrift ziehen** (oder einen Eintrag aus **Meine Grafiken**) klicken und in die geöffnete Mitschrift ziehen. Ein farbiger Strich zeigt, wo der Block landet. Er ist danach ein normaler, bearbeitbarer Block.
+- **Neues Diagramm in Diaplot:** Im **＋**-Menü **◆ In Diaplot gestalten** legt ein Diagramm an und öffnet es gleich in Diaplot.
+- Beides gibt es nur in der Desktop-Version über den HUB. Ist Diaplot noch nicht installiert, öffnet sich der HUB auf der Diaplot-Seite.
 
 ## Kopfzeile
 Oben läuft eine schlanke Kopfzeile über die ganze Breite. Die Funktionen sind in Menüs sortiert.

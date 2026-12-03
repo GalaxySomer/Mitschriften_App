@@ -65,7 +65,9 @@ function makeBlock(data) {
   const fb = FEATURE_BLOCKS[data.type];
   const make = fb ? (feat(fb[1]) ? (0, eval)(fb[1]) : makeMissingBlock) :
     { math: makeMathBlock, table: makeTableBlock, image: makeImageBlock, define: makeDefineBlock, toc: makeTocBlock, pagebreak: makePageBreakBlock }[data.type] || makeTextBlock;
-  return attachMargin(make(data), data.margin);
+  const el = attachMargin(make(data), data.margin);
+  if (typeof Diaplot !== "undefined") Diaplot.decorate(el, data);   // „◆ Diaplot“ (nur in der Desktop-Version)
+  return el;
 }
 function makeMissingBlock(data) {
   const fid = FEATURE_BLOCKS[data.type][0], name = FEATURE_NAMES[fid] || fid;

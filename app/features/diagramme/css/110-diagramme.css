@@ -57,6 +57,8 @@
 .ch-leader { stroke: #9aa5b3; }
 .ch-plabel { fill: var(--text); font-size: 12px; }
 .ch-note { fill: var(--muted); font-size: 11.5px; }
+.ch-val { fill: #3c4257; font-size: 11.5px; font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.ch-val.in { fill: #fff; stroke: none; }
 /* ---------- Grafik-Werkzeug ---------- */
 .graph-view svg { display: block; width: 100%; height: auto; }
 .graph-bar { display: flex; gap: 4px; margin-top: 6px; opacity: 0; transition: opacity .15s; }

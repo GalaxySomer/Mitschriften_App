@@ -148,8 +148,9 @@ function makePlotBlock(data) {
     fnsCompiled = st.fns.map((src, k) => {
       const sp = FnTerm.split(src);
       const name = sp.name || NAMES[k] || "f" + (k + 1);
-      try { const f = FnTerm.compile(src, others); others[name] = f; return { name, body: sp.body.trim(), f, color: Viz.SERIES[k % 8], ok: true }; }
-      catch (e) { return { name, body: sp.body.trim(), err: e.message, color: Viz.SERIES[k % 8], ok: false }; }
+      const color = (Array.isArray(st.colors) && st.colors[k]) || Viz.SERIES[k % 8];   // eigene Farben aus Diaplot
+      try { const f = FnTerm.compile(src, others); others[name] = f; return { name, body: sp.body.trim(), f, color, ok: true }; }
+      catch (e) { return { name, body: sp.body.trim(), err: e.message, color, ok: false }; }
     });
   }
   function H() { return st.h || 360; }
@@ -342,7 +343,7 @@ function makePlotBlock(data) {
       const sp = FnTerm.split(src);
       const name = sp.name || NAMES[k] || "f" + (k + 1);
       row.innerHTML = "<span class='plot-sw'></span><span class='plot-fname'></span><input spellcheck='false' autocomplete='off'><button title='Funktion entfernen'>✕</button>";
-      row.querySelector(".plot-sw").style.background = Viz.SERIES[k % 8];
+      row.querySelector(".plot-sw").style.background = (Array.isArray(st.colors) && st.colors[k]) || Viz.SERIES[k % 8];
       row.querySelector(".plot-fname").textContent = name + "(x) =";
       const inp = row.querySelector("input");
       inp.value = sp.name ? sp.body.trim() : src;
@@ -389,7 +390,8 @@ function makePlotBlock(data) {
   buildEdit();
   requestAnimationFrame(draw);
   draw();
-  el._getData = () => ({ type: "plot", plot: { fns: st.fns.slice(), pts: st.pts, x0: st.x0, x1: st.x1, y0: st.y0, y1: st.y1, grid: st.grid, special: st.special, h: st.h, title: st.title } });
+  // weitere Angaben (z. B. Farben aus Diaplot) bleiben erhalten
+  el._getData = () => ({ type: "plot", plot: Object.assign(JSON.parse(JSON.stringify(st)), { fns: st.fns.slice(), pts: st.pts, x0: st.x0, x1: st.x1, y0: st.y0, y1: st.y1, grid: st.grid, special: st.special, h: st.h, title: st.title }) });
   el._focus = () => { el.classList.add("editing"); const i = edit.querySelector(".plot-fn input"); if (i) i.focus(); };
   return el;
 }
@@ -405,6 +407,7 @@ function makeChartBlock(data) {
   const note = document.createElement("div"); note.className = "plot-info small";
   el.append(edit, host, note);
   const P = v => typeof v === "number" ? v : (typeof Sheet !== "undefined" ? Sheet.parseNum(v) : parseFloat(String(v).replace(",", ".")));
+  const colorOf = k => (Array.isArray(st.colors) && st.colors[k]) || Viz.SERIES[k % 8];   // eigene Farben aus Diaplot
   const strip = h => { const d = document.createElement("div"); d.innerHTML = h || ""; return d.textContent.trim(); };
   function tables() { const scope = el.parentNode || blocksEl; return [...scope.children].filter(x => x.classList && x.classList.contains("table-block")); }
   function rowsNow() {
@@ -425,7 +428,7 @@ function makeChartBlock(data) {
     const series = [];
     for (let c = 1; c < head.length; c++) {
       const vals = body.map(r => { const v = P(r[c]); return v == null || !isFinite(v) ? null : v; });
-      if (vals.some(v => v != null)) series.push({ name: String(head[c] || "Reihe " + c).trim() || "Reihe " + c, vals, color: Viz.SERIES[(series.length) % 8] });
+      if (vals.some(v => v != null)) series.push({ name: String(head[c] || "Reihe " + c).trim() || "Reihe " + c, vals, color: colorOf(series.length) });
     }
     const cats = body.map(r => String(r[0] ?? "").trim());
     const xnum = body.map(r => P(r[0]));
@@ -454,8 +457,9 @@ function makeChartBlock(data) {
     }
     if (st.kind === "pie") return pie(s, m, top, h, hoverTip);
     const horiz = st.kind === "bar";
-    const L = horiz ? Math.min(160, 16 + Math.max(...m.cats.map(c => c.length)) * 7) : 54, R = 16, B = st.xlabel ? 46 : 30, T = top + 6;
-    const pw = W - L - R, ph = h - T - B;
+    const L = horiz ? Math.min(160, 16 + Math.max(...m.cats.map(c => c.length)) * 7) : 54, R = 16, B = st.xlabel ? 46 : 30, T = top + 6 + (st.values && !horiz ? 8 : 0);
+    const pw = W - L - R - (st.values && horiz ? 30 : 0), ph = h - T - B;
+    const valLabels = Viz.svg("g", { class: "ch-vals" });   // Werte an den Säulen/Punkten (Diaplot: „Werte anzeigen“)
     // Wertebereich
     let lo = 0, hi = 0;
     const stack = st.stacked && (st.kind === "col" || st.kind === "bar");
@@ -493,10 +497,16 @@ function makeChartBlock(data) {
           const d = barPath(horiz, c0 + off, bw, p0, p1, isEnd ? 4 : 0, stack && a !== 0 ? 2 : 0);
           const path = Viz.svg("path", { d, fill: se.color, class: "ch-bar" }, marks);
           hoverTip(path, "<b>" + esc(c) + "</b><br><span class='viz-sw' style='background:" + se.color + "'></span>" + esc(se.name) + ": " + Viz.num(v));
+          if (st.values) {
+            if (stack) Viz.text(valLabels, horiz ? (p0 + p1) / 2 : c0 + bw / 2, horiz ? c0 + bw / 2 + 4 : (p0 + p1) / 2 + 4, Viz.num(v), { "text-anchor": "middle", class: "ch-val in" });
+            else if (horiz) Viz.text(valLabels, p1 + (v >= 0 ? 5 : -5), c0 + off + bw / 2 + 4, Viz.num(v), { "text-anchor": v >= 0 ? "start" : "end", class: "ch-val" });
+            else Viz.text(valLabels, c0 + off + bw / 2, p1 + (v >= 0 ? -5 : 13), Viz.num(v), { "text-anchor": "middle", class: "ch-val" });
+          }
         });
         if (horiz) Viz.text(s, L - 8, c0 + inner / 2 + 4, c, { class: "ch-cat", "text-anchor": "end" });
         else Viz.text(s, c0 + inner / 2, T + ph + 16, c.length > Math.max(4, band / 7) ? c.slice(0, Math.max(3, Math.floor(band / 7) - 1)) + "…" : c, { class: "ch-cat", "text-anchor": "middle" });
       });
+      s.appendChild(valLabels);
       return;
     }
     // Linie / Punkte
@@ -516,8 +526,9 @@ function makeChartBlock(data) {
         idx.forEach(i => { const v = se.vals[i]; if (v == null) { pen = false; return; } d += (pen ? "L" : "M") + XP(i).toFixed(1) + " " + V(v).toFixed(1); pen = true; });
         Viz.svg("path", { d, stroke: se.color, class: "ch-line" }, marks);
       }
-      se.vals.forEach((v, i) => { if (v == null) return; const c = Viz.svg("circle", { cx: XP(i), cy: V(v), r: st.kind === "line" ? 4 : 5, fill: se.color, class: "ch-dot" }, marks); hoverTip(c, "<b>" + esc(numX ? Viz.num(m.xnum[i]) : m.cats[i]) + "</b><br><span class='viz-sw' style='background:" + se.color + "'></span>" + esc(se.name) + ": " + Viz.num(v)); });
+      se.vals.forEach((v, i) => { if (v == null) return; const c = Viz.svg("circle", { cx: XP(i), cy: V(v), r: st.kind === "line" ? 4 : 5, fill: se.color, class: "ch-dot" }, marks); hoverTip(c, "<b>" + esc(numX ? Viz.num(m.xnum[i]) : m.cats[i]) + "</b><br><span class='viz-sw' style='background:" + se.color + "'></span>" + esc(se.name) + ": " + Viz.num(v)); if (st.values) Viz.text(valLabels, XP(i), V(v) - 9, Viz.num(v), { "text-anchor": "middle", class: "ch-val" }); });
     });
+    s.appendChild(valLabels);
   }
   function barPath(horiz, c0, bw, p0, p1, r, inset) {
     const lo = Math.min(p0, p1), hiP = Math.max(p0, p1), len = hiP - lo;
@@ -543,7 +554,7 @@ function makeChartBlock(data) {
     let a = -Math.PI / 2;
     const g = Viz.svg("g", { class: "ch-pie" }, s);
     items.forEach((it, k) => {
-      const da = it.v / sum * Math.PI * 2, a2 = a + da, col = Viz.SERIES[k % 8];
+      const da = it.v / sum * Math.PI * 2, a2 = a + da, col = colorOf(k);
       const p = (ang, r) => [cx + Math.cos(ang) * r, cy + Math.sin(ang) * r];
       const [x1, y1] = p(a, R), [x2, y2] = p(a2, R);
       const d = items.length === 1 ? `M${cx - R} ${cy}A${R} ${R} 0 1 1 ${cx + R} ${cy}A${R} ${R} 0 1 1 ${cx - R} ${cy}Z` : `M${cx} ${cy}L${x1} ${y1}A${R} ${R} 0 ${da > Math.PI ? 1 : 0} 1 ${x2} ${y2}Z`;
@@ -553,7 +564,7 @@ function makeChartBlock(data) {
       const mid = (a + a2) / 2, [lx, ly] = p(mid, R + 14), right = Math.cos(mid) >= 0;
       if (da > 0.12) {
         Viz.svg("line", { x1: p(mid, R + 2)[0], y1: p(mid, R + 2)[1], x2: lx, y2: ly, class: "ch-leader" }, g);
-        Viz.text(g, lx + (right ? 4 : -4), ly + 4, it.c + " " + pct, { "text-anchor": right ? "start" : "end", class: "ch-plabel" });
+        Viz.text(g, lx + (right ? 4 : -4), ly + 4, it.c + " " + (st.values ? Viz.num(it.v) + " · " : "") + pct, { "text-anchor": right ? "start" : "end", class: "ch-plabel" });
       }
       a = a2;
     });
@@ -597,7 +608,9 @@ function makeChartBlock(data) {
   buildEdit();
   draw();
   requestAnimationFrame(() => { draw(); });
-  el._getData = () => ({ type: "chart", chart: { kind: st.kind, src: st.src, rows: st.rows.map(r => r.slice()), title: st.title, xlabel: st.xlabel, ylabel: st.ylabel, stacked: st.stacked, h: st.h } });
+  // weitere Angaben (z. B. Farben und Wertebeschriftung aus Diaplot) bleiben erhalten
+  el._getData = () => ({ type: "chart", chart: Object.assign(JSON.parse(JSON.stringify(st)), { kind: st.kind, src: st.src, rows: st.rows.map(r => r.slice()), title: st.title, xlabel: st.xlabel, ylabel: st.ylabel, stacked: st.stacked, h: st.h }) });
+  el._rows = rowsNow;   // aktuelle Werte (auch aus einer verknüpften Tabelle), z. B. für Diaplot
   el._focus = () => { el.classList.add("editing"); const t = edit.querySelector(".ch-data"); if (t) t.focus(); };
   return el;
 }

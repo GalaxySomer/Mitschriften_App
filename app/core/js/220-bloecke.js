@@ -29,6 +29,7 @@ function readImage(file) {
 function makeImageBlock(data) {
   const el = blockShell("img-block", "Bild");
   let src = data.src || "", width = data.width || 75;
+  let edit = data.edit || null;   // Ebenen aus Diaplot (Grundbild + Beschriftungen), damit man dort weiterbearbeiten kann
   const bar = document.createElement("div");
   bar.className = "img-bar";
   const wSel = document.createElement("select");
@@ -70,7 +71,7 @@ function makeImageBlock(data) {
   }
   function take(f) {
     if (!f || !f.type.startsWith("image/")) return;
-    readImage(f).then(d => { src = d; show(); scheduleSave(); }).catch(e => alert(e.message));
+    readImage(f).then(d => { src = d; edit = null; show(); scheduleSave(); }).catch(e => alert(e.message));
   }
   swap.onclick = () => file.click();
   empty.onclick = () => file.click();
@@ -84,7 +85,7 @@ function makeImageBlock(data) {
 
   el.append(bar, empty, wrap, file);
   show();
-  el._getData = () => ({ type: "image", src, width, caption: cap.innerHTML });
+  el._getData = () => Object.assign({ type: "image", src, width, caption: cap.innerHTML }, edit ? { edit: JSON.parse(JSON.stringify(edit)) } : {});
   el._focus = () => { if (!src) { empty.focus(); file.click(); } };
   return el;
 }
