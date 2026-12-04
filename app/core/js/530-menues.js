@@ -51,7 +51,7 @@ document.getElementById("addFile").onclick = () => {
   addBlock({ type: "file", name: n, text: "" });
 };
 document.getElementById("addNumTable").onclick = () => {
-  const el = addBlock({ type: "zahlen", doc: { items: [{ type: "conv", value: "", base: 10 }, { type: "table", from: 0, to: 15 }] } });
+  const el = addBlock({ type: "zahlen", doc: { items: [{ type: "work" }] } });
   if (typeof ZahlenLink !== "undefined" && ZahlenLink.available) ZahlenLink.open(el);
 };
 document.getElementById("addDefine").onclick = () => addBlock({ type: "define" });

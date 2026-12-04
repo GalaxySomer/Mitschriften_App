@@ -60,3 +60,13 @@
 .zb-view { padding: 10px 14px 6px; outline: none; }
 @media print { .zahlen-block { border: 0; } .zb-head { display: none; } .zahlen-block, .zd-item { break-inside: avoid; } }
 .conv-res { cursor: copy; } .conv-res.copied code { color: var(--accent); } .conv-more { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 10px; }
+
+/* ---------- Rechenblatt ---------- */
+.zd-work { font-family: var(--mono, ui-monospace, Consolas, monospace); font-size: 14.5px; line-height: 1.6; }
+.zd-wl { display: flex; gap: 14px; align-items: baseline; white-space: pre; }
+.zd-wl code { font-family: inherit; }
+.zd-wl sub { font-size: .7em; }
+.zd-wm { font-family: system-ui, sans-serif; font-size: 12.5px; white-space: normal; }
+.zd-wm.ok { color: #1f9d55; font-weight: 700; }
+.zd-wm.bad { color: #d23c3c; }
+.zd-wm.info { color: var(--muted); font-family: var(--mono, ui-monospace, Consolas, monospace); }

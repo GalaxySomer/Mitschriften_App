@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "app": "Skriva",
- "version": "2.6.10",
+ "version": "2.6.11",
  "date": "2026-12-04",
  "repo": "GalaxySomer/Skriva",
  "branch": "main",
@@ -20,9 +20,9 @@
    "icon": "✦",
    "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln zum Anklicken und Tippen (ohne LaTeX), Tabellen mit Formeln, Bilder, Erklärungsboxen, Randnotizen und PDF-Export.",
    "deps": [],
-   "version": "1.0.17",
-   "size": 1166021,
-   "hash": "96d3d7773b2f2475cdf827ff2f6fde880b6ecfa867b6df7ba2adea0f3de5ae9e"
+   "version": "1.0.18",
+   "size": 1165991,
+   "hash": "5634c13e942a8aea3a63fcade74ae579a6eefd4f23a2e4f9b83007964c71244d"
   },
   {
    "id": "diagramme",
@@ -58,9 +58,9 @@
    "desc": "Einfacher Umrechner zwischen Zahlensystemen und der Block Zahlensysteme (Umrechnen mit Rechenweg, Rechnen, Zweierkomplement, Zahlentabellen), bearbeitet in Assemblix.",
    "deps": [],
    "required": false,
-   "version": "1.0.1",
-   "size": 44736,
-   "hash": "a21d540d6a7ca3f4f2f6a9bf5e3bbe45078dda7c7d77a45da1602d2a781520f5"
+   "version": "1.0.2",
+   "size": 62847,
+   "hash": "5f569af0c1b38bff84a6d80835053637e75a7c7407c2cbd3704335af0a80f2c6"
   },
   {
    "id": "logik",
@@ -192,8 +192,8 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 19883,
-   "sha256": "fb2ac5625c98c5fa7d3f76dcbd6908dcfbdb4d9701ba2b6537b6ed6a609f39fd"
+   "size": 19910,
+   "sha256": "0351e5124cf5d806751e935f09d5f3cf6966311583ebaf8682d4665c97c2e6e5"
   },
   {
    "path": "core/css/100-basis.css",
@@ -248,8 +248,8 @@
    "path": "features/zahlensysteme/css/160-zahlensysteme.css",
    "feature": "zahlensysteme",
    "type": "css",
-   "size": 5187,
-   "sha256": "2379aab00a5aeacae8e9ae0b5b45b68b0530bc357bdd03bda00b027449fa2ba5"
+   "size": 5751,
+   "sha256": "7660a72b86d820ce1dd8e8ba0028214fb2c8b3d4bd54126306af5e5b018a56c7"
   },
   {
    "path": "features/logik/css/170-logik.css",
@@ -567,11 +567,18 @@
    "sha256": "6cc38c27ac83b48097567221df8bda88ad61b34c57a7cf75f5ae74fe7351f9f5"
   },
   {
+   "path": "features/zahlensysteme/js/300-rechenblatt.js",
+   "feature": "zahlensysteme",
+   "type": "js",
+   "size": 16452,
+   "sha256": "035366bb481c627df27efe09b2517bb8f9c26da71e01eba3208561da039f39ed"
+  },
+  {
    "path": "features/zahlensysteme/js/305-zahlen-dok.js",
    "feature": "zahlensysteme",
    "type": "js",
-   "size": 8671,
-   "sha256": "879061cb1b7b0491db223cf3c96209b529a4663d355d761988d43712de516534"
+   "size": 9753,
+   "sha256": "a56d5a4f6a98c991fb26ddcb3948cb7e1399ae2acaa4399896ee5872e39d2b07"
   },
   {
    "path": "features/logik/js/310-logik.js",
@@ -584,8 +591,8 @@
    "path": "features/zahlensysteme/js/310-zahlen-block.js",
    "feature": "zahlensysteme",
    "type": "js",
-   "size": 3837,
-   "sha256": "316796ecba0096db9682f7fd4740e302a2bb0493dbe1db2edbcad1fa3d94cffc"
+   "size": 3850,
+   "sha256": "edb42caad29f6dbd406d2146a7e421643e63bae51553869fb05370a6f2bae6b2"
   },
   {
    "path": "features/python/js/320-hervorhebung.js",
@@ -745,8 +752,8 @@
    "path": "core/js/530-menues.js",
    "feature": "core",
    "type": "js",
-   "size": 7963,
-   "sha256": "152672361bdf4301c16edd9001b8d734eb43c19f0f9bbcc5ac557c559309b830"
+   "size": 7906,
+   "sha256": "e530ad5790e8640bf484746e64c2ac6a93598634f330cc2eee2e8f2a608e071d"
   },
   {
    "path": "features/avr/js/530-simulation-popup.js",

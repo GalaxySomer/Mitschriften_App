@@ -7,17 +7,18 @@
      calc  { expr, base, zk }                         Rechnen im Zahlensystem (zk = Bitbreite fürs Zweierkomplement, 0 = aus)
      table { from, to, dec, bin, oct, hex, zk, bits, pad, other, preset }   Zahlentabelle (preset: oct, hex, zk, pow)
      text  { text }                                   Notiz
-   Braucht: parseInBase, toBase, binGroup, stepsFor, BaseCalc, esc. */
+   Braucht: parseInBase, toBase, binGroup, stepsFor, BaseCalc, Rechenblatt, esc. */
 const ZahlenDoc = (() => {
   const EXT = ".zahlen";
   const NAME = { 2: "Binär", 8: "Oktal", 10: "Dezimal", 16: "Hexadezimal" };
   const DEF = {
+    work: { text: "", base: 10, show: false },
     conv: { value: "", base: 10, extra: 0, steps: true, stepTo: 0 },
     calc: { expr: "", base: 2, zk: 0 },
     table: { from: 0, to: 15, dec: true, bin: true, oct: false, hex: true, zk: false, bits: 8, pad: 4, other: 0, preset: "" },
     text: { text: "" }
   };
-  const LABEL = { conv: "Umrechnen", calc: "Rechnen", table: "Zahlentabelle", text: "Notiz" };
+  const LABEL = { work: "Rechenblatt", conv: "Umrechnen", calc: "Rechnen", table: "Zahlentabelle", text: "Notiz" };
   const B = b => Math.max(2, Math.min(36, Math.round(+b) || 10));
   const sub = b => "<sub>" + b + "</sub>";
   const fresh = type => Object.assign({ type }, JSON.parse(JSON.stringify(DEF[type])));
@@ -99,16 +100,30 @@ const ZahlenDoc = (() => {
       rows.slice(1).map(r => "<tr>" + r.map(c => "<td>" + esc(c) + "</td>").join("") + "</tr>").join("") + "</tbody></table>";
   }
 
+  /* ---------- Rechenblatt (zum Lesen: Zeilen mit ✓/✗, Lösungen nur bei „show“) ---------- */
+  function workHtml(it) {
+    const text = String(it.text || "");
+    if (!text.trim()) return empty("Leeres Rechenblatt");
+    const res = Rechenblatt.check(text, B(it.base));
+    return '<div class="zd-work">' + text.split("\n").map((l, i) => {
+      const r = res[i] || {};
+      const mark = r.st === "ok" ? '<span class="zd-wm ok" title="' + esc(r.msg || "Richtig") + '">✓</span>' : r.st === "bad" || r.st === "err" ? '<span class="zd-wm bad">✗ ' + esc(r.msg || "") + "</span>" :
+        r.st === "info" && it.show && r.sol ? '<span class="zd-wm info">= ' + esc(r.sol) + "</span>" : "";
+      return '<div class="zd-wl"><code>' + (Rechenblatt.pretty(l) || "&nbsp;") + "</code>" + mark + "</div>";
+    }).join("") + "</div>";
+  }
+
   /* ---------- Notiz ---------- */
   const textHtml = it => String(it.text || "").trim() ? '<div class="zd-text">' + esc(it.text).replace(/\n/g, "<br>") + "</div>" : empty("Leere Notiz");
 
   const empty = t => '<div class="zd-empty">' + esc(t) + "</div>";
   const err = t => '<div class="zd-err">' + esc(t) + "</div>";
   function itemHtml(it) {
-    try { return ({ conv: convHtml, calc: calcHtml, table: tableHtml, text: textHtml })[it.type](it); }
+    try { return ({ work: workHtml, conv: convHtml, calc: calcHtml, table: tableHtml, text: textHtml })[it.type](it); }
     catch (e) { return err(e.message || String(e)); }
   }
   function title(it) {
+    if (it.type === "work") return "Rechenblatt" + (B(it.base) !== 10 ? " · Zahlen ohne Angabe im " + Rechenblatt.sysName(B(it.base)) : "");
     if (it.type === "conv") return "Umrechnen" + (String(it.value).trim() ? ": " + String(it.value).trim() + " (Basis " + B(it.base) + ")" : "");
     if (it.type === "calc") return "Rechnen im " + (B(it.base) === 2 ? "Binärsystem" : B(it.base) === 8 ? "Oktalsystem" : B(it.base) === 16 ? "Hexadezimalsystem" : B(it.base) === 10 ? "Dezimalsystem" : B(it.base) + "er-System") + (+it.zk ? " · Zweierkomplement " + it.zk + " Bit" : "");
     if (it.type === "table") return it.preset === "zk" ? "Zweierkomplement " + (it.bits || 8) + " Bit" : it.preset === "pow" ? "Zweierpotenzen" : it.preset === "oct" ? "Binär ↔ Oktalziffer" : it.preset === "hex" ? "Binär ↔ Hexziffer" : "Zahlentabelle " + it.from + " bis " + it.to;

@@ -38,14 +38,14 @@ const ZahlenLink = (() => {
 
 function makeZahlenBlock(data) {
   const el = blockShell("zahlen-block", "Zahlensysteme");
-  let doc = ZahlenDoc.normalize(data.doc || { items: [ZahlenDoc.fresh("conv")] });
+  let doc = ZahlenDoc.normalize(data.doc || { items: [ZahlenDoc.fresh("work")] });
   const head = document.createElement("div");
   head.className = "zb-head";
   head.innerHTML = '<span class="zb-lang">🔢 Zahlensysteme</span><span class="spacer"></span>';
   const edit = document.createElement("button");
   edit.className = "zb-edit no-print";
   edit.textContent = "◈ In Assemblix bearbeiten";
-  edit.title = "Umrechnen, Rechnen, Zahlentabellen und Notizen in Assemblix bearbeiten. Änderungen erscheinen sofort hier.";
+  edit.title = "Rechenblatt, Umrechnen, Rechnen, Zahlentabellen und Notizen in Assemblix bearbeiten. Änderungen erscheinen sofort hier.";
   edit.addEventListener("mousedown", e => e.preventDefault());
   edit.onclick = () => ZahlenLink.open(el);
   head.appendChild(edit);
