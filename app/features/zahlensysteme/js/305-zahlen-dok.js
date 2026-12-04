@@ -12,7 +12,7 @@ const ZahlenDoc = (() => {
   const EXT = ".zahlen";
   const NAME = { 2: "Binär", 8: "Oktal", 10: "Dezimal", 16: "Hexadezimal" };
   const DEF = {
-    work: { text: "", base: 10, show: false },
+    work: { task: "", text: "", base: 10, show: false },
     conv: { value: "", base: 10, extra: 0, steps: true, stepTo: 0 },
     calc: { expr: "", base: 2, zk: 0 },
     table: { from: 0, to: 15, dec: true, bin: true, oct: false, hex: true, zk: false, bits: 8, pad: 4, other: 0, preset: "" },
@@ -102,10 +102,12 @@ const ZahlenDoc = (() => {
 
   /* ---------- Rechenblatt (zum Lesen: Zeilen mit ✓/✗, Lösungen nur bei „show“) ---------- */
   function workHtml(it) {
-    const text = String(it.text || "");
-    if (!text.trim()) return empty("Leeres Rechenblatt");
-    const res = Rechenblatt.check(text, B(it.base));
-    return '<div class="zd-work">' + text.split("\n").map((l, i) => {
+    const text = String(it.text || ""), task = String(it.task || "").trim();
+    const res = Rechenblatt.check(text, B(it.base), task), p = res.plan;
+    const head = task ? '<div class="zd-task"><b>Aufgabe:</b> <code>' + esc(task) + "</code>" + (p && p.title ? ' <span class="zd-ptitle">' + esc(p.title) + "</span>" : "") +
+      (p && p.steps ? ' <span class="zd-prog' + (p.finished ? " fin" : "") + '">' + (p.finished ? "✓ gelöst" : p.done.size + "/" + p.steps.length + " Schritte") + "</span>" : "") + "</div>" : "";
+    if (!text.trim()) return head + empty("Noch nichts gerechnet");
+    return head + '<div class="zd-work">' + text.split("\n").map((l, i) => {
       const r = res[i] || {};
       const mark = r.st === "ok" ? '<span class="zd-wm ok" title="' + esc(r.msg || "Richtig") + '">✓</span>' : r.st === "bad" || r.st === "err" ? '<span class="zd-wm bad">✗ ' + esc(r.msg || "") + "</span>" :
         r.st === "info" && it.show && r.sol ? '<span class="zd-wm info">= ' + esc(r.sol) + "</span>" : "";
@@ -123,7 +125,7 @@ const ZahlenDoc = (() => {
     catch (e) { return err(e.message || String(e)); }
   }
   function title(it) {
-    if (it.type === "work") return "Rechenblatt" + (B(it.base) !== 10 ? " · Zahlen ohne Angabe im " + Rechenblatt.sysName(B(it.base)) : "");
+    if (it.type === "work") return (String(it.task || "").trim() ? "Rechnung" : "Rechenblatt") + (B(it.base) !== 10 ? " · Zahlen ohne Angabe im " + Rechenblatt.sysName(B(it.base)) : "");
     if (it.type === "conv") return "Umrechnen" + (String(it.value).trim() ? ": " + String(it.value).trim() + " (Basis " + B(it.base) + ")" : "");
     if (it.type === "calc") return "Rechnen im " + (B(it.base) === 2 ? "Binärsystem" : B(it.base) === 8 ? "Oktalsystem" : B(it.base) === 16 ? "Hexadezimalsystem" : B(it.base) === 10 ? "Dezimalsystem" : B(it.base) + "er-System") + (+it.zk ? " · Zweierkomplement " + it.zk + " Bit" : "");
     if (it.type === "table") return it.preset === "zk" ? "Zweierkomplement " + (it.bits || 8) + " Bit" : it.preset === "pow" ? "Zweierpotenzen" : it.preset === "oct" ? "Binär ↔ Oktalziffer" : it.preset === "hex" ? "Binär ↔ Hexziffer" : "Zahlentabelle " + it.from + " bis " + it.to;

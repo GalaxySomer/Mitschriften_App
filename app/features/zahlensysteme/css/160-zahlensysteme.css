@@ -62,7 +62,7 @@
 .conv-res { cursor: copy; } .conv-res.copied code { color: var(--accent); } .conv-more { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 10px; }
 
 /* ---------- Rechenblatt ---------- */
-.zd-work { font-family: var(--mono, ui-monospace, Consolas, monospace); font-size: 14.5px; line-height: 1.6; }
+.zd-work { font-family: var(--mono, ui-monospace, Consolas, monospace); font-size: 14.5px; line-height: 1.6; overflow-x: auto; }
 .zd-wl { display: flex; gap: 14px; align-items: baseline; white-space: pre; }
 .zd-wl code { font-family: inherit; }
 .zd-wl sub { font-size: .7em; }
@@ -70,3 +70,10 @@
 .zd-wm.ok { color: #1f9d55; font-weight: 700; }
 .zd-wm.bad { color: #d23c3c; }
 .zd-wm.info { color: var(--muted); font-family: var(--mono, ui-monospace, Consolas, monospace); }
+
+/* ---------- Rechenblatt: Aufgabe und Verfahren ---------- */
+.zd-task { font-size: 13.5px; margin: 0 0 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.zd-task code { font-family: var(--mono, ui-monospace, Consolas, monospace); font-size: 14px; font-weight: 600; }
+.zd-ptitle { color: var(--muted); font-size: 12.5px; }
+.zd-prog { font-size: 11.5px; padding: 0 7px; border-radius: 9px; background: rgba(127,127,127,.12); color: var(--muted); }
+.zd-prog.fin { background: rgba(31,157,85,.14); color: #1f9d55; font-weight: 600; }
