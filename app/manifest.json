@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "app": "Skriva",
- "version": "2.6.11",
+ "version": "2.6.12",
  "date": "2026-12-04",
  "repo": "GalaxySomer/Skriva",
  "branch": "main",
@@ -20,9 +20,9 @@
    "icon": "✦",
    "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln zum Anklicken und Tippen (ohne LaTeX), Tabellen mit Formeln, Bilder, Erklärungsboxen, Randnotizen und PDF-Export.",
    "deps": [],
-   "version": "1.0.18",
-   "size": 1165991,
-   "hash": "5634c13e942a8aea3a63fcade74ae579a6eefd4f23a2e4f9b83007964c71244d"
+   "version": "1.0.19",
+   "size": 1166075,
+   "hash": "cee0476d2ed641c128fa6e2ece3fad6e4971e717c576305199a9d47ef83a6449"
   },
   {
    "id": "diagramme",
@@ -58,9 +58,9 @@
    "desc": "Einfacher Umrechner zwischen Zahlensystemen und der Block Zahlensysteme (Umrechnen mit Rechenweg, Rechnen, Zweierkomplement, Zahlentabellen), bearbeitet in Assemblix.",
    "deps": [],
    "required": false,
-   "version": "1.0.2",
-   "size": 62847,
-   "hash": "5f569af0c1b38bff84a6d80835053637e75a7c7407c2cbd3704335af0a80f2c6"
+   "version": "1.0.3",
+   "size": 98512,
+   "hash": "a1323f5e86fde9784ccbf4ee2039c6feaba12c14d2fab950816d7635a3c6d849"
   },
   {
    "id": "logik",
@@ -192,8 +192,8 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 19910,
-   "sha256": "0351e5124cf5d806751e935f09d5f3cf6966311583ebaf8682d4665c97c2e6e5"
+   "size": 19994,
+   "sha256": "66ab0e296362398be4f47b8e4448b0fd38355e4f67d9d7cadaa26ee3fe0376ee"
   },
   {
    "path": "core/css/100-basis.css",
@@ -248,8 +248,8 @@
    "path": "features/zahlensysteme/css/160-zahlensysteme.css",
    "feature": "zahlensysteme",
    "type": "css",
-   "size": 5751,
-   "sha256": "7660a72b86d820ce1dd8e8ba0028214fb2c8b3d4bd54126306af5e5b018a56c7"
+   "size": 6328,
+   "sha256": "b6d99506009d4a8ac721afb7c4758177bcf6bb8282f4feec69daf4e0e82f3d06"
   },
   {
    "path": "features/logik/css/170-logik.css",
@@ -570,15 +570,22 @@
    "path": "features/zahlensysteme/js/300-rechenblatt.js",
    "feature": "zahlensysteme",
    "type": "js",
-   "size": 16452,
-   "sha256": "035366bb481c627df27efe09b2517bb8f9c26da71e01eba3208561da039f39ed"
+   "size": 17509,
+   "sha256": "732f49d0cf5069600adc2520ae07b6293a9601b771a8fd345f62be882c43e423"
+  },
+  {
+   "path": "features/zahlensysteme/js/303-verfahren.js",
+   "feature": "zahlensysteme",
+   "type": "js",
+   "size": 33527,
+   "sha256": "37e5c6cb7c0e9320e028f7b5cf154bfae17fec1bb94d36df92923cd6a8208833"
   },
   {
    "path": "features/zahlensysteme/js/305-zahlen-dok.js",
    "feature": "zahlensysteme",
    "type": "js",
-   "size": 9753,
-   "sha256": "a56d5a4f6a98c991fb26ddcb3948cb7e1399ae2acaa4399896ee5872e39d2b07"
+   "size": 10257,
+   "sha256": "8fa20d5fa7f1007ca16f78e5e1143360b2c1bfd6d7bd631ff7f4f166030f4b68"
   },
   {
    "path": "features/logik/js/310-logik.js",

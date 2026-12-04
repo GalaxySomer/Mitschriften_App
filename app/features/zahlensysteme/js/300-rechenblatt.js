@@ -212,13 +212,27 @@ const Rechenblatt = (() => {
     const next = mf ? (+mf[4] ? { kind: "frac", f: "0," + mf[4], b: mf[2] } : { kind: "fracdone" }) : null;
     return { st: "ok", msg: "Richtig" + (sides.some(x => x.base !== first.base) ? " (" + show(first.q, 10) + ")" : ""), next };
   }
-  function check(text, defBase) {
+  // task: Aufgabe oben im Rechenblatt (z. B. „ieee32 -6,625“) → Schritt-Zeilen werden gegen den Plan geprüft (Verfahren)
+  function check(text, defBase, task) {
     const b = Math.max(2, Math.min(36, +defBase || 10)), ctx = {};
-    return String(text || "").split("\n").map(l => { try { return checkLine(l, b, ctx); } catch (e) { return { st: "err", msg: e.message || String(e) }; } });
+    const plan = task && String(task).trim() && typeof Verfahren !== "undefined" ? Verfahren.plan(task, b) : null;
+    const done = new Set();
+    const out = String(text || "").split("\n").map(l => {
+      try {
+        if (plan && plan.steps) { const r = Verfahren.checkStep(plan, l, done); if (r) return r; }
+        return checkLine(l, b, ctx);
+      } catch (e) { return { st: "err", msg: e.message || String(e) }; }
+    });
+    if (plan) { const cur = plan.steps ? plan.steps.findIndex((_, i) => !done.has(i)) : -1; out.plan = Object.assign({}, plan, { done, cur, finished: !!plan.steps && cur < 0 }); }
+    else out.plan = null;
+    return out;
   }
+  // Ausdruck in einer Basis auswerten (für die Verfahren)
+  function evalStr(str, base) { const toks = tokens(norm(String(str))); if (!toks.length) throw new Error("Da fehlt die Antwort."); return evaluate(toks, baseOfToks(toks) || base); }
   // nächste Zeile beim Restverfahren / Nachkomma-Verfahren / leeres Umrechnen
   function continuation(r) {
     if (!r || !r.next) return "";
+    if (r.next.kind === "step") return r.next.label + " ";
     if (r.next.kind === "div") return r.next.a + " : " + r.next.b + " = ";
     if (r.next.kind === "rest") return r.next.from + " : " + r.next.to + " = ";
     if (r.next.kind === "frac") return r.next.f + " · " + r.next.b + " = ";
@@ -229,5 +243,6 @@ const Rechenblatt = (() => {
   }
   // Zeile hübsch (für die Anzeige in Skriva): _2 → tiefgestellt
   const pretty = line => esc(line).replace(/([0-9A-Za-z])_(\d{1,2}|zk|ZK)\b/g, (m, a, b) => a + "<sub>" + (b.toLowerCase() === "zk" ? "ZK" : b) + "</sub>").replace(/\*/g, "·");
-  return { check, checkLine, continuation, pretty, fmt, sysName };
+  return { check, checkLine, continuation, pretty, fmt, sysName,
+    core: { sysName, Q, add, sub, mul, div, pow, eq, abs, fmt, show, toSub, norm, tokens, evaluate, evalStr, digitHint, DIG } };
 })();
