@@ -94,52 +94,29 @@ function stepsFor(n, from, to) {
   return lines.join("\n");
 }
 
+// Werkzeug „Zahl umrechnen“: einfacher Umrechner (Rechnen, Rechenwege und Tabellen: Zahlensystem-Block mit Assemblix)
 (function initConv() {
   const inp = document.getElementById("convIn"), fromSel = document.getElementById("convFrom");
-  const fromCustom = document.getElementById("convFromCustom"), extra = document.getElementById("convExtra");
-  const out = document.getElementById("convOut"), err = document.getElementById("convErr"), stepsEl = document.getElementById("convSteps");
-  let last = null;
+  const fromCustom = document.getElementById("convFromCustom");
+  const out = document.getElementById("convOut"), err = document.getElementById("convErr");
   const getFrom = () => fromSel.value === "custom" ? Math.min(36, Math.max(2, +fromCustom.value || 2)) : +fromSel.value;
-  const targets = () => {
-    const x = Math.min(36, Math.max(2, +extra.value || 2));
-    return [...new Set([2, 8, 10, 16, x])];
-  };
   function update() {
     fromCustom.style.display = fromSel.value === "custom" ? "" : "none";
-    out.innerHTML = ""; stepsEl.innerHTML = ""; err.textContent = ""; last = null;
+    out.innerHTML = ""; err.textContent = "";
     if (!inp.value.trim()) return;
     const from = getFrom();
     let n;
     try { n = parseInBase(inp.value, from); } catch (e) { err.textContent = e.message; return; }
-    const rows = targets().map(b => ({ b, v: toBase(n, b) }));
-    rows.forEach(r => {
+    [...new Set([2, 8, 10, 16, from])].forEach(b => {
       const d = document.createElement("div");
       d.className = "conv-res";
-      d.innerHTML = '<span class="small">Basis ' + r.b + (BASE_NAMES[r.b] ? "<br>" + BASE_NAMES[r.b] : "") + '</span><code></code>';
-      d.querySelector("code").textContent = r.v;
+      d.innerHTML = '<span class="small">Basis ' + b + (BASE_NAMES[b] ? "<br>" + BASE_NAMES[b] : "") + '</span><code></code>';
+      d.querySelector("code").textContent = toBase(n, b);
+      d.title = "Klicken zum Kopieren";
+      d.onclick = () => { try { navigator.clipboard.writeText(toBase(n, b)); d.classList.add("copied"); setTimeout(() => d.classList.remove("copied"), 900); } catch (e) {} };
       out.appendChild(d);
     });
-    const stepTarget = from === 10 ? 2 : 10;
-    const det = document.createElement("details");
-    det.innerHTML = "<summary>Rechenweg</summary>";
-    const sel = document.createElement("select");
-    sel.style.margin = "6px 0";
-    targets().filter(b => b !== from).forEach(b => { const o = document.createElement("option"); o.value = b; o.textContent = "nach Basis " + b; if (b === stepTarget) o.selected = true; sel.appendChild(o); });
-    const pre = document.createElement("pre");
-    const refresh = () => { pre.textContent = stepsFor(n, from, +sel.value); last.steps = pre.textContent; last.stepTo = +sel.value; };
-    sel.onchange = refresh;
-    det.append(sel, pre);
-    stepsEl.appendChild(det);
-    last = { input: inp.value.trim(), from, rows };
-    refresh();
   }
-  [inp, fromSel, fromCustom, extra].forEach(x => x.addEventListener("input", update));
+  [inp, fromSel, fromCustom].forEach(x => x.addEventListener("input", update));
   fromSel.addEventListener("change", update);
-  document.getElementById("convInsert").onclick = () => {
-    if (!last) return;
-    let html = "<div><b>" + esc(last.input) + SUB(last.from) + "</b> = " +
-      last.rows.filter(r => r.b !== last.from).map(r => esc(r.v) + SUB(r.b)).join(" = ") + "</div>";
-    if (document.getElementById("convInsertSteps").checked && last.steps) html += "<pre>" + esc(last.steps) + "</pre>";
-    insertIntoNote(html);
-  };
 })();

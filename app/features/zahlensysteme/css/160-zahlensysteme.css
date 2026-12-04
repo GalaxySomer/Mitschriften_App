@@ -14,3 +14,49 @@
 .nt-cols label, #ntBox label { display: inline-flex; align-items: center; gap: 4px; }
 #ntBox input[type=number] { border: 1px solid var(--line); border-radius: 6px; padding: 3px 4px; }
 #ntInfo.err { color: var(--danger); }
+/* ---------- Zahlensystem-Datei: Darstellung (gleich in Skriva) ---------- */
+.zd { font-size: 14px; }
+.zd-titel { font-size: 18px; font-weight: 700; margin: 2px 0 10px; }
+.zd-item { margin: 0 0 14px; }
+.zd-h { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.zd-eq { font-family: var(--mono, ui-monospace, Consolas, monospace); font-size: 15px; margin: 2px 0 6px; overflow-wrap: anywhere; }
+.zd-grid { border-collapse: collapse; margin: 4px 0; }
+.zd-grid th { text-align: left; font-weight: 600; font-size: 12.5px; padding: 3px 14px 3px 0; color: var(--muted); white-space: nowrap; }
+.zd-grid th small { font-weight: 400; }
+.zd-grid td code { font-family: var(--mono, ui-monospace, Consolas, monospace); font-size: 14.5px; }
+.zd-grid tr.zd-from td code { font-weight: 700; }
+.zd-steps-h { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.zd-steps { font-family: var(--mono, ui-monospace, Consolas, monospace); font-size: 13px; margin: 2px 0; white-space: pre-wrap; }
+.zd-sum { font-family: var(--mono, ui-monospace, Consolas, monospace); font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+.zd-table { border-collapse: collapse; font-size: 13.5px; margin: 4px 0; }
+.zd-table th, .zd-table td { border: 1px solid var(--line-2, #cfd6df); padding: 3px 10px; text-align: center; }
+.zd-table th { background: rgba(127,127,127,.08); font-weight: 600; }
+.zd-table td { font-family: var(--mono, ui-monospace, Consolas, monospace); }
+.zd-text { line-height: 1.5; }
+.zd-empty { color: var(--muted); font-style: italic; font-size: 13px; }
+.zd-err { color: #d23c3c; font-size: 13px; }
+.zd .rw-box { margin: 6px 0 10px; overflow-x: auto; }
+.zd .rw-title { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.zd .rw { border-collapse: collapse; font-family: var(--mono, ui-monospace, Consolas, monospace); font-size: 15px; margin: 4px 0; }
+.zd .rw td { width: .85em; min-width: .85em; height: 1.45em; padding: 0 2px; text-align: center; vertical-align: bottom; white-space: nowrap; }
+.zd .rw td.cm { position: relative; }
+.zd .rw td.cm::after { content: ","; position: absolute; right: -3px; bottom: -1px; }
+.zd .rw td.ul { border-bottom: 1.5px solid currentColor; }
+.zd .rw td.ol { border-top: 1.5px solid currentColor; }
+.zd .rw td.carry { font-size: 10px; color: #c0392b; height: 1em; vertical-align: top; }
+.zd .rw-note { font-size: 13px; color: var(--muted); margin: 2px 0; }
+.zd .rw-steps { font-family: var(--mono, ui-monospace, Consolas, monospace); font-size: 14px; }
+.zd .rw.ns td.lb { width: auto; text-align: right; padding-right: 6px; font-family: inherit; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.zd .rw.ns td.nt { width: auto; text-align: left; padding-left: 10px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.zd .rw.ns td.carry { font-size: 11px; vertical-align: middle; }
+.zd .zk-steps { margin: 2px 0 6px; padding-left: 22px; font-size: 13px; }
+.zd .zk-steps li { margin: 2px 0; }
+/* ---------- Zahlensystem-Block ---------- */
+.zahlen-block { border: 1px solid var(--line); border-radius: 8px; padding: 0 0 4px; }
+.zb-head { display: flex; align-items: center; gap: 8px; padding: 5px 10px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.zb-head .spacer { flex: 1; }
+.zb-edit { font-size: 12.5px; background: linear-gradient(135deg, #12a46a, #0b7ea8); color: #fff; border: 0; border-radius: 6px; padding: 3px 10px; }
+.zahlen-block.zahlen-linked .zb-edit::after { content: " · live"; opacity: .85; }
+.zb-view { padding: 10px 14px 6px; outline: none; }
+@media print { .zahlen-block { border: 0; } .zb-head { display: none; } .zahlen-block, .zd-item { break-inside: avoid; } }
+.conv-res { cursor: copy; } .conv-res.copied code { color: var(--accent); } .conv-more { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 10px; }

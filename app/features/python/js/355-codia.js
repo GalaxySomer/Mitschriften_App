@@ -32,7 +32,8 @@ const CodiaLink = (() => {
     if (!el.isConnected) return;
     const data = el._getData();
     const pdf = await PdfShare.payload(null);   // PDF daneben geht mit nach Codia, an derselben Stelle
-    const r = await L.edit("codia", { block: { type: "code", lang: "python", src: data.src || "" }, name: blockName(el), note: noteTitle(), data: Object.assign({ files: FileBlocks.collect(el).sent, pdf }, extra || {}) });
+    if (!el._codiaKey) el._codiaKey = Math.random().toString(36).slice(2, 10);   // derselbe Block nochmal: Codia springt zum offenen Tab
+    const r = await L.edit("codia", { block: { type: "code", lang: "python", src: data.src || "" }, name: blockName(el), note: noteTitle(), data: Object.assign({ files: FileBlocks.collect(el).sent, pdf, key: el._codiaKey }, extra || {}) });
     if (!r || !r.ok) {
       if (r && r.error) alert(r.error === "Unbekannter Auftrag." ? "Codia gibt es ab dem HUB 2.5.0. Bitte den HUB aktualisieren, dann lässt sich Codia dort installieren." : r.error);
       return r;

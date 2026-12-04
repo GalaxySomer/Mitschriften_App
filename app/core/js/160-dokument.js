@@ -60,7 +60,7 @@ function collect() {
 
 // Blöcke aus Features: fehlt das Feature, bleibt der Inhalt als Platzhalter erhalten
 const FEATURE_BLOCKS = { draw: ["diagramme", "makeDrawBlock"], plot: ["diagramme", "makePlotBlock"], chart: ["diagramme", "makeChartBlock"], graph: ["diagramme", "makeGraphBlock"],
-  logic: ["logik", "makeLogicBlock"], code: ["python", "makeCodeBlock"], file: ["python", "makeFileBlock"], asm: ["avr", "makeAsmBlock"] };
+  logic: ["logik", "makeLogicBlock"], code: ["python", "makeCodeBlock"], file: ["python", "makeFileBlock"], asm: ["avr", "makeAsmBlock"], zahlen: ["zahlensysteme", "makeZahlenBlock"] };
 function makeBlock(data) {
   const fb = FEATURE_BLOCKS[data.type];
   const make = fb ? (feat(fb[1]) ? (0, eval)(fb[1]) : makeMissingBlock) :

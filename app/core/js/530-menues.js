@@ -51,10 +51,8 @@ document.getElementById("addFile").onclick = () => {
   addBlock({ type: "file", name: n, text: "" });
 };
 document.getElementById("addNumTable").onclick = () => {
-  Tools.open("tabConv");
-  const b = document.getElementById("ntBox");
-  b.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash");
+  const el = addBlock({ type: "zahlen", doc: { items: [{ type: "conv", value: "", base: 10 }, { type: "table", from: 0, to: 15 }] } });
+  if (typeof ZahlenLink !== "undefined" && ZahlenLink.available) ZahlenLink.open(el);
 };
 document.getElementById("addDefine").onclick = () => addBlock({ type: "define" });
 document.getElementById("addTable").onclick = () => addBlock({ type: "table" });
