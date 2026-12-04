@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "app": "Skriva",
- "version": "2.6.2",
- "date": "2026-12-03",
+ "version": "2.6.3",
+ "date": "2026-12-04",
  "repo": "GalaxySomer/Skriva",
  "branch": "main",
  "hub": {
@@ -20,9 +20,9 @@
    "icon": "✦",
    "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln zum Anklicken und Tippen (ohne LaTeX), Tabellen mit Formeln, Bilder, Erklärungsboxen, Randnotizen und PDF-Export.",
    "deps": [],
-   "version": "1.0.14",
-   "size": 1161958,
-   "hash": "5c07e9ba29d66a312266437fe5de8ac9c4de0708467784c1975b3543683d9305"
+   "version": "1.0.15",
+   "size": 1163996,
+   "hash": "f1d25b82695d62bb398013a483c7723c8dae17f391c750dc592694109d50be18"
   },
   {
    "id": "diagramme",
@@ -427,11 +427,18 @@
    "sha256": "1e9199339c41ff2b00aaff5b7201f38444bcd538f4fbf434926c88a650cb9ebd"
   },
   {
+   "path": "core/js/125-oeffnen-mit.js",
+   "feature": "core",
+   "type": "js",
+   "size": 1851,
+   "sha256": "fe62462ff01a0e1a87783f6a6c7c829faf5d59d774a7c07062aaa3e8e0611de1"
+  },
+  {
    "path": "core/js/130-explorer.js",
    "feature": "core",
    "type": "js",
-   "size": 25842,
-   "sha256": "4a6b9aa300f33dde631620d88d0452c8c29b19620124f65758d8a5a37d7b2314"
+   "size": 25944,
+   "sha256": "c45970ac7af91926a17d0002c010a13837b5ae884a4be14446803493e74a1395"
   },
   {
    "path": "core/js/140-speicher-optimieren.js",
@@ -752,8 +759,8 @@
    "path": "core/js/570-ordner-oeffnen.js",
    "feature": "core",
    "type": "js",
-   "size": 4470,
-   "sha256": "d6ebe37292a3f191b92683103b127e377778cab2a68ccd750bad1b0f70889da6"
+   "size": 4555,
+   "sha256": "89e2e158bb979b905ca18ae624c6507b44323b11917a2340032e8f5edb951dbd"
   },
   {
    "path": "features/terminal/js/580-terminal.js",

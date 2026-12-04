@@ -468,6 +468,7 @@ async function importFiles(files, dir) {
   await refreshAll();
 }
 async function openOther(path) {
+  if (await OpenWith.send(path)) return;   // z. B. .py → Codia, .asm → Assemblix (über den HUB)
   try {
     const url = URL.createObjectURL(await readBlob(path));
     window.open(url, "_blank");
