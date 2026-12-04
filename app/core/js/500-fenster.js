@@ -5,7 +5,7 @@
 const Tools = (() => {
   const DEF = {
     tabCalc: { icon: "🧮", title: "Taschenrechner", w: 320, h: 560 },
-    tabConv: { icon: "🔢", title: "Zahlensysteme", w: 390, h: 580 },
+    tabConv: { icon: "🔢", title: "Zahl umrechnen", w: 360, h: 420 },
     tabEq: { icon: "x=", title: "Gleichungen", w: 390, h: 500 },
     tabSim: { icon: "◉", title: "Simulation · Arduino Uno", w: 640, h: 560 }
   };

@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "app": "Skriva",
- "version": "2.6.9",
+ "version": "2.6.10",
  "date": "2026-12-04",
  "repo": "GalaxySomer/Skriva",
  "branch": "main",
@@ -20,9 +20,9 @@
    "icon": "✦",
    "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln zum Anklicken und Tippen (ohne LaTeX), Tabellen mit Formeln, Bilder, Erklärungsboxen, Randnotizen und PDF-Export.",
    "deps": [],
-   "version": "1.0.16",
-   "size": 1169945,
-   "hash": "2cda73fc27f86a624e04232b7a1fa206158f5a5f0977c30c69a52246341c6670"
+   "version": "1.0.17",
+   "size": 1166021,
+   "hash": "96d3d7773b2f2475cdf827ff2f6fde880b6ecfa867b6df7ba2adea0f3de5ae9e"
   },
   {
    "id": "diagramme",
@@ -55,12 +55,12 @@
    "id": "zahlensysteme",
    "name": "Zahlensysteme",
    "icon": "🔢",
-   "desc": "Umrechnen zwischen Basen, Rechnen in Zahlensystemen mit Zweierkomplement und Zahlentabellen.",
+   "desc": "Einfacher Umrechner zwischen Zahlensystemen und der Block Zahlensysteme (Umrechnen mit Rechenweg, Rechnen, Zweierkomplement, Zahlentabellen), bearbeitet in Assemblix.",
    "deps": [],
    "required": false,
-   "version": "1.0.0",
-   "size": 35128,
-   "hash": "84c8e28f51827225c1de7811bfd8193075c3d2e76e1732c932da9b2254249d1e"
+   "version": "1.0.1",
+   "size": 44736,
+   "hash": "a21d540d6a7ca3f4f2f6a9bf5e3bbe45078dda7c7d77a45da1602d2a781520f5"
   },
   {
    "id": "logik",
@@ -80,9 +80,9 @@
    "desc": "Python-Code-Blöcke mit Farben und Vorschlägen, Ausführen im Hintergrund (Pyodide, braucht Internet) und Datei-Blöcke für open(). Mit Codia: Block per ⌘ Codia live in der IDE bearbeiten, lokal ausführen und simulieren; Bibliotheken aus der Codia-Umgebung im Mitschriften-Ordner werden mitbenutzt.",
    "deps": [],
    "required": false,
-   "version": "1.0.6",
-   "size": 90831,
-   "hash": "b15b20008c26cdbacb3e67f41abb070b86392f64208be49594f82321ca005b56"
+   "version": "1.0.7",
+   "size": 90988,
+   "hash": "81663586c32604505f53649fdf34e3ed4d6d132368ea5c1b15c40a5edbdae8bc"
   },
   {
    "id": "avr",
@@ -192,8 +192,8 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 23866,
-   "sha256": "18d7076a941d4e5333a8c11425c9a38567eb422ae1fbd79b60c6dd36e211c4b6"
+   "size": 19883,
+   "sha256": "fb2ac5625c98c5fa7d3f76dcbd6908dcfbdb4d9701ba2b6537b6ed6a609f39fd"
   },
   {
    "path": "core/css/100-basis.css",
@@ -248,8 +248,8 @@
    "path": "features/zahlensysteme/css/160-zahlensysteme.css",
    "feature": "zahlensysteme",
    "type": "css",
-   "size": 1223,
-   "sha256": "a05c48ee4b2f9161641e704fdf9e16a8af89cd8c43db642e48a2eef399c8dbbf"
+   "size": 5187,
+   "sha256": "2379aab00a5aeacae8e9ae0b5b45b68b0530bc357bdd03bda00b027449fa2ba5"
   },
   {
    "path": "features/logik/css/170-logik.css",
@@ -465,8 +465,8 @@
    "path": "core/js/160-dokument.js",
    "feature": "core",
    "type": "js",
-   "size": 29159,
-   "sha256": "e6df62a3d2f56893ce47261d295fda207d35d3855e502ea03546e8fe73f8860d"
+   "size": 29205,
+   "sha256": "84327cc76b74600d00f66be4c335f1af44901fde6045b4547cdd6f8a3ae8e1e6"
   },
   {
    "path": "features/diagramme/js/170-zeichnung.js",
@@ -556,8 +556,8 @@
    "path": "features/zahlensysteme/js/280-umrechnen.js",
    "feature": "zahlensysteme",
    "type": "js",
-   "size": 6858,
-   "sha256": "aa15c10a48c31d2db84974acc7576325dbdc89caf07fa648be8f8d4fc19d1801"
+   "size": 5692,
+   "sha256": "554b73d02ece9e7f758d7a507a0d8b9e9f13f9fca60cd4dd623518cafa960ca0"
   },
   {
    "path": "features/zahlensysteme/js/290-rechnen.js",
@@ -567,11 +567,11 @@
    "sha256": "6cc38c27ac83b48097567221df8bda88ad61b34c57a7cf75f5ae74fe7351f9f5"
   },
   {
-   "path": "features/zahlensysteme/js/300-tabellen.js",
+   "path": "features/zahlensysteme/js/305-zahlen-dok.js",
    "feature": "zahlensysteme",
    "type": "js",
-   "size": 5698,
-   "sha256": "dbc7d745c5f4aed1b341dedf509ed3cd9183ec32d7b0ab6d0607c92b3be9894f"
+   "size": 8671,
+   "sha256": "879061cb1b7b0491db223cf3c96209b529a4663d355d761988d43712de516534"
   },
   {
    "path": "features/logik/js/310-logik.js",
@@ -579,6 +579,13 @@
    "type": "js",
    "size": 20673,
    "sha256": "5f5f4a698244267a454406db02cf0417dc10b7a4f5b8bd5e04bf07c6117541fe"
+  },
+  {
+   "path": "features/zahlensysteme/js/310-zahlen-block.js",
+   "feature": "zahlensysteme",
+   "type": "js",
+   "size": 3837,
+   "sha256": "316796ecba0096db9682f7fd4740e302a2bb0493dbe1db2edbcad1fa3d94cffc"
   },
   {
    "path": "features/python/js/320-hervorhebung.js",
@@ -619,8 +626,8 @@
    "path": "features/python/js/355-codia.js",
    "feature": "python",
    "type": "js",
-   "size": 10751,
-   "sha256": "c9bc579785d9089f7b301d5695c2880006d7a00ca1957f4ba6c05f62d959c7fc"
+   "size": 10908,
+   "sha256": "1c368e3dc7e2dfdeae173f62d0828eeb3b8348ca58eb5421b782084d8a1a8193"
   },
   {
    "path": "features/avr/js/360-assembler.js",
@@ -731,15 +738,15 @@
    "path": "core/js/500-fenster.js",
    "feature": "core",
    "type": "js",
-   "size": 7320,
-   "sha256": "eb26a7933e4a64df1810043fe01b86fb0e6d11cf6ebf828eda1045fa24320ddb"
+   "size": 7321,
+   "sha256": "8df5bc1368d341767566d23cc0449c7d3d9496c8c6768c5642f5f755fe3997f3"
   },
   {
    "path": "core/js/530-menues.js",
    "feature": "core",
    "type": "js",
-   "size": 7951,
-   "sha256": "f81bb1911f7279fdf098fc265e02e0b2b74592f1e1aedb39d512351c84ac6215"
+   "size": 7963,
+   "sha256": "152672361bdf4301c16edd9001b8d734eb43c19f0f9bbcc5ac557c559309b830"
   },
   {
    "path": "features/avr/js/530-simulation-popup.js",

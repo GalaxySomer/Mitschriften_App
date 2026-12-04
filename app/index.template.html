@@ -36,7 +36,7 @@
       <button class="ab-btn ab-trig" aria-haspopup="menu" aria-expanded="false" title="Werkzeuge: Rechner, Zahlensysteme, Gleichungen, Terminal, PDF daneben"><span class="ab-ic">🧰</span><span class="ab-l">Werkzeuge</span><span class="ab-cv">▾</span></button>
       <div class="ab-drop" role="menu">
         <button class="ab-btn ab-tool" id="btnToolCalc" data-feature="rechner" role="menuitem" data-tool="tabCalc" title="Taschenrechner als schwebendes Fenster öffnen"><span class="ab-ic">🧮</span><span class="ab-l">Rechner</span></button>
-        <button class="ab-btn ab-tool" id="btnToolConv" data-feature="zahlensysteme" role="menuitem" data-tool="tabConv" title="Zahlensysteme und Zahlentabellen als schwebendes Fenster öffnen"><span class="ab-ic">🔢</span><span class="ab-l">Zahlensysteme</span></button>
+        <button class="ab-btn ab-tool" id="btnToolConv" data-feature="zahlensysteme" role="menuitem" data-tool="tabConv" title="Zahlen zwischen Zahlensystemen umrechnen (schwebendes Fenster)"><span class="ab-ic">🔢</span><span class="ab-l">Zahlensysteme</span></button>
         <button class="ab-btn ab-tool" id="btnToolEq" data-feature="rechner" role="menuitem" data-tool="tabEq" title="Gleichungslöser als schwebendes Fenster öffnen"><span class="ab-ic ab-mono">x=</span><span class="ab-l">Gleichungen</span></button>
         <button class="ab-btn" id="btnQuick" data-feature="rechner" role="menuitem" title="Markierte Rechnungen, Gleichungen und Festkomma-Aufgaben sofort ausrechnen"><span class="ab-ic">⚡</span><span class="ab-l">Ergebnis beim Markieren</span><span class="ab-hint" id="btnQuickState">an</span></button>
         <div class="ab-dsep"></div>
@@ -134,7 +134,7 @@
         <button class="add-item" id="addAsm" data-feature="avr" data-k="avr-assembler assembler asm avr atmega arduino mikrocontroller microchip maschinensprache"><span class="ai-ic">⚙</span><span class="ai-t"><b>AVR-Assembler</b><small>ATmega328P (Arduino) · ▶ Ausführen · 🐞 Simulator</small></span></button>
         <button class="add-item" id="addFile" data-feature="python" data-k="datei txt csv open python simuliert textdatei words"><span class="ai-ic">📄</span><span class="ai-t"><b>Datei</b><small>Textdatei im Dokument, z. B. words.txt</small></span></button>
         <button class="add-item" id="addLogic" data-feature="logik" data-k="logiktabelle logik wahrheitstabelle boolesch und oder nicht dnf knf kv digitaltechnik"><span class="ai-ic">⊻</span><span class="ai-t"><b>Logiktabelle</b><small>Wahrheitstabelle, DNF/KNF, KV-Diagramm</small></span></button>
-        <button class="add-item" id="addNumTable" data-feature="zahlensysteme" data-k="zahlentabelle zahlensystem binär hex oktal dezimal umrechnen"><span class="ai-ic">🔢</span><span class="ai-t"><b>Zahlentabelle</b><small>Dezimal, Binär, Oktal, Hexadezimal</small></span></button>
+        <button class="add-item" id="addNumTable" data-feature="zahlensysteme" data-k="zahlensysteme zahlentabelle zahlensystem binär hex oktal dezimal umrechnen rechnen zweierkomplement assemblix"><span class="ai-ic">🔢</span><span class="ai-t"><b>Zahlensysteme</b><small>Umrechnen, Rechnen, Zahlentabellen · bearbeiten in Assemblix</small></span></button>
           <div class="add-none" hidden>Nichts gefunden</div>
         </div>
       </div>
@@ -196,71 +196,10 @@
       </select>
       <input id="convFromCustom" type="number" min="2" max="36" value="5" style="width:60px; display:none">
     </div>
-    <div class="conv-row">
-      <label class="small" style="align-self:center">zusätzlich Basis</label>
-      <input id="convExtra" type="number" min="2" max="36" value="3" style="width:70px; flex:none">
-    </div>
     <div id="convErr"></div>
     <div id="convOut"></div>
-    <div id="convSteps"></div>
-    <div class="calc-opts">
-      <button id="convInsert">In Mitschrift einfügen</button>
-      <label><input type="checkbox" id="convInsertSteps" checked> mit Rechenweg</label>
-    </div>
-    <p class="small">Erlaubt sind Basen von 2 bis 36, negative Zahlen und Nachkommastellen. Wie im Skript gliedern Punkte die Zahl nur (1001.1010), Nachkommastellen kommen nach einem Komma (101,11). Binärzahlen werden in 4er-Blöcken angezeigt, negative als Zweierkomplement. Ziffern über 9 sind A–Z.</p>
-
-    <div id="nsBox">
-      <h3 style="margin-top:18px">Rechnen in Zahlensystemen</h3>
-      <div class="conv-row"><input id="nsIn" placeholder="z. B. 1001.1010 + 0011.0110" autocomplete="off" spellcheck="false"></div>
-      <div class="conv-row">
-        <label class="small" style="align-self:center">Basis</label>
-        <select id="nsBase"><option value="2" selected>2 (Binär)</option><option value="8">8 (Oktal)</option><option value="10">10 (Dezimal)</option><option value="16">16 (Hex)</option></select>
-        <label class="small" style="align-self:center; white-space:nowrap"><input type="checkbox" id="nsZk"> Zweierkomplement</label>
-        <select id="nsBits" disabled><option>4</option><option selected>8</option><option>12</option><option>16</option><option>32</option></select>
-      </div>
-      <div class="eq-examples" id="nsExamples">
-        <button data-x="1001.1010 + 0011.0110" data-b="2">Addition</button>
-        <button data-x="110.1110 - 1.0111" data-b="2">Subtraktion</button>
-        <button data-x="1100 * 1101" data-b="2">Multiplikation</button>
-        <button data-x="100.0010 : 11" data-b="2">Division</button>
-        <button data-x="27 - 9" data-b="10" data-zk="8">ZK: 27 − 9</button>
-        <button data-x="-7 * -3" data-b="10" data-zk="8">ZK: −7 · −3</button>
-        <button data-x="1011.1101" data-b="2" data-zk="8">ZK → dezimal</button>
-      </div>
-      <div id="nsErr"></div>
-      <div id="nsOut"></div>
-      <div class="calc-opts"><button id="nsInsert">In Mitschrift einfügen</button></div>
-      <p class="small">Rechenzeichen: + − · : (auch * und /). Mehrere Summanden gehen. Wie im Skript gliedern Punkte nur (1001.1010), Nachkommastellen kommen nach einem Komma (1,1011). Mit Zweierkomplement: Zahlen mit Vorzeichen eingeben (−67) oder als Bitmuster im Binärsystem.</p>
-    </div>
-
-    <div id="ntBox">
-      <h3 style="margin-top:18px">Zahlensystem-Tabelle</h3>
-      <div class="conv-row">
-        <label class="small" style="align-self:center">von</label><input id="ntFrom" type="number" value="0" style="width:70px; flex:none">
-        <label class="small" style="align-self:center">bis</label><input id="ntTo" type="number" value="15" style="width:70px; flex:none">
-        <span id="ntInfo" class="small" style="align-self:center"></span>
-      </div>
-      <div class="nt-cols small">
-        <label><input type="checkbox" id="ntDec" checked> Dezimal</label>
-        <label><input type="checkbox" id="ntBin" checked> Binär</label>
-        <label><input type="checkbox" id="ntOct"> Oktal</label>
-        <label><input type="checkbox" id="ntHex" checked> Hexadezimal</label>
-        <label><input type="checkbox" id="ntZk"> Zweierkomplement</label>
-        <label><input type="checkbox" id="ntOtherOn"> Basis <input type="number" id="ntOther" min="2" max="36" value="3" style="width:46px"></label>
-      </div>
-      <div class="conv-row small" style="align-items:center">
-        <label>Binär auffüllen auf <input type="number" id="ntPad" min="0" max="64" value="4" style="width:50px"> Stellen</label>
-        <label>ZK-Breite <input type="number" id="ntBits" min="2" max="16" value="8" style="width:46px"> Bit</label>
-      </div>
-      <div class="calc-opts"><button class="primary" id="ntInsert">Als Tabelle einfügen</button></div>
-      <div class="eq-examples" id="ntPresets">
-        <span class="small">Vorlagen aus dem Skript:</span>
-        <button data-p="oct">Binär ↔ Oktalziffer</button>
-        <button data-p="hex">Binär ↔ Hexziffer</button>
-        <button data-p="zk">Zweierkomplement 4 Bit</button>
-        <button data-p="pow">Zweierpotenzen</button>
-      </div>
-    </div>
+    <p class="small">Basen von 2 bis 36, negative Zahlen und Nachkommastellen gehen. Punkte gliedern nur (1001.1010), Nachkommastellen kommen nach einem Komma (101,11).</p>
+    <p class="small conv-more">Rechnen in Zahlensystemen, Rechenwege und Zahlentabellen gibt es in <b>Assemblix</b>: Füge über ＋ einen Block <b>Zahlensysteme</b> ein und bearbeite ihn dort.</p>
   </div>
 </aside>
 
