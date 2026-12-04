@@ -53,3 +53,14 @@
   background: linear-gradient(135deg, #f26b3a, #d9367d) !important; border-radius: 6px; }
 .code-codia:hover { filter: brightness(1.08); }
 .code-block.codia-linked { box-shadow: inset 3px 0 0 #f26b3a; }
+/* Fehlerstelle im Code und Debugger-Eintrag in der Ausgabe */
+.code-errmark { position: absolute; left: 0; right: 0; height: 21px; pointer-events: none; }
+.code-errmark .em-line { position: absolute; inset: 0; background: rgba(224,71,91,.09); box-shadow: inset 3px 0 0 #e0475b; }
+.code-errmark .em-range { position: absolute; top: 1px; height: 19px; background: rgba(224,71,91,.25); border-bottom: 2px solid #e0475b; border-radius: 2px; }
+.code-out .o-dbg { display: block; margin: 6px 0 2px; padding: 8px 10px; border-left: 3px solid #ff7b72; background: rgba(255,123,114,.08); border-radius: 0 6px 6px 0; white-space: normal; font-family: system-ui, "Segoe UI", sans-serif; font-size: 13px; color: #e6edf3; }
+.code-out .o-dbg b { color: #ff9b94; }
+.code-out .o-dbg pre { margin: 6px 0; padding: 4px 8px; background: rgba(0,0,0,.25); border-radius: 6px; font-family: ui-monospace, Consolas, monospace; white-space: pre; overflow-x: auto; max-height: none; }
+.code-out .o-dbg .o-fix { margin-top: 6px; }
+.code-out .o-dbg .o-fix code { background: rgba(126,231,135,.15); color: #7ee787; padding: 1px 6px; border-radius: 5px; font-family: ui-monospace, Consolas, monospace; }
+.code-out .o-dbg .o-fix button { margin-left: 6px; padding: 1px 10px; font-size: 12px; border-radius: 99px; border: 1px solid #7ee787; background: none; color: #7ee787; cursor: pointer; }
+.code-out .o-dbg .o-fix button:disabled { opacity: .5; cursor: default; }

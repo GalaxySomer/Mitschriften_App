@@ -61,7 +61,7 @@ const PdfSplit = (() => {
       build();
       fillPicker();
       if (page > 1) requestAnimationFrame(() => gotoPage(page));
-      save();
+      save(); tell();
     } catch (e) {
       D = null;
       box.innerHTML = '<div class="sp-empty err"></div>';
@@ -268,5 +268,21 @@ const PdfSplit = (() => {
   }
   function closeIfIn(path) { if (D && startsWith(D.path, path)) { D.doc.destroy(); D = null; show(); } }
   function fix(fn) { if (D) { D.path = fn(D.path); fillPicker(); save(); } }
-  return { open, close, toggle, afterOpen, closeIfIn, fix, gotoPage, get path() { return D && D.path; }, _state: () => D };
+  // Stelle oben im Fenster: Seite und Anteil innerhalb der Seite (für Codia, damit die PDF dort an derselben Stelle steht)
+  function position() {
+    if (!D) return null;
+    const top = box.getBoundingClientRect().top;
+    // erste Seite, die oben noch zu sehen ist (Lücke zwischen Seiten zählt zur nächsten)
+    let k = D.pages.findIndex(p => p.el.getBoundingClientRect().bottom > top + 1);
+    if (k < 0) k = D.pages.length - 1;
+    const r = D.pages[k].el.getBoundingClientRect();
+    return { path: D.path, page: k + 1, frac: Math.max(0, Math.min(1, (top - r.top) / Math.max(1, r.height))) };
+  }
+  // Codia Bescheid geben (gedrosselt), wenn sich PDF oder Stelle ändern
+  let tellT = 0;
+  const tell = () => { clearTimeout(tellT); tellT = setTimeout(() => { if (typeof CodiaLink !== "undefined" && CodiaLink.pdfChanged) CodiaLink.pdfChanged(); }, 250); };
+  box.addEventListener("scroll", tell);
+  let wasOpen = false;
+  new MutationObserver(() => { const o = document.body.classList.contains("split-open"); if (o !== wasOpen) { wasOpen = o; tell(); } }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  return { open, close, toggle, afterOpen, closeIfIn, fix, gotoPage, position, get path() { return D && D.path; }, _state: () => D };
 })();
