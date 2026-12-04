@@ -7,7 +7,16 @@ const PyRun = (() => {
 let py = null, venvKey = null;
 const enc = new TextDecoder();
 const WRAP = [
-  "import sys, traceback, linecache",
+  "import sys, traceback, linecache, json",
+  "def __mitschriften_pos(src, line, col, end):",
+  "    try:",
+  "        t = src.splitlines()[line - 1].encode('utf-8')",
+  "        c = lambda b: None if b is None else len(t[:b].decode('utf-8', 'ignore'))",
+  "        return c(col), c(end)",
+  "    except Exception:",
+  "        return None, None",
+  "def __mitschriften_info(d):",
+  "    print(chr(1) + 'PYERR' + json.dumps(d), file=sys.stderr)",
   "def __mitschriften_run(src, ns):",
   "    linecache.cache['<code>'] = (len(src), None, src.splitlines(True), '<code>')",
   "    try:",
@@ -15,6 +24,8 @@ const WRAP = [
   "    except SyntaxError as e:",
   "        print(f'Zeile {e.lineno}: {(e.text or \\'\\').rstrip()}', file=sys.stderr)",
   "        print(f'{type(e).__name__}: {e.msg}', file=sys.stderr)",
+  "        end = getattr(e, 'end_offset', None) if getattr(e, 'end_lineno', None) == e.lineno else None",
+  "        __mitschriften_info({'type': type(e).__name__, 'msg': str(e.msg), 'line': e.lineno, 'col': (e.offset or 1) - 1, 'end': (end - 1) if end and end > (e.offset or 1) else None})",
   "        return",
   "    try:",
   "        exec(code, ns)",
@@ -27,6 +38,13 @@ const WRAP = [
   "                wo = '' if f.name == '<module>' else ' in ' + f.name",
   "                print(f'  Zeile {f.lineno}{wo}: {(f.line or \\'\\').strip()}', file=sys.stderr)",
   "        print(''.join(traceback.format_exception_only(type(e), e)).rstrip(), file=sys.stderr)",
+  "        mine = [f for f in traceback.extract_tb(e.__traceback__) if f.filename == '<code>']",
+  "        if mine:",
+  "            f = mine[-1]",
+  "            same = getattr(f, 'end_lineno', None) == f.lineno and getattr(f, 'colno', None) is not None",
+  "            col, end = __mitschriften_pos(src, f.lineno, f.colno, f.end_colno) if same else (None, None)",
+  "            msg = ''.join(traceback.format_exception_only(type(e), e)).strip().split(': ', 1)",
+  "            __mitschriften_info({'type': type(e).__name__, 'msg': msg[1] if len(msg) > 1 else '', 'line': f.lineno, 'col': col, 'end': end})",
 ].join("\\n");
 self.onmessage = async (e) => {
   const { id, code, stdin, base, pkgs, installOnly, files, venv } = e.data;
@@ -118,7 +136,16 @@ self.onmessage = async (e) => {
   function run(code, stdin, on, opts = {}) {
     if (active) stop();
     const id = ++seq;
-    active = { id, on: m => { on(m); if (m.kind === "done") active = null; } };
+    active = { id, on: m => {
+      // genaue Fehlerstelle kommt als eigene Zeile (chr(1) + PYERR + JSON) und wird hier abgetrennt
+      if (m.kind === "err" && m.text.includes("\u0001PYERR")) {
+        const keep = [];
+        m.text.split("\n").forEach((l, i, a) => { const k = l.indexOf("\u0001PYERR"); if (k < 0) { keep.push(l); return; } if (k) keep.push(l.slice(0, k)); try { on({ kind: "errinfo", info: JSON.parse(l.slice(k + 6)) }); } catch (e) {} });
+        m = { kind: "err", text: keep.join("\n") };
+        if (!m.text.trim()) { if (m.text) on(m); return; }
+      }
+      on(m); if (m.kind === "done") active = null;
+    } };
     ensure().postMessage({ id, code, stdin, base: BASE, pkgs: opts.pkgs || [], installOnly: !!opts.installOnly, files: opts.files || null, venv: opts.venv || null });
   }
   function stop() {

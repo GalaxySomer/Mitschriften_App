@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "app": "Skriva",
- "version": "2.6.3",
+ "version": "2.6.8",
  "date": "2026-12-04",
  "repo": "GalaxySomer/Skriva",
  "branch": "main",
  "hub": {
-  "latest": "2.6.0",
-  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.6.0"
+  "latest": "2.6.2",
+  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.6.2"
  },
  "requires": {
   "hub": "2.4.8"
@@ -80,9 +80,9 @@
    "desc": "Python-Code-Blöcke mit Farben und Vorschlägen, Ausführen im Hintergrund (Pyodide, braucht Internet) und Datei-Blöcke für open(). Mit Codia: Block per ⌘ Codia live in der IDE bearbeiten, lokal ausführen und simulieren; Bibliotheken aus der Codia-Umgebung im Mitschriften-Ordner werden mitbenutzt.",
    "deps": [],
    "required": false,
-   "version": "1.0.1",
-   "size": 47941,
-   "hash": "3de08c5d0809a0b74eee4681427c28eca0d74fc972f6172b1fa2259b3feaab1e"
+   "version": "1.0.5",
+   "size": 86201,
+   "hash": "a25a9713e66d1e214d540214c25a33f33f601d46a1ce436a6dba688d9fb3fa24"
   },
   {
    "id": "avr",
@@ -102,9 +102,9 @@
    "desc": "PDFs ansehen, markieren, kommentieren und bearbeiten, PDF daneben (Split-Screen).",
    "deps": [],
    "required": false,
-   "version": "1.0.1",
-   "size": 46455,
-   "hash": "7d4f63ceca9d2aa1ab8e9985ebd7dc45dbe99b790765595e25de05c7e93d7461"
+   "version": "1.0.3",
+   "size": 47614,
+   "hash": "f27dde7402b543f1478980ee42cee1cc96c6494e72a36fa398172114256cf9f5"
   },
   {
    "id": "lexikon",
@@ -255,8 +255,8 @@
    "path": "features/python/css/180-python.css",
    "feature": "python",
    "type": "css",
-   "size": 4498,
-   "sha256": "57922d4df0d989589ab4ac8678a96d42d3ad4d26db63ca07bdc66fe1981e1c40"
+   "size": 5935,
+   "sha256": "dba6da608779e8acaca17da0a293c57a94262662cedcffd195d0aa25d20dd4d0"
   },
   {
    "path": "features/avr/css/190-avr.css",
@@ -588,25 +588,32 @@
    "sha256": "975ce8c248bb719c8f3049ab06846b5f9850e31364fff7c8317446a1ebef02e3"
   },
   {
+   "path": "features/python/js/335-fehler-analyse.js",
+   "feature": "python",
+   "type": "js",
+   "size": 24392,
+   "sha256": "f9a2cff9bbabc4cfbf5c7e4e61c183da0e79332f77ec984181acf88ee2a555d3"
+  },
+  {
    "path": "features/python/js/340-ausfuehren.js",
    "feature": "python",
    "type": "js",
-   "size": 7937,
-   "sha256": "194379738312b891eb99dbd8f4abf966eb57e176928d0fa79cab6bb4908df08a"
+   "size": 9811,
+   "sha256": "fe583468c51814c5dede8e33d7c1200e8a7d585300c1bbd9a51940ca9d821ae7"
   },
   {
    "path": "features/python/js/350-datei-block.js",
    "feature": "python",
    "type": "js",
-   "size": 18314,
-   "sha256": "6d32a8c98485beea2430e584bb2fe3b2cb9f55e185cc315c5ffc33bb7697b5fc"
+   "size": 23598,
+   "sha256": "6550ff3c3c0f183110815463908eb4ba55b72c6cc11227540d5df7120166037e"
   },
   {
    "path": "features/python/js/355-codia.js",
    "feature": "python",
    "type": "js",
-   "size": 4126,
-   "sha256": "a6fbf2b0b1514d9f90d7af25093fb8eb0d0b2aa56dd0d611b30704bc6218fd81"
+   "size": 9399,
+   "sha256": "fdb5287721621d612eac8e4a7e3dc7db4b4f0c14bf77f55bacdbe7b639d15709"
   },
   {
    "path": "features/avr/js/360-assembler.js",
@@ -668,8 +675,8 @@
    "path": "features/pdf/js/430-pdf-daneben.js",
    "feature": "pdf",
    "type": "js",
-   "size": 13678,
-   "sha256": "9e6e25bd175086037637c3e38257f932d917562be10c49591c66d28263ca747c"
+   "size": 14837,
+   "sha256": "d2c52786a67f50a82d96802bb2f1cd23db73e349344b005bf9bbff92f2209245"
   },
   {
    "path": "features/lexikon/js/440-formelsammlung-lexikon.js",

@@ -118,7 +118,9 @@ function makeCodeBlock(data) {
   ta.wrap = "off";
   ta.placeholder = "# Python-Code hier eingeben";
   ta.value = (data.src || "").replace(/\t/g, "    ");
-  area.append(pre, ta);
+  const errMark = document.createElement("div");
+  errMark.className = "code-errmark no-print"; errMark.hidden = true;
+  area.append(pre, errMark, ta);
   scroll.append(gutter, area);
   el.append(head, scroll);
 
@@ -230,26 +232,101 @@ function makeCodeBlock(data) {
   const outBox = document.createElement("div");
   outBox.className = "code-out";
   let out = Array.isArray(data.out) ? data.out.slice() : [], outInfo = data.outInfo || "";
+  // genaue Fehlerstelle im Code markieren (Zeile und Zeichen); verschwindet beim Tippen
+  function markErr(a) {
+    if (!a || !a.line) { errMark.hidden = true; [...gutter.querySelectorAll(".err")].forEach(x => x.classList.remove("err")); gutter.classList.remove("has-err"); return; }
+    if (!chW) caretXY();
+    const lh = 21, len = (ta.value.split("\n")[a.line - 1] || "").length;
+    const c0 = a.col != null ? a.col : len - (ta.value.split("\n")[a.line - 1] || "").trimStart().length, c1 = a.col != null ? Math.max(a.end || 0, c0 + 1) : Math.max(len, c0 + 1);
+    errMark.style.top = (10 + (a.line - 1) * lh) + "px";
+    errMark.innerHTML = '<span class="em-line"></span><span class="em-range"></span>';
+    errMark.lastChild.style.left = (12 + c0 * chW) + "px"; errMark.lastChild.style.width = Math.max(chW, (c1 - c0) * chW) + "px";
+    errMark.title = a.hint || "";
+    errMark.hidden = false;
+    gutter.classList.add("has-err"); gutter.dataset.err = a.line;
+  }
+  ta.addEventListener("input", () => { if (!errMark.hidden) markErr(null); });
+  // Debugger-Eintrag in der Ausgabe: Stelle, Erklärung, Vorschlag mit „Übernehmen“
+  function dbgEl(o) {
+    const a = o.a || {}, d = document.createElement("div");
+    d.className = "o-dbg";
+    const t = document.createElement("b");
+    t.textContent = "⚑ " + PyErr.de(a.type) + " · Zeile " + a.line + (a.col != null ? ", Zeichen " + (a.col + 1) + (a.end - a.col > 1 ? "–" + a.end : "") : "");
+    d.appendChild(t);
+    const car = PyErr.caret(ta.value, a);
+    if (car) { const p = document.createElement("pre"); p.textContent = car; d.appendChild(p); }
+    if (a.hint) d.appendChild(Object.assign(document.createElement("div"), { textContent: a.hint }));
+    if (a.fix) {
+      const f = document.createElement("div"); f.className = "o-fix";
+      f.append("Vorschlag: ", Object.assign(document.createElement("code"), { textContent: a.fix.label }), " ");
+      const b = document.createElement("button"); b.className = "no-print"; b.textContent = "Übernehmen";
+      const line = ta.value.split("\n")[a.fix.line - 1];
+      b.disabled = a.fix.text != null && line !== a.fix.text;
+      if (b.disabled) b.title = "Der Code hat sich inzwischen geändert.";
+      b.addEventListener("mousedown", e => e.preventDefault());
+      b.onclick = () => { el._setSrc(PyErr.apply(ta.value, a.fix)); if (el._codia) el._codia(); markErr(null); b.disabled = true; b.textContent = "Übernommen ✓"; };
+      f.appendChild(b); d.appendChild(f);
+    }
+    return d;
+  }
   function showOut(status) {
     outBox.hidden = !out.length && !status;
     outBox.innerHTML = '<div class="code-out-head"><span>Ausgabe</span><span class="small">' + esc(status || outInfo) + '</span><button class="no-print" title="Ausgabe entfernen">✕</button></div>';
     const pre = document.createElement("pre");
-    out.forEach(o => { const sp = document.createElement("span"); sp.className = "o-" + o.k; sp.textContent = o.t; pre.appendChild(sp); });
+    out.forEach(o => { if (o.k === "dbg") { pre.appendChild(dbgEl(o)); return; } const sp = document.createElement("span"); sp.className = "o-" + o.k; sp.textContent = o.t; pre.appendChild(sp); });
     if (!out.length) pre.innerHTML = '<span class="o-info">' + (status ? "" : "(keine Ausgabe)") + "</span>";
     outBox.appendChild(pre);
     outBox.querySelector("button").onclick = () => { if (PyRun.busy) PyRun.stop(); out = []; outInfo = ""; showOut(); scheduleSave(); };
   }
   const syncIn = () => { inBox.hidden = !/\binput\s*\(/.test(ta.value); };
+  function finish(m) {
+    runBtn.textContent = "▶ Ausführen"; delete runBtn.dataset.running;
+    const now = new Date();
+    outInfo = (m ? "fertig in " + (m >= 1000 ? (m / 1000).toFixed(1).replace(".", ",") + " s" : m + " ms") + " · " : "") +
+      now.toLocaleDateString("de-DE") + " " + now.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+    showOut();
+    scheduleSave();
+  }
+  // Fehler analysieren: Stelle markieren und Erklärung mit Vorschlag in die Ausgabe
+  function debug(a) {
+    if (!a || !a.line) return;
+    const r = PyErr.build(a, ta.value);
+    out.push({ k: "dbg", t: "", a: { type: r.type, msg: r.msg, line: r.line, col: r.col, end: r.end, hint: r.hint, fix: r.fix } });
+    markErr(r);
+  }
+  // Code ist in Ordnung, aber Python im Browser kann ihn nicht ausführen: über Codia auf dem PC laufen lassen
+  function viaCodia(reason, keep) {
+    if (!keep) out = [];
+    out.push({ k: "note", t: "▶ Läuft über Codia auf deinem PC, weil " + reason + ".\n" });
+    runBtn.textContent = "■ Codia"; runBtn.dataset.running = "codia";
+    showOut("läuft in Codia …");
+    const t0 = performance.now();
+    CodiaLink.run(el, res => {
+      if (res.error) { out.push({ k: "err", t: res.error + "\n" }); finish(); return; }
+      const tidy = t => t.replace(/File "[^"]*[\\/](mitschrift\.py)"/g, 'File "$1"');   // Pfad des Zwischenordners weglassen
+      (res.out || []).forEach(o => { if (o && typeof o.t === "string") out.push({ k: /^(out|err|in|note)$/.test(o.k) ? o.k : "out", t: tidy(o.t.slice(0, 50000)) }); });
+      if (res.err) { try { debug(PyErr.fromTraceback(res.err, ta.value, f => /mitschrift\.py$/.test(f))); } catch (e) {} }
+      out.push({ k: "note", t: (res.code === 0 ? "✓ In Codia fertig" : res.code == null ? "■ In Codia angehalten" : "✗ In Codia mit Fehler beendet") + ".\n" });
+      finish(res.ms != null ? Math.round(res.ms) : Math.round(performance.now() - t0));
+    });
+  }
   function run() {
+    if (runBtn.dataset.running === "codia") { CodiaLink.stopRun(el); delete runBtn.dataset.running; runBtn.textContent = "▶ Ausführen"; return; }
     if (PyRun.busy && runBtn.dataset.running) { PyRun.stop(); return; }
     AcPop.hide();
+    markErr(null);
+    const early = CodiaLink.needsCodia(ta.value);
+    if (early) { viaCodia(early); return; }
     out = []; outInfo = "";
+    let errInfo = null;
     runBtn.textContent = "■ Stopp"; runBtn.dataset.running = "1";
     let total = 0;
     showOut("startet …");
     const docFiles = FileBlocks.collect(el);
-    Promise.all([feat("Term") ? Term.pyOptions() : Promise.resolve({ pkgs: [] }), PyLocal.venv()]).then(([opts, venv]) => PyRun.run(ta.value, inTa.value, m => {
+    let failed = false, venv = null;
+    Promise.all([feat("Term") ? Term.pyOptions() : Promise.resolve({ pkgs: [] }), PyLocal.venv()]).then(([opts, v]) => (venv = v, PyRun.run(ta.value, inTa.value, m => {
       if (m.kind === "status") { showOut(m.text); return; }
+      if (m.kind === "errinfo") { errInfo = m.info; return; }
       if (m.kind === "files") { const notes = FileBlocks.apply(el, docFiles.sent, m.files); if (notes) out.push({ k: "note", t: notes }); return; }
       if (m.kind === "out" || m.kind === "err" || m.kind === "in") {
         if (total < 50000) { const last = out[out.length - 1]; if (last && last.k === m.kind) last.t += m.text; else out.push({ k: m.kind, t: m.text }); total += m.text.length; }
@@ -258,11 +335,16 @@ function makeCodeBlock(data) {
         return;
       }
       if (m.kind === "fail") {
+        failed = true;
         out.push({ k: "err", t: "Python konnte nicht geladen werden. Zum Ausführen braucht das Programm Internet (Python wird von cdn.jsdelivr.net geladen).\n" + m.text + "\n" });
         return;
       }
       if (m.kind === "done") {
         runBtn.textContent = "▶ Ausführen"; delete runBtn.dataset.running;
+        // Umgebung statt Code das Problem? Dann über Codia
+        const why = CodiaLink.afterRun(out, errInfo, failed, venv, ta.value);
+        if (why) { viaCodia(why); return; }
+        debug(errInfo);
         if (out.some(o => o.k === "err" && /FileNotFoundError/.test(o.t))) {
           const have = Object.keys(docFiles.sent);
           out.push({ k: "note", t: "Tipp: Python sieht nur die Datei-Blöcke dieser Mitschrift" + (have.length ? " (" + have.join(", ") + ")" : " (bisher keine)") + ". Neue legst du mit + → „Datei“ an.\n" });
@@ -275,7 +357,7 @@ function makeCodeBlock(data) {
         showOut();
         scheduleSave();
       }
-    }, Object.assign(opts, { files: docFiles.sent, venv })));
+    }, Object.assign(opts, { files: docFiles.sent, venv }))));
     if (docFiles.dupes.length) out.push({ k: "note", t: "Hinweis: Mehrere Datei-Blöcke heißen „" + docFiles.dupes.join("“, „") + "“. Benutzt wird jeweils der erste.\n" });
   }
   runBtn.onclick = run;
