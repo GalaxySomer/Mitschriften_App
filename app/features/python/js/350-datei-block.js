@@ -363,7 +363,58 @@ function makeCodeBlock(data) {
   runBtn.onclick = run;
   ta.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); e.stopImmediatePropagation(); run(); } }, true);
   ta.addEventListener("input", syncIn);
-  el.querySelector(".block-body") ? el.querySelector(".block-body").append(inBox, outBox) : el.append(inBox, outBox);
+  /* --- Ablaufdiagramm aus Codia (wird mitgespeichert und im PDF-Export gedruckt) --- */
+  let flow = data.flow && Array.isArray(data.flow.charts) && data.flow.charts.length ? data.flow : null;
+  const flowBox = document.createElement("div");
+  flowBox.className = "code-flow";
+  const canFlow = () => typeof CodiaLink !== "undefined" && CodiaLink.canFlow && CodiaLink.canFlow();
+  function showFlow() {
+    flowBox.hidden = !flow;
+    flowBox.innerHTML = "";
+    if (!flow) return;
+    const head = document.createElement("div");
+    head.className = "code-flow-head";
+    head.innerHTML = '<b>◇ Ablaufdiagramm</b><span>aus Codia</span><span class="code-flow-old" hidden title="Das Diagramm zeigt noch den alten Code">· Code seitdem geändert</span><span class="spacer"></span>' +
+      (canFlow() ? '<button data-a="up" title="Diagramm mit dem aktuellen Code neu von Codia holen">↻ Aktualisieren</button>' : "") + '<button data-a="rm" title="Diagramm entfernen">✕</button>';
+    head.addEventListener("mousedown", e => e.preventDefault());
+    head.onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.a === "rm") el._setFlow(null); else getFlow(b); };
+    const body = document.createElement("div");
+    body.className = "code-flow-body";
+    flow.charts.forEach(c => {
+      if (!c || typeof c.svg !== "string" || !/^\s*<svg[\s>]/.test(c.svg)) return;
+      const fig = document.createElement("figure"); fig.className = "code-flow-fig";
+      const img = document.createElement("img");
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(c.svg);
+      img.alt = "Ablaufdiagramm " + (c.title || "");
+      if (c.w) img.width = Math.round(c.w);
+      fig.appendChild(img);
+      if (flow.charts.length > 1 && c.title) { const cap = document.createElement("figcaption"); cap.textContent = c.title; fig.appendChild(cap); }
+      body.appendChild(fig);
+    });
+    flowBox.append(head, body);
+    markOld();
+  }
+  function markOld() { const o = flowBox.querySelector(".code-flow-old"); if (o && flow) o.hidden = flow.src == null || flow.src === ta.value; }
+  async function getFlow(btn) {
+    const old = btn && btn.textContent;
+    if (btn) { btn.disabled = true; btn.textContent = "Codia zeichnet …"; }
+    try { el._setFlow(await CodiaLink.flow(el)); }
+    catch (e) { alert("Das Ablaufdiagramm konnte nicht erstellt werden: " + e.message); }
+    finally { if (btn && btn.isConnected) { btn.disabled = false; btn.textContent = old; } }
+  }
+  el._setFlow = f => { flow = f && Array.isArray(f.charts) && f.charts.length ? { charts: f.charts.map(c => ({ title: String(c.title || ""), svg: String(c.svg || ""), w: +c.w || 0 })), src: typeof f.src === "string" ? f.src : ta.value } : null; showFlow(); scheduleSave(); };
+  ta.addEventListener("input", markOld);
+  if (canFlow()) {
+    const fb = document.createElement("button");
+    fb.className = "code-flowbtn no-print";
+    fb.textContent = "◇ Ablauf";
+    fb.title = "Ablaufdiagramm von Codia zeichnen lassen und unter dem Code einfügen (kommt auch in den PDF-Export)";
+    fb.addEventListener("mousedown", e => e.preventDefault());
+    fb.onclick = () => getFlow(fb);
+    head.insertBefore(fb, copy);
+  }
+  el.querySelector(".block-body") ? el.querySelector(".block-body").append(inBox, outBox, flowBox) : el.append(inBox, outBox, flowBox);
+  showFlow();
   syncIn(); showOut();
   paint();
   // Code von außen setzen (Live aus Codia), Cursor möglichst behalten
@@ -377,7 +428,7 @@ function makeCodeBlock(data) {
   ta.addEventListener("input", () => { if (el._codia) el._codia(); });
   if (typeof CodiaLink !== "undefined") CodiaLink.decorate(el, head, copy);
   el._getData = () => Object.assign({ type: "code", lang: "python", src: ta.value },
-    inTa.value ? { stdin: inTa.value } : {}, out.length ? { out, outInfo } : {});
+    inTa.value ? { stdin: inTa.value } : {}, out.length ? { out, outInfo } : {}, flow ? { flow } : {});
   el._focus = () => ta.focus();
   return el;
 }

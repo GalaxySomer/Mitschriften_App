@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "app": "Skriva",
- "version": "2.6.8",
+ "version": "2.6.9",
  "date": "2026-12-04",
  "repo": "GalaxySomer/Skriva",
  "branch": "main",
@@ -20,9 +20,9 @@
    "icon": "✦",
    "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln zum Anklicken und Tippen (ohne LaTeX), Tabellen mit Formeln, Bilder, Erklärungsboxen, Randnotizen und PDF-Export.",
    "deps": [],
-   "version": "1.0.15",
-   "size": 1163996,
-   "hash": "f1d25b82695d62bb398013a483c7723c8dae17f391c750dc592694109d50be18"
+   "version": "1.0.16",
+   "size": 1169945,
+   "hash": "2cda73fc27f86a624e04232b7a1fa206158f5a5f0977c30c69a52246341c6670"
   },
   {
    "id": "diagramme",
@@ -80,9 +80,9 @@
    "desc": "Python-Code-Blöcke mit Farben und Vorschlägen, Ausführen im Hintergrund (Pyodide, braucht Internet) und Datei-Blöcke für open(). Mit Codia: Block per ⌘ Codia live in der IDE bearbeiten, lokal ausführen und simulieren; Bibliotheken aus der Codia-Umgebung im Mitschriften-Ordner werden mitbenutzt.",
    "deps": [],
    "required": false,
-   "version": "1.0.5",
-   "size": 86201,
-   "hash": "a25a9713e66d1e214d540214c25a33f33f601d46a1ce436a6dba688d9fb3fa24"
+   "version": "1.0.6",
+   "size": 90831,
+   "hash": "b15b20008c26cdbacb3e67f41abb070b86392f64208be49594f82321ca005b56"
   },
   {
    "id": "avr",
@@ -102,9 +102,9 @@
    "desc": "PDFs ansehen, markieren, kommentieren und bearbeiten, PDF daneben (Split-Screen).",
    "deps": [],
    "required": false,
-   "version": "1.0.3",
-   "size": 47614,
-   "hash": "f27dde7402b543f1478980ee42cee1cc96c6494e72a36fa398172114256cf9f5"
+   "version": "1.0.4",
+   "size": 51209,
+   "hash": "454ee4e4fd712c2e05a7bbd8cea4ca1950d2cbf684337ea51be5795e2e98067c"
   },
   {
    "id": "lexikon",
@@ -192,8 +192,8 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 23761,
-   "sha256": "14480a0df59218c1061525168ac09d4bbcb1eac6ab2ca45f3637c7d8881b15a1"
+   "size": 23866,
+   "sha256": "18d7076a941d4e5333a8c11425c9a38567eb422ae1fbd79b60c6dd36e211c4b6"
   },
   {
    "path": "core/css/100-basis.css",
@@ -236,6 +236,13 @@
    "type": "css",
    "size": 10708,
    "sha256": "4b0eba98aeea87b07d84bc9ee3531b491575b188227b13d5c6f5091d63205993"
+  },
+  {
+   "path": "core/css/160-ansicht.css",
+   "feature": "core",
+   "type": "css",
+   "size": 2083,
+   "sha256": "5273ed7a72ac534fe3a7bd06c7379de25d57d62f6c924eb4a8cce170a20c9ad2"
   },
   {
    "path": "features/zahlensysteme/css/160-zahlensysteme.css",
@@ -423,8 +430,8 @@
    "path": "core/js/120-speichern.js",
    "feature": "core",
    "type": "js",
-   "size": 2276,
-   "sha256": "1e9199339c41ff2b00aaff5b7201f38444bcd538f4fbf434926c88a650cb9ebd"
+   "size": 2365,
+   "sha256": "f7d4978de85378af355cfcfb89b8d16abd93db40236f7c845de580e96d30e29c"
   },
   {
    "path": "core/js/125-oeffnen-mit.js",
@@ -437,8 +444,8 @@
    "path": "core/js/130-explorer.js",
    "feature": "core",
    "type": "js",
-   "size": 25944,
-   "sha256": "c45970ac7af91926a17d0002c010a13837b5ae884a4be14446803493e74a1395"
+   "size": 26152,
+   "sha256": "1f0cbb7b1ae14ed3260697e51316f6634421c9a828b6831e7c9b555489d4aea5"
   },
   {
    "path": "core/js/140-speicher-optimieren.js",
@@ -605,15 +612,15 @@
    "path": "features/python/js/350-datei-block.js",
    "feature": "python",
    "type": "js",
-   "size": 23598,
-   "sha256": "6550ff3c3c0f183110815463908eb4ba55b72c6cc11227540d5df7120166037e"
+   "size": 26876,
+   "sha256": "f25946311ff13b36989fe12bb8920a41e0bd4d3820aa1d3e42dc19694bd682a5"
   },
   {
    "path": "features/python/js/355-codia.js",
    "feature": "python",
    "type": "js",
-   "size": 9399,
-   "sha256": "fdb5287721621d612eac8e4a7e3dc7db4b4f0c14bf77f55bacdbe7b639d15709"
+   "size": 10751,
+   "sha256": "c9bc579785d9089f7b301d5695c2880006d7a00ca1957f4ba6c05f62d959c7fc"
   },
   {
    "path": "features/avr/js/360-assembler.js",
@@ -675,8 +682,8 @@
    "path": "features/pdf/js/430-pdf-daneben.js",
    "feature": "pdf",
    "type": "js",
-   "size": 14837,
-   "sha256": "d2c52786a67f50a82d96802bb2f1cd23db73e349344b005bf9bbff92f2209245"
+   "size": 18432,
+   "sha256": "8ae49da2c68c42d8e1e361fbed0ccd1ec32e25b3d8ac359ece2017118d41b0fe"
   },
   {
    "path": "features/lexikon/js/440-formelsammlung-lexikon.js",
@@ -777,11 +784,18 @@
    "sha256": "fc33291044def665a575ed93bc43c59ed1bf989a7db01a3bc8a77eab7c144854"
   },
   {
+   "path": "core/js/585-ansicht.js",
+   "feature": "core",
+   "type": "js",
+   "size": 3371,
+   "sha256": "c287cf8b12cd6700a8382105d29891215f0b45c08cf86f58ec73294b7f7c0d25"
+  },
+  {
    "path": "core/js/590-start.js",
    "feature": "core",
    "type": "js",
-   "size": 2638,
-   "sha256": "c3fc4b40791fcf36d2c506772489feb2d14e8474651c7c5036e471196f9e26fd"
+   "size": 2731,
+   "sha256": "c3b7ff4c3041c5c517993357565625c4f410e00a94f8acaebe889f58b772cdc9"
   },
   {
    "path": "core/assets/skriva.svg",

@@ -22,6 +22,7 @@ function hubAsk() {
   setTimeout(() => document.getElementById("fdPick").focus(), 50);
 }
 (async function start() {
+  if (Viewer.on) return Viewer.start();   // Nur-Lese-Ansicht im iframe (Mitschrift daneben)
   if (HubFs) {
     document.body.classList.add("hub-fs");
     setMode("welcome");

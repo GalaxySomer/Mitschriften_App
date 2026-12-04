@@ -16,6 +16,7 @@ function saveNow() {
     const i = notes.findIndex(n => pkey(n.path) === pkey(path));
     if (i >= 0) notes[i] = meta; else notes.push(meta);
     const fn = findFileNode(path); if (fn) fn.text = deepText(JSON.parse(json));
+    if (typeof PdfSplit !== "undefined" && PdfSplit.noteSaved) PdfSplit.noteSaved(path);
   }).catch(e => { dirty = true; setSaveState("Speichern fehlgeschlagen: " + e.message); });
   return saveChain;
 }

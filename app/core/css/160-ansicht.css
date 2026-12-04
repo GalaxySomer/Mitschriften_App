@@ -1,0 +1,31 @@
+/* ---------- Nur-Lese-Ansicht (index.html?viewer, im iframe für „Mitschrift daneben“) ---------- */
+body.viewer { display: block; height: 100vh; background: #e9edf2; }
+body.viewer > :not(#main), body.viewer #toolbar, body.viewer #addBar, body.viewer #welcome, body.viewer #folderDlg,
+body.viewer .no-print, body.viewer .page-mark, body.viewer .code-hint { display: none !important; }
+body.viewer #main { height: 100vh; padding: 12px; box-sizing: border-box; }
+body.viewer #page { padding: 22px 26px; min-height: 0; box-shadow: 0 1px 4px rgba(0,0,0,.14); }
+body.viewer #head input { border-color: transparent; background: transparent; }
+.viewer-err { color: var(--danger); padding: 20px; }
+
+/* ---------- Mitschrift daneben ---------- */
+#split.note-mode .sp-bar, #split.note-mode #spPages, #split.note-mode #spCopy { display: none !important; }
+#spNote { display: none; flex: 1; min-height: 0; border: 0; width: 100%; background: #e9edf2; }
+#split.note-mode #spNote { display: block; }
+
+/* ---------- Ablaufdiagramm aus Codia im Python-Block ---------- */
+.code-flow { margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; break-inside: avoid; }
+.code-flow-head { display: flex; align-items: center; gap: 8px; padding: 4px 8px; font-size: 12.5px; color: var(--muted); border-bottom: 1px solid var(--line); }
+.code-flow-head b { color: var(--text); font-weight: 600; }
+.code-flow-head .spacer { flex: 1; }
+.code-flow-head button { font-size: 12px; padding: 1px 8px; }
+.code-flow-old { color: #b26b00; }
+.code-flow-body { display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: center; padding: 10px; }
+.code-flow-fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: 100%; }
+.code-flow-fig img { max-width: 100%; height: auto; display: block; }
+.code-flow-fig figcaption { font-size: 12px; color: var(--muted); }
+@media print {
+  .code-flow { border: 0; }
+  .code-flow-head { display: none; }
+  .code-flow-fig img { max-height: 240mm; }
+}
+body.viewer .code-flow-head button { display: none; }

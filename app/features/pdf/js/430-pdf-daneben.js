@@ -1,10 +1,11 @@
 "use strict";
 
-/* ================= PDF daneben (Split-Screen) ================= */
+/* ================= Daneben (Split-Screen): eine PDF oder eine Mitschrift (nur lesen) neben der Datei ================= */
 const PdfSplit = (() => {
   const $ = id => document.getElementById(id);
   const KEY = () => "mitschriften-split-" + Drive.kind + "-" + Drive.name;
   let D = null;            // { path, doc, pages: [{pg, w, h, el, done}] }
+  let N = null;            // Mitschrift daneben: { path, text, frac }
   let zoom = 1, snip = false, io = null, tok = 0;
   const box = $("spPages");
 
@@ -14,17 +15,31 @@ const PdfSplit = (() => {
     node.dirs.forEach(d => allPdfs(d, out));
     return out;
   }
+  const isNoteP = p => Array.isArray(p) && baseOf(p).toLowerCase().endsWith(EXT);
+  function allNotes(node = tree, out = []) {
+    if (!node) return out;
+    node.files.forEach(f => { if (f.name.toLowerCase().endsWith(EXT)) out.push(f.path); });
+    node.dirs.forEach(d => allNotes(d, out));
+    return out;
+  }
   function fillPicker() {
     const sel = $("spFile");
     sel.innerHTML = "";
-    const list = allPdfs();
+    const pdfs = allPdfs(), ns = allNotes();
     const o0 = document.createElement("option");
-    o0.value = ""; o0.textContent = list.length ? "PDF auswählen …" : "Keine PDFs im Ordner";
+    o0.value = ""; o0.textContent = pdfs.length || ns.length ? "PDF oder Mitschrift auswählen …" : "Keine PDFs oder Mitschriften im Ordner";
     sel.appendChild(o0);
-    list.forEach(p => { const o = document.createElement("option"); o.value = JSON.stringify(p); o.textContent = p.join(" / "); sel.appendChild(o); });
-    sel.value = D ? JSON.stringify(D.path) : "";
+    const group = (label, list, strip) => {
+      if (!list.length) return;
+      const g = document.createElement("optgroup"); g.label = label;
+      list.forEach(p => { const o = document.createElement("option"); o.value = JSON.stringify(p); o.textContent = (strip ? [...p.slice(0, -1), baseOf(p).slice(0, -EXT.length)] : p).join(" / "); g.appendChild(o); });
+      sel.appendChild(g);
+    };
+    group("📕 PDFs", pdfs); group("📒 Mitschriften", ns, true);
+    const cur = D ? D.path : N ? N.path : null;
+    sel.value = cur ? JSON.stringify(cur) : "";
   }
-  function save() { lsSet(KEY(), JSON.stringify(D ? { path: D.path, page: curPage(), zoom } : { path: null, zoom })); }
+  function save() { lsSet(KEY(), JSON.stringify(D ? { path: D.path, page: curPage(), zoom } : N ? { path: N.path, frac: N.frac, zoom } : { path: null, zoom })); }
   let closedTools = !!lsGet("mitschriften-split-tools");
   function setOpen(on) {
     const was = document.body.classList.contains("split-open");
@@ -36,11 +51,13 @@ const PdfSplit = (() => {
     if (!on) lsSet(KEY() + "-open", ""); else lsSet(KEY() + "-open", "1");
     dispatchEvent(new Event("resize"));
   }
-  function show() { setOpen(true); fillPicker(); if (!D) { box.innerHTML = '<div class="sp-empty">Wähle oben eine PDF aus. Du kannst eine PDF auch im Explorer mit ◫ oder im PDF-Editor mit „◫ Daneben“ hierher holen.</div>'; syncBar(); } }
+  function show() { setOpen(true); fillPicker(); if (!D && !N) { setNoteMode(false); box.innerHTML = '<div class="sp-empty">Wähle oben eine PDF oder eine Mitschrift aus. Du kannst sie auch im Explorer mit ◫ oder im PDF-Editor mit „◫ Daneben“ hierher holen.</div>'; syncBar(); } }
   function close() { setOpen(false); }
   function toggle() { document.body.classList.contains("split-open") ? close() : show(); }
 
-  async function open(path, page) {
+  async function open(path, page, frac) {
+    if (isNoteP(path)) return openNote(path, frac);
+    N = null; setNoteMode(false);
     show();
     const t = ++tok;
     box.innerHTML = '<div class="sp-empty">PDF wird geöffnet …</div>';
@@ -68,6 +85,42 @@ const PdfSplit = (() => {
       box.firstChild.textContent = "Die PDF konnte nicht geöffnet werden: " + e.message;
       syncBar();
     }
+  }
+  /* --- Mitschrift daneben: Skriva selbst in einer Nur-Lese-Ansicht (index.html?viewer) --- */
+  const frame = $("spNote");
+  let ready = false;
+  // HUB bis 2.7.0 hält die App für „nicht bereit“, sobald ein iframe lädt: danach wieder bereit melden (sonst warten Codia-Aufträge)
+  frame.addEventListener("load", () => { if (window.hubLink && typeof window.hubLink.ready === "function") window.hubLink.ready(); });
+  function setNoteMode(on) {
+    $("split").classList.toggle("note-mode", on);
+    $("spIc").textContent = on ? "📒" : "📕";
+    $("spMain").title = on ? "Als Hauptdatei öffnen (zum Bearbeiten)" : "Im PDF-Editor öffnen (zum Bearbeiten)";
+  }
+  function viewerUrl() { const u = new URL(location.href); u.search = "?viewer"; u.hash = ""; return u.href; }
+  function viewerSend() { if (ready && N && frame.contentWindow) frame.contentWindow.postMessage({ type: "skriva-view", text: N.text, name: baseOf(N.path), frac: N.frac }, "*"); }
+  addEventListener("message", e => {
+    if (!frame.contentWindow || e.source !== frame.contentWindow || !e.data) return;
+    if (e.data.type === "skriva-view-ready") { ready = true; viewerSend(); }
+    else if (e.data.type === "skriva-view-scroll" && N) { N.frac = +e.data.frac || 0; save(); tell(); }
+  });
+  async function openNote(path, frac) {
+    const t = ++tok;
+    if (D && D.doc) D.doc.destroy();
+    D = null; box.innerHTML = "";
+    let text;
+    try { text = await readText(path); JSON.parse(text); }
+    catch (e) { N = null; setNoteMode(false); show(); box.firstChild.textContent = "„" + baseOf(path) + "“ ist keine lesbare Mitschrift."; box.firstChild.classList.add("err"); return; }
+    if (t !== tok) return;
+    N = { path, text, frac: +frac || 0 };
+    setNoteMode(true);
+    show();
+    if (!frame.getAttribute("src")) { ready = false; frame.src = viewerUrl(); } else viewerSend();
+    save(); tell();
+  }
+  // die Mitschrift daneben wurde gerade auch als Hauptdatei bearbeitet: Ansicht auffrischen
+  async function noteSaved(path) {
+    if (!N || pkey(N.path) !== pkey(path)) return;
+    try { N.text = await readText(path); viewerSend(); tell(true); } catch (e) {}
   }
   function fitZoom() {
     if (!D) return 1;
@@ -242,7 +295,7 @@ const PdfSplit = (() => {
   /* --- Knöpfe --- */
   $("btnSplit").onclick = toggle;
   $("spClose").onclick = close;
-  $("spFile").onchange = () => { const v = $("spFile").value; if (v) open(JSON.parse(v), 1); };
+  $("spFile").onchange = () => { const v = $("spFile").value; if (v) open(JSON.parse(v), 1, 0); };
   const spGo = () => { delete $("spPage").dataset.typing; gotoPage(+$("spPage").value); };
   $("spPage").addEventListener("input", () => { $("spPage").dataset.typing = "1"; });
   $("spPage").addEventListener("change", spGo);
@@ -253,23 +306,27 @@ const PdfSplit = (() => {
   $("spIn").onclick = () => setZoom(zoom + .15);
   $("spFit").onclick = () => setZoom(fitZoom());
   $("spSnipBtn").onclick = () => { snip = !snip; syncBar(); if (snip) flash("Ziehe einen Rahmen um den Bereich, der als Bild in die Mitschrift soll."); };
-  $("spMain").onclick = () => { if (D) PdfEdit.open(D.path).then(() => { const n = curPage(); setTimeout(() => PdfEdit.gotoPage(n), 300); close(); }); };
+  $("spMain").onclick = () => { if (N) { const p = N.path; close(); openPath(p); return; } if (D) PdfEdit.open(D.path).then(() => { const n = curPage(); setTimeout(() => PdfEdit.gotoPage(n), 300); close(); }); };
   addEventListener("keydown", e => { if (e.key === "Escape" && snip) { snip = false; syncBar(); } });
 
   function afterOpen() {
-    D = null; box.innerHTML = "";
+    D = null; N = null; box.innerHTML = ""; setNoteMode(false);
     let st = null;
     try { st = JSON.parse(lsGet(KEY())); } catch (e) {}
     if (st && st.zoom) zoom = st.zoom;
     if (lsGet(KEY() + "-open")) {
-      if (st && Array.isArray(st.path) && allPdfs().some(p => pkey(p) === pkey(st.path))) open(st.path, st.page || 1);
+      if (st && Array.isArray(st.path) && [...allPdfs(), ...allNotes()].some(p => pkey(p) === pkey(st.path))) open(st.path, st.page || 1, st.frac);
       else show();
     } else setOpen(false);
   }
-  function closeIfIn(path) { if (D && startsWith(D.path, path)) { D.doc.destroy(); D = null; show(); } }
-  function fix(fn) { if (D) { D.path = fn(D.path); fillPicker(); save(); } }
+  function closeIfIn(path) {
+    if (D && startsWith(D.path, path)) { D.doc.destroy(); D = null; show(); }
+    if (N && startsWith(N.path, path)) { N = null; show(); }
+  }
+  function fix(fn) { if (D) { D.path = fn(D.path); fillPicker(); save(); } if (N) { N.path = fn(N.path); fillPicker(); save(); } }
   // Stelle oben im Fenster: Seite und Anteil innerhalb der Seite (für Codia, damit die PDF dort an derselben Stelle steht)
   function position() {
+    if (N) return { path: N.path, kind: "note", frac: N.frac, text: N.text };
     if (!D) return null;
     const top = box.getBoundingClientRect().top;
     // erste Seite, die oben noch zu sehen ist (Lücke zwischen Seiten zählt zur nächsten)
@@ -280,9 +337,9 @@ const PdfSplit = (() => {
   }
   // Codia Bescheid geben (gedrosselt), wenn sich PDF oder Stelle ändern
   let tellT = 0;
-  const tell = () => { clearTimeout(tellT); tellT = setTimeout(() => { if (typeof CodiaLink !== "undefined" && CodiaLink.pdfChanged) CodiaLink.pdfChanged(); }, 250); };
+  const tell = fresh => { clearTimeout(tellT); tellT = setTimeout(() => { if (typeof CodiaLink !== "undefined" && CodiaLink.pdfChanged) CodiaLink.pdfChanged(fresh === true); }, 250); };
   box.addEventListener("scroll", tell);
   let wasOpen = false;
   new MutationObserver(() => { const o = document.body.classList.contains("split-open"); if (o !== wasOpen) { wasOpen = o; tell(); } }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-  return { open, close, toggle, afterOpen, closeIfIn, fix, gotoPage, position, get path() { return D && D.path; }, _state: () => D };
+  return { open, close, toggle, afterOpen, closeIfIn, fix, gotoPage, position, noteSaved, isNote: isNoteP, get path() { return D ? D.path : N ? N.path : null; }, _state: () => D, _note: () => N };
 })();
