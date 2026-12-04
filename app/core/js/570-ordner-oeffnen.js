@@ -68,6 +68,7 @@ async function afterOpen() {
   if (feat("Learn")) await Learn.daily();
   if (feat("CatchUp")) await CatchUp.ensure();
   if (feat("Learn")) Learn.showDue(false);
+  OpenWith.drive();   // Dateien abholen, die andere Apps schon weitergereicht haben
 }
 async function pickFolder() {
   let h;
