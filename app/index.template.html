@@ -40,7 +40,7 @@
         <button class="ab-btn ab-tool" id="btnToolEq" data-feature="rechner" role="menuitem" data-tool="tabEq" title="Gleichungslöser als schwebendes Fenster öffnen"><span class="ab-ic ab-mono">x=</span><span class="ab-l">Gleichungen</span></button>
         <button class="ab-btn" id="btnQuick" data-feature="rechner" role="menuitem" title="Markierte Rechnungen, Gleichungen und Festkomma-Aufgaben sofort ausrechnen"><span class="ab-ic">⚡</span><span class="ab-l">Ergebnis beim Markieren</span><span class="ab-hint" id="btnQuickState">an</span></button>
         <div class="ab-dsep"></div>
-        <button class="ab-btn" id="btnSplit" data-feature="pdf" role="menuitem" title="PDF neben der Mitschrift oder Lern-App öffnen (Split-Screen)"><span class="ab-ic">◫</span><span class="ab-l">PDF daneben</span></button>
+        <button class="ab-btn" id="btnSplit" data-feature="pdf" role="menuitem" title="PDF oder Mitschrift neben der Mitschrift oder Lern-App öffnen (Split-Screen)"><span class="ab-ic">◫</span><span class="ab-l">Daneben</span></button>
         <button class="ab-btn" id="btnTerm" data-feature="terminal" role="menuitem" title="Terminal öffnen/schließen"><span class="ab-ic ab-mono">&gt;_</span><span class="ab-l">Terminal</span><span class="ab-hint">Strg+Ö</span></button>
       </div>
     </div>
@@ -291,9 +291,9 @@
   <div id="glexResize" title="Breite ändern"></div>
   <div class="lex-foot small"><span id="glexState"></span></div>
 </section>
-<aside id="split" data-feature="pdf" aria-label="PDF daneben">
+<aside id="split" data-feature="pdf" aria-label="Daneben">
   <div id="spResize" title="Breite ändern"></div>
-  <div class="sp-head"><span>📕</span><select id="spFile" title="PDF auswählen"></select>
+  <div class="sp-head"><span id="spIc">📕</span><select id="spFile" title="PDF oder Mitschrift auswählen"></select>
     <button id="spMain" title="Im PDF-Editor öffnen (zum Bearbeiten)">⤢</button>
     <button id="spClose" title="Schließen">✕</button></div>
   <div class="sp-bar">
@@ -307,6 +307,7 @@
     <button id="spSnipBtn" title="Bereich als Bild in die Mitschrift übernehmen">✂ Ausschnitt</button>
   </div>
   <div id="spPages"></div>
+  <iframe id="spNote" title="Mitschrift daneben (nur lesen)"></iframe>
   <button id="spCopy" class="primary" hidden title="Markierten Text in die Mitschrift einfügen">→ In Mitschrift</button>
   <div id="spMsg" hidden></div>
 </aside>

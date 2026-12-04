@@ -58,6 +58,7 @@ const CodiaLink = (() => {
       j.el = el = cand; el.classList.add("codia-linked"); if (live) el._codia = () => j.send();
     }
     if (typeof r.block.src === "string") { j.applying = true; el._setSrc(r.block.src); j.applying = false; }
+    if (r.block.flow && typeof r.block.flow === "object" && el._setFlow) { el._setFlow(r.block.flow); el.querySelector(".code-flow").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
     if (r.block.files && typeof r.block.files === "object") FileBlocks.apply(el, r.block.filesBase || {}, r.block.files);
     // Ergebnis eines Laufs, den Skriva angestoßen hat (Code konnte im Browser nicht laufen)
     if (r.block.run && j.onRun) { const f = j.onRun; j.onRun = null; f(r.block.run); }
@@ -115,28 +116,45 @@ const CodiaLink = (() => {
     j = jobs.get(r.job); if (j) j.onRun = done;
   }
   function stopRun(el) { const j = [...jobs.values()].find(x => x.el === el); if (j) { j.onRun = null; L.update(j.job, { stop: true }); } }
-  // PDF daneben geändert (andere Datei, geblättert, geschlossen): an alle offenen Codia-Blöcke
-  async function pdfChanged() {
+  // Daneben geändert (andere Datei, geblättert, geschlossen): an alle offenen Codia-Blöcke.
+  // fresh: Inhalt neu mitschicken (die Mitschrift daneben wurde gespeichert)
+  async function pdfChanged(fresh) {
     if (!live || !jobs.size) return;
     for (const [id, j] of jobs) {
       if (!j.el.isConnected) continue;
-      const p = await PdfShare.payload(j.pdfPath);
+      const p = await PdfShare.payload(fresh ? null : j.pdfPath);
       j.pdfPath = p && p.key;
       L.update(id, { pdf: p });
     }
   }
-  return { available: !!L, decorate, open, filesChanged, run, stopRun, needsCodia, afterRun, pdfChanged };
+  /* ---------- Ablaufdiagramm von Codia (über den allgemeinen Kanal des HUB, ab HUB 2.7.0) ---------- */
+  const bus = window.hubBus && typeof window.hubBus.request === "function" ? window.hubBus : null;
+  const canFlow = () => !!(bus && has());
+  async function flow(el) {
+    const r = await bus.request("codia", "codia/flow", { src: el._getData().src || "", name: blockName(el) }, { launch: true, timeout: 120000 });
+    if (!r || !r.ok) throw new Error((r && r.error) || "Codia hat nicht geantwortet.");
+    return r.data;
+  }
+  // zurück zu Skriva gewechselt: Codia zeigt daneben wieder die Datei von hier (statt einer, die man dort gewählt hat)
+  if (live) addEventListener("focus", () => { if (jobs.size) pdfChanged(); });
+  return { available: !!L, decorate, open, filesChanged, run, stopRun, needsCodia, afterRun, pdfChanged, canFlow, flow, jobs };
 })();
 
-/* ---------- PDF daneben für Codia ----------
-   payload(sentKey): { key, name, page, frac, bytes? } oder null (keine PDF daneben). bytes nur, wenn sich die Datei
-   gegenüber sentKey geändert hat; page/frac ist die Stelle oben im Fenster (Seite und Anteil innerhalb der Seite). */
+/* ---------- Daneben für Codia ----------
+   payload(sentKey): PDF { key, name, page, frac, bytes? }, Mitschrift { kind: "note", key, name, frac, text? } oder null.
+   bytes/text nur, wenn sich die Datei gegenüber sentKey geändert hat. PDF: page/frac ist die Stelle oben im Fenster
+   (Seite und Anteil innerhalb der Seite); Mitschrift: frac ist die Scroll-Stelle (0 oben … 1 unten). */
 const PdfShare = {
   async payload(sentKey) {
     if (!feat("PdfSplit") || !document.body.classList.contains("split-open")) return null;
     const pos = PdfSplit.position && PdfSplit.position();
     if (!pos || !pos.path) return null;
     const key = JSON.stringify(pos.path);
+    if (pos.kind === "note") {
+      const n = { kind: "note", key, name: baseOf(pos.path).replace(/\.[^.]+$/, ""), frac: pos.frac };
+      if (key !== sentKey) n.text = pos.text;
+      return n;
+    }
     const p = { key, name: baseOf(pos.path), page: pos.page, frac: pos.frac };
     if (key !== sentKey) { try { p.bytes = new Uint8Array(await (await readBlob(pos.path)).arrayBuffer()); } catch (e) { return null; } }
     return p;

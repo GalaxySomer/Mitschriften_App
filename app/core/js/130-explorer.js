@@ -209,6 +209,7 @@ function entryMenu(e, path, isDir, open) {
     if (feat("Kalender")) items.push({ icon: "📅", label: "Als Stundenplan in den Kalender", fn: () => Kalender.importPaths([path]) });
   }
   if (isDir) items.push("-", ...newItems(path));
+  if (!isDir && low.endsWith(EXT) && feat("PdfSplit")) items.push({ icon: "◫", label: "Daneben öffnen (nur lesen)", fn: () => PdfSplit.open(path, 1, 0) });
   if (!isDir && low.endsWith(EXT)) items.push({ icon: "⤓", label: "Als PDF exportieren", fn: () => exportPdf(path) });
   if (!isDir && (low.endsWith(EXT) || low.endsWith(APP_EXT))) items.push({ icon: "⚙", label: "Dateieinstellungen", fn: () => FileSettings.open(path) });
   items.push("-", { icon: "✎", label: "Umbenennen", fn: () => renameEntry(path, isDir) }, { icon: "🗑", label: "Löschen", danger: true, fn: () => deleteEntry(path, isDir) });
@@ -244,7 +245,7 @@ function renderTree() {
         acts.appendChild(b);
       };
       if (opts.isDir) mk("+", "Neue Mitschrift in diesem Ordner", () => newNoteIn(path));
-      if (!opts.isDir && isPdf(baseOf(path)) && feat("PdfSplit")) mk("◫", "Daneben öffnen (Split-Screen)", () => PdfSplit.open(path, 1));
+      if (!opts.isDir && (isPdf(baseOf(path)) || baseOf(path).toLowerCase().endsWith(EXT)) && feat("PdfSplit")) mk("◫", "Daneben öffnen (Split-Screen)", () => PdfSplit.open(path, 1, 0));
       mk("✎", "Umbenennen", () => renameEntry(path, opts.isDir));
       mk("🗑", "Löschen", () => deleteEntry(path, opts.isDir));
       r.appendChild(acts);
